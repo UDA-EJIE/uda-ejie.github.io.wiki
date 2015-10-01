@@ -3,7 +3,7 @@ _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t
 <p>
 A continuación se describen las piezas que componen <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />. En algunos casos son componentes software en otros son guías y recomendaciones técnicas, pero la integración de todos ellos contribuye a la generación automática de código Java observando los estándares de desarrollo de <a href='http://www.ejie.eus/' target="_blank">Ejie</a>.<br>
 Puedes ver en funcionamiento los <a href='http://www.ejie.eus/x21aPilotoPatronesWar/' target="_blank">componentes que ofrece UDA</a>.
-</p>
+</p>    
 
 <h4>Arquitectura</h4>
 <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> <a href='https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Arquitectura'>propone una arquitectura</a> de sistema software estándar, basada principalmente en la división de responsabilidades, y en los paradigmas y patrones de diseño más utilizados.<br>
@@ -52,14 +52,14 @@ Posteriormente se podrán añadir nuevos módulos WAR (Web application Archive) 
 
 <p>Partiendo de la estructura de proyectos ya creados, y de un esquema relacional de base de datos, se podrá autogenerar el código  necesario para realizar la gestión <a href='http://es.wikipedia.org/wiki/CRUD'>CRUD</a> (Create, Read, Update, Delete) de dicho esquema relacional para una sistema software JEE, con interfaces <a href='http://es.wikipedia.org/wiki/Representational_State_Transfer' target="_blank">REST</a> y/o <a href='http://es.wikipedia.org/wiki/Java_Remote_Method_Invocation' target="_blank">RMI</a>.<br>
 <br>
-<img src='https://uda-ejie.github.io/images/imgwikis/Asistente-de-generación-de-código.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/Asistente-de-generacion-de-codigo.png' />
 
 <h4>Asistente de generación de interfaces de usuario (mantenimiento)</h4>
 <img src='https://uda-ejie.github.io/images/imgwikis/uda-micro.png' /><i>Generar mantenimiento</i>
 
 <p>Una vez que se ha autogenerado el backend de la aplicación, se podrán generar ya las interfaces de usuario <a href='http://es.wikipedia.org/wiki/Rich_Internet_Applications'>RIA</a> - <a href='http://es.wikipedia.org/wiki/AJAX'>Ajax</a>, proporcionando al usuario final interfaces atractivas y accesibles desde las que gestionar sus datos.<br>
 <br>
-<img src='https://uda-ejie.github.io/images/imgwikis/Asistente-de-generación-de-mantenimiento.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/Asistente-de-generacion-de-mantenimiento.png' />
 
 <p>Sin teclear ni una sola linea de código ya tendremos operativo en nuestra aplicación el mantenimiento de una tabla de datos.<br>
 <br>

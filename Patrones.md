@@ -111,7 +111,7 @@ También es útil cuando tenemos que mostrar mucha información dividida en grup
 
 <h5>Ejemplo</h5>
 
-<img src='https://uda-ejie.github.io/images/imgwikis/pestañas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/pestanas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -154,7 +154,7 @@ Menú de navegación de la aplicación que divide ésta en secciones claramente 
 
 <h5>Ejemplo</h5>
 
-<img src='https://uda-ejie.github.io/images/imgwikis/pestañas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/pestanas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -399,7 +399,7 @@ Los usuarios pueden ordenar las filas de datos de la forma que les resulte más 
 
 <h5>Ejemplo</h5>
 
-<img src='https://uda-ejie.github.io/images/imgwikis/tabla-ordenación.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tabla-ordenacion.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -419,7 +419,7 @@ Los usuarios pueden ordenar las columnas de datos de la forma que les resulte m�
 
 <h5>Ejemplo</h5>
 
-<img src='https://uda-ejie.github.io/images/imgwikis/tabla-ordenación-columnas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tabla-ordenacion-columnas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
