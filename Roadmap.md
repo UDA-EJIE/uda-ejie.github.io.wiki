@@ -1,6 +1,6 @@
 _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FRoadmap)_
 
-A continuación se recoge el roadmap <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> con las actividades que se pretenden abordar y una previsión del momento de liberación de cada una ellas.
+A continuación se recoge el roadmap <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> con las actividades que se pretenden abordar y una previsión del momento de liberación de cada una ellas.
 
 
 ### Futuras mejoras ###
@@ -27,7 +27,7 @@ A continuación se recoge el roadmap <img src='https://github.com/UDA-EJIE/uda-e
 <li>componentes gráficos (ej. JFreeChart)</li>
 <li>pruebas qUnit sobre los componentes RUP</li>
 </ul>
-#### Plugin <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> ####
+#### Plugin <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> ####
 <ul>
 <li>General<br>
 <ul>

@@ -254,7 +254,7 @@ Para migrar el despliegue de los proyectos Eclipse existentes en la nueva versi�
 <h3>1.1.1 (14-Octubre-2011)</h3>
 <hr/>
 <ul>
-<li>Se ha actualizado la librería de utilidades <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> a la versión 1.1.1 corrigiendo un <a href='http://code.google.com/p/uda/issues/detail?id=8&can=1'>error</a> detectado en la composición de la url de XlNets.</li>
+<li>Se ha actualizado la librería de utilidades <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> a la versión 1.1.1 corrigiendo un <a href='http://code.google.com/p/uda/issues/detail?id=8&can=1'>error</a> detectado en la composición de la url de XlNets.</li>
 <li>Se ha actualizado el repositorio Maven (v1.1.1) para incluir la nueva versión de la librería de utilidades.</li>
 <li>Se han corregido varios bugs de los componentes RUP y algunas incidencias de accesibilidad para la adecuación a las pautas WCAG 2.0 AA.</li>
 <li>Se han actualizado convenientemente las plantillas que generan automáticamente el código de los proyectos y los componentes RUP, a su versión 1.1.1.</li>
@@ -272,7 +272,7 @@ Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrol
 <h3>1.1.0 (15-Septiembre-2011)</h3>
 <hr/>
 <ul>
-<li>Actualizada la librería de utilidades de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> a la versión 1.1.0. Se ha modificado el sistema de logs para mejorar las trazas de las aplicaciones desarrolladas cambiando la implementación de log4j por <a href='http://www.slf4j.org' target="_blank">slf4j</a> y <a href='http://logback.qos.ch' target="_blank">logback</a>.</li>
+<li>Actualizada la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> a la versión 1.1.0. Se ha modificado el sistema de logs para mejorar las trazas de las aplicaciones desarrolladas cambiando la implementación de log4j por <a href='http://www.slf4j.org' target="_blank">slf4j</a> y <a href='http://logback.qos.ch' target="_blank">logback</a>.</li>
 <li>Se ha actualizado el repositorio Maven (v1.1.0) para incluir la nueva versión de la librería de utilidades.</li>
 <li>Se han corregido varios bugs y modificado la estructura del proyecto War y de los componentes RUP para facilitar futuras tareas de compresión y minimizado, pasando a la versión 1.1.0.</li>
 <li>Se han actualizado convenientemente las plantillas que generan automáticamente el código de los proyectos y los componentes RUP, a su versión 1.1.0.</li>
@@ -290,7 +290,7 @@ También hemos incluido una nueva sección <a href='https://github.com/UDA-EJIE/
 <h3>1.0.1 (09-Julio-2011)</h3>
 <hr/>
 <ul>
-<li>Actualizada la librería de utilidades de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> a la versión x38ShLibClasses-1.0.1.jar. Se han completado y mejorado ciertos aspectos sobre la gestión de la seguridad de las aplicaciones.</li>
+<li>Actualizada la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> a la versión x38ShLibClasses-1.0.1.jar. Se han completado y mejorado ciertos aspectos sobre la gestión de la seguridad de las aplicaciones.</li>
 <li>Se ha actualizado también el repositorio Maven (v1.0.1) para incluir la nueva versión de la librería de utilidades.</li>
 <li>Corregidos ciertos bugs y aplicadas algunas mejoras sobre los componentes RUP, pasando a la versión 1.0.1.</li>
 <li>Puesto que las plantillas generan automáticamente los  componentes RUP, estas también han sido actualizadas a la versión 1.0.1</li>
@@ -309,7 +309,7 @@ También hemos incluido una nueva sección <a href='https://github.com/UDA-EJIE/
 <li><b>Helios UDA.1.0.0.part_n</b> : Contiene el Eclipse Helios totalmente configurado, incluyendo las plantillas (templates.v1.0.0) y las reglas de aseguramiento de la calidad del código (análisis estático) establecidas en el entorno de EJIE-GV (rules.v1.0.0).</li>
 <li><b>templates.v1.0.0</b> : Plantillas de generación de código</li>
 <li><b>rules.v1.0.0</b> : Reglas de aseguramiento de la calidad del código (análisis estático) establecidas en el entorno de EJIE-GV </li>
-<li><b>rup.v1.0.0</b> : Patrones de interacción (plugins jQuery y jQueryUI). Al hacer uso del asistente de "crear nueva aplicación", se generará un proyecto tipo War (appStatics) con los contenidos estáticos necesarios para la apliación, conteniendo por lo tanto los patrones RUP propuestos por <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' />. Para actualizar solo la versión de los patrones RUP, será suficiente con sustituir el subdirectorio "rup" en el proyecto de contenidos estáticos.</li>
+<li><b>rup.v1.0.0</b> : Patrones de interacción (plugins jQuery y jQueryUI). Al hacer uso del asistente de "crear nueva aplicación", se generará un proyecto tipo War (appStatics) con los contenidos estáticos necesarios para la apliación, conteniendo por lo tanto los patrones RUP propuestos por <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />. Para actualizar solo la versión de los patrones RUP, será suficiente con sustituir el subdirectorio "rup" en el proyecto de contenidos estáticos.</li>
 <li><b>usr.v1.0.0</b> : Librerías de infraestructura; necesarias si se va ha desarrollar para el entorno de EJIE-GV, haciendo uso de XLNetS y creando puebas unitarias, de integración, o de sistema.</li>
 <ul>
 <li>XLNetS (Sistema de seguridad)</li>
@@ -317,9 +317,9 @@ También hemos incluido una nueva sección <a href='https://github.com/UDA-EJIE/
 </ul>
 <li><b>UDAWLS11Classpath.userlibraries</b> : Configura en Eclipse como "userlibraries", las librerías de infraestructura, por tanto, solo es necesario si se va ha deasrrollar para el entorno de EJIE-GV. </li>
 <li><b>addonsPluginUDA.v1.0.0</b> : Extensiones de Hibernate Tools (htejie.jar, ejb-api-3.0.jar y ojdbc5.jar)</li>
-<li><b>x38ShLibClasses-1.0</b> : Librería de utilidades de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /></li>
+<li><b>x38ShLibClasses-1.0</b> : Librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /></li>
 <li><b>MavenRepository.v1.0</b> : Repositorio Maven, conteniendo también la librería de utilidades de UDA "x38ShLibClasses-x.x.jar"</li>
-<li><b>pluginUDAInstall.v1.0.0</b> : Plugin <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /></li>
-<li><b>Documentación</b> : Toda la documentación necesaria para el uso de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> y de cualquiera de sus componentes.</li>
+<li><b>pluginUDAInstall.v1.0.0</b> : Plugin <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /></li>
+<li><b>Documentación</b> : Toda la documentación necesaria para el uso de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> y de cualquiera de sus componentes.</li>
 </ul>
 <br>

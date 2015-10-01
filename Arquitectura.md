@@ -1,6 +1,6 @@
 _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FArquitectura)_
 
-Para poder decidir que deben generar los asistentes de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' />, previamente se han identificado y definido los componentes software básicos que compondrán el sistema final así como sus responsabilidades y modelos de interacción, es decir, primero se ha establecido su arquitectura y después cómo se automatiza su generación. Es evidente por lo tanto que los sistemas desarrollados a partir de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> siguen siempre una arquitectura predefinida.
+Para poder decidir que deben generar los asistentes de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />, previamente se han identificado y definido los componentes software básicos que compondrán el sistema final así como sus responsabilidades y modelos de interacción, es decir, primero se ha establecido su arquitectura y después cómo se automatiza su generación. Es evidente por lo tanto que los sistemas desarrollados a partir de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> siguen siempre una arquitectura predefinida.
 
 <h3>Arquitectura conceptual</h3>
 
@@ -8,7 +8,7 @@ Entendemos como arquitectura conceptual al proceso de definición de la arquitec
 
 El hecho de intentar trabajar sobre ideas o patrones en primer lugar facilita la sustitución de las tecnologías seleccionadas en primera instancia. Además simplifica el desarrollo de aplicaciones al trabajar sobre conceptos funcionales y no sobre tecnologías concretas. Por ejemplo, dentro de la definición de la arquitectura conceptual podemos hablar de que queremos una arquitectura local o que es necesario aislar cada módulo mediante interfaces (sin depender de la implementación) evitando en lo posible la forma o el lenguaje en el que se implementará posteriormente.
 
-Con el objetivo de que la arquitectura conceptual que se defina para los sistemas generados con <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> sea fácil de entender, se ha procurado tomar como referencia el estándar de descripción marcado por el modelo IEEE "Recommended Practice for Architectural Description of Software Intensive Systems", completándolo en algún caso por otras aportaciones más concretas y prácticas.
+Con el objetivo de que la arquitectura conceptual que se defina para los sistemas generados con <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> sea fácil de entender, se ha procurado tomar como referencia el estándar de descripción marcado por el modelo IEEE "Recommended Practice for Architectural Description of Software Intensive Systems", completándolo en algún caso por otras aportaciones más concretas y prácticas.
 
 <h4>Principios fundamentales</h4>
 
@@ -52,7 +52,7 @@ Con el objeto de dividir la complejidad de la arquitectura en módulos más mane
 
 </ul>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/Arquitectura-conceptual-capas2.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/Arquitectura-conceptual-capas2.png' />
 
 <h3>Tecnologías asociadas</h3>
 

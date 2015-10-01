@@ -4,11 +4,11 @@ _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t
 
 Desde este modelo de datos de ejemplo:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/hr.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/hr.png' />
 
 Y sin teclear ni una sola línea de código, vamos a construir, en menos de 5 minutos, los mantenimientos de 3 tablas maestras: `"Regions", "Countries"` y `"Locations"`, desplegándolos en el servidor de aplicaciones. En este caso, haremos que nuestro sistema soporte 2 idiomas.
 
-Serán 3 mantenimientos totalmente operativos y usables, puesto que se beneficiarán de los patrones de interacción RUP (Rich UDA Patterns) propuestos por <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' />, que garantizan niveles optimos de usabilidad y facilidad de utilización para el usuario final.
+Serán 3 mantenimientos totalmente operativos y usables, puesto que se beneficiarán de los patrones de interacción RUP (Rich UDA Patterns) propuestos por <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />, que garantizan niveles optimos de usabilidad y facilidad de utilización para el usuario final.
 
 <a href='http://www.youtube.com/watch?feature=player_embedded&v=5T7VHQeNyuk' target='_blank'><img src='http://img.youtube.com/vi/5T7VHQeNyuk/0.jpg' width='640' height=360 /></a>
 

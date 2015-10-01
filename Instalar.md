@@ -1,6 +1,6 @@
 _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FInstalar)_
 
-La forma más sencilla y rápida para empezar a trabajar y crear aplicaciones rápidamente con <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> es instalar la última versión del entorno de desarrollo Eclipse Helios UDA suministrado, el cual ya contiene todos los plugins necesarios, así como las plantillas de generación de código, además, **siempre actualizados**.
+La forma más sencilla y rápida para empezar a trabajar y crear aplicaciones rápidamente con <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> es instalar la última versión del entorno de desarrollo Eclipse Helios UDA suministrado, el cual ya contiene todos los plugins necesarios, así como las plantillas de generación de código, además, **siempre actualizados**.
 
 Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar previamente:
 <ul>
@@ -14,7 +14,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
 <li><a href='http://maven.apache.org/' target="_blank">Apache Maven</a> versión 2.0.9 o superior (se ha validado también con la versión 3.0)</li>
 <ul>
 <li>Configurar las variables de entorno M2_HOME, M2_REPO y el fichero settings.xml</li>
-<li>Descomprimir el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TEllbWM4ZXcxTFk&export=download'>repositorio suministrado</a>, el cual además de contener la librería de utilidades de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U3NwbHhnbG5vMXM&export=download'>x38ShLibClasses</a> y de XLNetS, evitará la descarga de todas las librerías necesarias desde Internet</li>
+<li>Descomprimir el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TEllbWM4ZXcxTFk&export=download'>repositorio suministrado</a>, el cual además de contener la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U3NwbHhnbG5vMXM&export=download'>x38ShLibClasses</a> y de XLNetS, evitará la descarga de todas las librerías necesarias desde Internet</li>
 </ul>
 
 <li><a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>Librerías de infraestructura</a>, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>usr.rar</a> en la unidad de disco seleccionada</li>
@@ -51,7 +51,7 @@ Seleccionar la nueva configuración y pulsar "Set as Default"<br>
 <li>Acceder a "Java>FindBugs". En la pestaña "Filter Files", apartado "Include filter files" añadir ("Add...") las nuevas reglas desde el fichero ECLIPSE_HOME\rules\OTC_Sonar_Findbugsconfig.xml. En la pestaña "Reporter configuration" marcar todos los checks.</li>
 </ul>
 
-El asistente de generación de proyectos de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> configura automáticamente el uso de las reglas estándar de calidad de EJIE-GV para el análisis estático del código, por tanto, si no se tienen instalados Chekstyle y PMD, Eclipse dará errores de configuración. Esto se puede evitar, evidentemente, instalando dichos plugins, o bien eliminando los ficheros ".checkstyle" y ".pmd" de la raiz de los proyectos generados.
+El asistente de generación de proyectos de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> configura automáticamente el uso de las reglas estándar de calidad de EJIE-GV para el análisis estático del código, por tanto, si no se tienen instalados Chekstyle y PMD, Eclipse dará errores de configuración. Esto se puede evitar, evidentemente, instalando dichos plugins, o bien eliminando los ficheros ".checkstyle" y ".pmd" de la raiz de los proyectos generados.
 
 También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento ["Instalacion\_PC\_local\_WLS11\_proveedores.pdf"](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_b0VWazJGaW9PUk0&export=download).
 
@@ -93,4 +93,4 @@ Además recuerde que deberá instalar también:<br>
 </ul>
 
 <br>
-Si se va a utilizar <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> en un entorno distinto al de EJIE-GV se recomienda adaptar las plantillas suministradas a su contenedor preferido.
+Si se va a utilizar <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> en un entorno distinto al de EJIE-GV se recomienda adaptar las plantillas suministradas a su contenedor preferido.

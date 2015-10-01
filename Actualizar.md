@@ -1,6 +1,6 @@
 _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FActualizar)_
 
-En esta sección iremos indicando como mantenerse actualizado con las últimas versiones disponibles de los componentes de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' />, es decir, cuando ya se dispone de una aplicación generada, y se desea incorporar las últimas actualizaciones.
+En esta sección iremos indicando como mantenerse actualizado con las últimas versiones disponibles de los componentes de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />, es decir, cuando ya se dispone de una aplicación generada, y se desea incorporar las últimas actualizaciones.
 
 **Para el proceso de actualización dan por sentados los siguientes supuestos**:
 <ul>
@@ -1465,15 +1465,15 @@ En <code>&lt;xxxYYY&gt;</code>War\WebContent\WEB-INF\layouts\includes\rup.script
 <li>En primer lugar debe instalarse el servidor de aplicaciones WebLogic Server 11g (10.3.5.0) y configurarse para su trabajo en Eclipse como se indica en el documento de instalación en PC local</li>
 <li>Configurada la nueva versión del servidor se debe ir a las propiedades de cada uno de los proyectos que componen la aplicación (botón derecho sobre proyecto > Properties) y seleccionar el apartado "Project Facets". En la pestaña "Runtimes" debe marcarse la opción correspondiente a la nueva versión de WebLogic Server como aparece en la siguiente imagen.</li>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img11.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img11.JPG' />
 
 <li>Si en "Window>Preferences>UDA" está seleccionado el check "Desarrollo para EJIE" se deben actualizar además las librerías presentes en el CLASSPATH relacionadas con la versión anterior del servidor de aplicaciones. Para ello debe accederse a las propiedades de los proyectos <code>xxxEARClasses</code> y <code>xxxNombreWar</code> que componen nuestra aplicación ("botón derecho sobre proyecto > Properties") y seleccionar el apartado "Java Build Path". En la pestaña "Libraries" seleccionar "WebLogic System Libraries" y pulsar "Edit".</li>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img12.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img12.JPG' />
 
 <li>Aparecen las librerías que se han incluido en el CLASSPATH para el trabajo con la versión 10.3.1 de WebLogic Server 11g. Las librerías que no se encuentran aparecen con una "X" (weblogic.client.modules_10.3.1.0.jar y weblogic.server.modules.extra_10.3.1.0.jar) debiéndose sustituir por sus equivalentes de la versión 10.3.5 de WebLogic Sever 11g. Para ello se selecciona cada una de ellas y se edita el campo "Relative path" buscando la librería equivalente de la versión 10.3.5 (se encuentran en la carpeta "features" de la instalación del servidor).</li>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img13.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img13.JPG' />
 
 Este proceso debe repetirse para el proyecto <code>xxxEARClasses</code>.<br>
 <li>Actualizadas las librerías se añade la aplicación al nuevo servidor configurado en Eclipse quedando configurada para su despliegue en Weblogic Server 11g versión 10.3.5.</li>
@@ -1787,7 +1787,7 @@ NOTA: Para utilizar los ficheros .inc se deberán actualizar también los compon
 
 <li>Para que en nuevo sistema de trazas funcione correctamente, es necesario actualizar las siguientes librerías ubicadas en el proyecto EAR de la aplicación:<br>
 <br>
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img1.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img1.JPG' />
 
 <ul>
 <li>Actualizar la librería de UDA a la última versión x38ShLibClasses-1.1.0.jar para tener el código del nuevo sistema de trazas de UDA.</li>
@@ -1904,9 +1904,9 @@ Borrar el fichero de configuración de log4j (<code>.properties</code>) del proy
 <br>
 Así, los proyectos deberían quedar como en las siguientes imágenes:<br>
 <br>
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img2.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img2.JPG' />
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img3.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img3.JPG' />
 
 </li>
 
@@ -1929,7 +1929,7 @@ El resto de propiedades indica el nivel de traza de cada uno de los ficheros que
 
 <li>Para que la configuración de LOGBack sea cargada por Spring es necesario editar el fichero "<code>log-config.xml</code>" situado en la carpeta <code>spring</code> del directorio <code>src</code> del proyecto <code>EarClasses</code> de la aplicación.<br>
 <br>
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img5.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img5.JPG' />
 
 <pre><code>&lt;!-- Se especifica la inicialización de los trazas mediante logback --&gt;<br>
 &lt;bean id="trazasystemInitializer" <br>
@@ -1998,15 +1998,15 @@ Para hacer este cambio de forma rápida y sencilla se recomienda utilizar la her
 <br>
 Con el Eclipse arrancado y dentro del WorkSpace donde se encuentra el código a adaptar, se debe presionar las teclas Ctrl+h. Esto sacará la ventana de búsquedas del Eclipse.<br>
 <br>
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img6.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img6.JPG' />
 
 En dicha ventana, se usará la pestaña "File Search" para realizar todos los cambios automáticos de código. Las búsquedas se deberán parametrizar sobre todos los ficheros indicando un <code>*</code> en el campo "File name patterns". Para cada búsqueda se indicará el texto a buscar en el campo "Containing text" y se presionará el botón "Replace". Se desencadenará una búsqueda sobre todo el código y se presentará una nueva ventana donde se solicita el texto a utilizar en el reemplazo.<br>
 <br>
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img7.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img7.JPG' />
 
 Una vez especificado el texto a sustituir en el campo "With", se presionará el botón "Ok" para culminar el procedimiento. Si se desea visualizar los cambios que se van a realizar, y asegurarse de que todo va a marchar como debe, presionando el botón "Preview" se podrán visualizar los cambios que va a realizar el Eclipse.<br>
 <br>
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img8.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img8.JPG' />
 
 Una vez se entiende y comprende la herramienta que se va a utilizar las sustituciones que se deben realizar son las siguientes:<br>
 <br>
@@ -2038,7 +2038,7 @@ Es muy posible que en esta búsqueda aparezcan algunas ocurrencias de los nivele
 <ul>
 <li>Añadir la librería necesaria <code>jdbcdslog-1.0.5.jar</code> al proyecto EAR (esta puede obtenerse desde el fichero de repositorio Maven 1.1.0 suministrado)<br>
 <br>
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/img9.JPG' />
+<img src='https://uda-ejie.github.io/images/imgwikis/img9.JPG' />
 
 </li>
 

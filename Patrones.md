@@ -1,7 +1,7 @@
 _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FPatrones)_
 
 <p>
-En la siguiente wiki se describen los patrones de interacción analizados e implementados en <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /> con ejemplos. Pero se puede ver la <a href='http://www.ejie.eus/x21aPilotoPatronesWar/' target="_blank">interacción de los patrones de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' /></a> en vivo.
+En la siguiente wiki se describen los patrones de interacción analizados e implementados en <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> con ejemplos. Pero se puede ver la <a href='http://www.ejie.eus/x21aPilotoPatronesWar/' target="_blank">interacción de los patrones de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /></a> en vivo.
 </p>
 
 <h3>Patrones de interacción</h3>
@@ -34,7 +34,7 @@ Ayuda a la entrada de datos: <i>Ayude a los usuarios a evitar y corregir errores
 En cualquier caso, debido a la multitud de problemas de accesibilidad que se pueden dar y a la propia naturaleza a veces poco accesible de las tecnologías RIA, puede haber patrones difícilmente accesibles.
 
 <h4>Tecnología de desarrollo</h4>
-Con el fin de reducir al máximo la curva de aprendizaje en el uso de <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' />, todos los patrones de interacción propuestos han sido desarrollados con el framework JavaScript <a href="http://jquery.com" target="_blank">jQuery</a>, aprovechando en todos los casos los plugins ya desarrollados por la comunidad.
+Con el fin de reducir al máximo la curva de aprendizaje en el uso de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />, todos los patrones de interacción propuestos han sido desarrollados con el framework JavaScript <a href="http://jquery.com" target="_blank">jQuery</a>, aprovechando en todos los casos los plugins ya desarrollados por la comunidad.
 
 En general, jQuery es fácil de aprender y tiene un estilo de programación casi coloquial, lo que permite conseguir resultados  rápidamente sin tener que aprender las partes más complejas de JavaScript.
 
@@ -111,7 +111,7 @@ También es útil cuando tenemos que mostrar mucha información dividida en grup
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/pestañas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/pestañas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -132,11 +132,11 @@ Menú de la aplicación mantenido a lo largo de todas las páginas de forma cons
 
 Menú horizontal:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/menuh.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/menuh.png' />
 
 Menú mixto:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/menum.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/menum.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -154,7 +154,7 @@ Menú de navegación de la aplicación que divide ésta en secciones claramente 
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/pestañas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/pestañas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -179,7 +179,7 @@ Se recomienda usarlas en aplicaciones web con tres o más niveles de jerarquía 
 
 Migas de pan, con menú de acceso rápido habilitado
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/migas2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/migas2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -198,7 +198,7 @@ El usuario puede elegir de forma sencilla el idioma en el que se le presenta la 
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/idioma2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/idioma2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -218,9 +218,9 @@ Este patrón también contempla la posibilidad de poder seleccionar más de una 
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/fechas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/fechas.png' />
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/fechas-multiples.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/fechas-multiples.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -239,7 +239,7 @@ El usuario puede introducir manualmente un intervalo de fechas o seleccionarlo d
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/intervalos-fechas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/intervalos-fechas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -257,7 +257,7 @@ El usuario puede introducir manualmente una hora o recibiendo ayudas gráficas p
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/horas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/horas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -277,7 +277,7 @@ También puede ser útil como componente para crear accesos rápidos a partes de
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/combos.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/combos.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -296,7 +296,7 @@ Ofrece sugerencias de búsqueda en tiempo real coincidentes con la búsqueda que
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/autocompletar.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/autocompletar.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -319,12 +319,12 @@ Este tipo de ayuda es muy útil para todos los usuarios pero especialmente para 
 
 Ayuda contextual sobre un campo:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/tooltip1-2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tooltip1-2.0.png' />
 
 
 Ayuda contextual sobre un campo con estilo diálogo (modal):
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/tooltip2-2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tooltip2-2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -343,7 +343,7 @@ Grupo de botones icónicos que ejecutan acciones generales o referidas a uno o v
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/botonera2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/botonera2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -362,7 +362,7 @@ Se presentan los datos de forma que sean fácilmente escaneables visualmente y q
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/grid2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/grid2.0.png' />
 
 Este patrón complementa su funcionalidad con otros patrones definidos a continuación.
 
@@ -380,7 +380,7 @@ Permite moverse por una lista larga de elementos presentados en forma de lista o
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/paginacion2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/paginacion2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -399,7 +399,7 @@ Los usuarios pueden ordenar las filas de datos de la forma que les resulte más 
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/tabla-ordenación.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tabla-ordenación.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -419,7 +419,7 @@ Los usuarios pueden ordenar las columnas de datos de la forma que les resulte m�
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/tabla-ordenación-columnas.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tabla-ordenación-columnas.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -439,11 +439,11 @@ Los usuarios pueden seleccionar filas de las tablas y realizar acciones sobre el
 
 <h5>Ejemplos</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/seleccion2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/seleccion2.0.png' />
 
 Con opción de multiselección en un solo paso:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/multiseleccion.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/multiseleccion.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -465,7 +465,7 @@ Es un sistema idóneo para usuarios avanzados y tablas con gran cantidad de dato
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/tabla-filtrar.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tabla-filtrar.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -487,7 +487,7 @@ Es un sistema idóneo para usuarios avanzados y tablas con gran cantidad de dato
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/tabla-buscar.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/tabla-buscar.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -502,7 +502,7 @@ Los menús contextuales no se deben usar como único sistema de interacción con
 Para implementar el menú contextual se deben seguir las siguientes recomendaciones:
 
 <ul>
-<li>Usar una invitación para que el usuario active el menú. Puede ser mediante un "tooltip" que aparezca sobre el elemento cuando dejemos el ratón sobre él durante 1-2 segundos con el mensaje "Pulse el botón derecho para ver más opciones." Este tooltip podría ir acompañado de un cambio en el cursor del ratón (<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/context-menu2.png' /> ) cuando el usuario haga rollover sobre el elemento.</li>
+<li>Usar una invitación para que el usuario active el menú. Puede ser mediante un "tooltip" que aparezca sobre el elemento cuando dejemos el ratón sobre él durante 1-2 segundos con el mensaje "Pulse el botón derecho para ver más opciones." Este tooltip podría ir acompañado de un cambio en el cursor del ratón (<img src='https://uda-ejie.github.io/images/imgwikis/context-menu2.png' /> ) cuando el usuario haga rollover sobre el elemento.</li>
 <li>La forma más común de desplegar los menús contextuales es haciendo click con el botón derecho del ratón.</li>
 <li>Se debe desplegar sobre el elemento seleccionado, lo más cerca posible de él, aunque no debe ocultarlo.</li>
 </ul>
@@ -518,11 +518,11 @@ Para implementar el menú contextual se deben seguir las siguientes recomendacio
 
 Invita a pulsar el botón derecho para desplegar más acciones:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/menu-contextual-antes2.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/menu-contextual-antes2.png' />
 
 Presenta las acciones disponibles sobre el item seleccionado:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/menu-contextual2.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/menu-contextual2.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -540,7 +540,7 @@ Permite presentar los datos de manera jerárquica, estableciendo así relaciones
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/jerarquia2.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/jerarquia2.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -570,7 +570,7 @@ En caso de que se muestren todos los campos de los registros se recomienda utili
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/mtoformulario2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/mtoformulario2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -593,7 +593,7 @@ Si la tabla contiene más filas de las que se visualizan se recomienda utilizar 
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/mtoedicionlinea2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/mtoedicionlinea2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -616,7 +616,7 @@ Por ejemplo, la entidad pedido, que consta de los datos identificativos del pedi
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/mantenimiento-maestro-detalle.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/mantenimiento-maestro-detalle.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -651,9 +651,9 @@ Por ejemplo, en Wordpress la creación de un nuevo post se realiza en una pantal
 
 <h5>Ejemplos</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/msjedialogo2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/msjedialogo2.0.png' />
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/msjeerror2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/msjeerror2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -704,19 +704,19 @@ También puede ser útil mostrar previsualizaciones antes de realizar ciertas ac
 
 Mensaje de confirmación:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/feedbackok2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/feedbackok2.0.png' />
 
 Mensaje de error:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/feedbackerror2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/feedbackerror2.0.png' />
 
 Retroalimentación de formularios y edición (validaciones):
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/validacion2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/validacion2.0.png' />
 
 Estado de un proceso:
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/feedbackprocesando2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/feedbackprocesando2.0.png' />
 
 <h4>19. Contenidos relacionados</h4>
 
@@ -737,7 +737,7 @@ Cuando tengamos espacio suficiente será mejor utilizar controles inactivos, pon
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/accordion2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/accordion2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -756,7 +756,7 @@ El usuario puede seleccionar uno o varios archivos de su equipo y subirlos a la 
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/upload2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/upload2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -782,7 +782,7 @@ Las guías paso a paso suelen ser especialmente importantes para satisfacer las 
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/wizard2.0.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/wizard2.0.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -790,7 +790,7 @@ Las guías paso a paso suelen ser especialmente importantes para satisfacer las 
 
 Permite al usuario, introducir datos que serán enviados a un servidor para ser procesados. O bien presentar información de manera estructurada y ordenada, facilitando así su comprensión.
 
-Un patrón formulario debería implementar las guías de buenas prácticas de diseño de formularios web. En <img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/uda-mini-micro2.png' />, y por ende en RUP, estas recomendaciones de diseño ya están aplicadas en cada uno de los componentes que lo conforman. Por tanto, el componente formulario suministrado por RUP se centra en facilitar sus gestiones básicas indispensables: inicialización de campos, serialización de datos, envío y recepción de una o varias entidades de datos, etc.
+Un patrón formulario debería implementar las guías de buenas prácticas de diseño de formularios web. En <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />, y por ende en RUP, estas recomendaciones de diseño ya están aplicadas en cada uno de los componentes que lo conforman. Por tanto, el componente formulario suministrado por RUP se centra en facilitar sus gestiones básicas indispensables: inicialización de campos, serialización de datos, envío y recepción de una o varias entidades de datos, etc.
 
 <h5>Usar cuando</h5>Cuando el usuario desea almacenar información estructurada en un servidor y necesita que el sistema le asista y oriente en dicha tarea.
 
@@ -822,7 +822,7 @@ El usuario tiene todo lo necesario en el mismo sitio sin tener que navegar a otr
 
 En formato "combo":
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/multi-combo.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/multi-combo.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
@@ -840,7 +840,7 @@ Se presenta al usuario información jerarquizada, pudiendo identificar clarament
 
 <h5>Ejemplo</h5>
 
-<img src='https://github.com/UDA-EJIE/uda-ejie.github.io/blob/gh-pages/images/imgwikis/arbol.png' />
+<img src='https://uda-ejie.github.io/images/imgwikis/arbol.png' />
 
 <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones#-rup-" target="_self">Volver al índice</a>
 
