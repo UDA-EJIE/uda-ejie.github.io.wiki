@@ -1,6 +1,6 @@
 _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FDocumentacion)_
 
-Puedes descargarte la última versión completa de la documentación en un <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_b0VWazJGaW9PUk0&export=download'></a>archivo comprimido (documentacion-v2.4.5.zip)</a>, o si lo prefieres, desde aquí, puedes acceder directamente a ella:
+Puedes descargarte la última versión completa de la documentación en un <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_b0VWazJGaW9PUk0&export=download'>archivo comprimido (documentacion-v2.4.5.zip)</a>, o si lo prefieres, desde aquí, puedes acceder directamente a ella:
 
 <ul>
 <li><b>Arquitectura</b></li>
@@ -44,10 +44,10 @@ Puedes descargarte la última versión completa de la documentación en un <a hr
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-dialogov240'>Componentes RUP - Diálogo</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-fechav240'>Componentes RUP - Fecha</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-feedbackv244'>Componentes RUP - Feedback</a></li>
-<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-formulariov240'>Componentes_RUP - Formulario</a></li>
+<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-formulariov240'>Componentes RUP - Formulario</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-horav240'>Componentes RUP - Hora</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-idiomav240'>Componentes RUP - Idioma</a></li>
-<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-jerarquiav211'>Componentes_RUP - Jeraquía (deprecado)</a></li>
+<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-jerarquiav211'>Componentes RUP - Jeraquía (deprecado)</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-mantenimientov211'>Componentes RUP - Mantenimiento (deprecado)</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-mensajev240'>Componentes RUP - Mensaje</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-menuv240'>Componentes RUP - Menú</a></li>
@@ -59,8 +59,8 @@ Puedes descargarte la última versión completa de la documentación en un <a hr
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-tabla-avanzadav244'>Componentes RUP - Tabla Avanzada</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-tooltipv240'>Componentes RUP - Tooltip</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/componentes-rup-uploadv242'>Componentes RUP - Upload</a></li>
-<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-validatev241'>Componentes_RUP - Validación</a></li>
-<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-wizardv240'>Componentes_RUP - Wizard</a></li>
+<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-validatev241'>Componentes RUP - Validación</a></li>
+<li><a href='http://www.slideshare.net/andermartinez/componentes-rup-wizardv240'>Componentes RUP - Wizard</a></li>
 <li><a href='http://www.slideshare.net/andermartinez/desarrollo-rup-consejos-y-buenas-practicas'>Desarrollo RUP - Consejos y Buenas Prácticas</a></li>
 </ul>
 </ul>
