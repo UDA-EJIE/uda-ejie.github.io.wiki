@@ -2,6 +2,30 @@ _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t
 
 En esta sección mantendremos el historial de versiones liberadas.
 <br>
+<h3>2.4.6 (21-Marzo-2016)</h3>
+<hr/>
+<h4>Componentes RUP</h4>
+<ul>
+<li>Correción de bugs detectados en la versión anterior de los componentes</li>
+<li>Componente botonera: Utilizar un dropdown como mButton</li>
+<li>Componente pestañas: Mostrar un tooltip cuando se recorta el literal del título de la pestaña</li>
+<li>Componente tabla: Mostrar la tabla en una página concreta</li>
+</ul>
+<h4>Librería de utilidades X38</h4>
+<ul>
+<li>Logging: Modificación del nivel de log en caliente</li>
+</ul>
+
+_NOTA: Esta versión manteniene el componente rup.maint por compatibilidad con versiones anteriores._<br>
+En la sección UDA v2.4.6 (21-Marzo-2016) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_ZnVEa05mRzhUU2c&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
+<br>
+Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrollo, se recomienda guardar los cambios convenientemente en Subversion y
+<ul>
+<li>descomprimir y sustituir la carpeta rup en el proyecto de estáticos (codappStatics).</li>
+<li>modificar los ficheros ".inc" con la versión correspondiente de los patrones.</li>
+</ul>
+<br>
+<br>
 <h3>2.4.5 (24-Abril-2015)</h3>
 <hr/>
 <h4>Componentes RUP</h4>
@@ -11,7 +35,7 @@ En esta sección mantendremos el historial de versiones liberadas.
 <li>Nuevos eventos en el autocomplete, migas, tabla </li>
 </ul>
 _NOTA: Esta versión manteniene el componente rup.maint por compatibilidad con versiones anteriores._<br>
-En la sección UDA v2.4.5 (24-Abril-2015) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_WnRnZWhyUC1TQ3M&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
+En la sección UDA v2.4.5 (24-Abril-2015) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_NnJEWkFsYkNlbVU&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
 <br>
 Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrollo, se recomienda guardar los cambios convenientemente en Subversion y
 <ul>
