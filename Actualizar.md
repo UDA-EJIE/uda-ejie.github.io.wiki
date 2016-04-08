@@ -16,7 +16,7 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
 
 <b>Para modificar la versión de los componentes RUP</b>
 <ol>
-<li>Cambiar la carpeta <code>xxxStatics\WebContent</code>\rup por la carpeta incluida en el fichero <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_YjZjaXhkenBxcWM&export=download'>rup-v2.4.6.zip</a></li>
+<li>Cambiar la carpeta <code>xxxStatics\WebContent</code>\rup por la carpeta incluida en el fichero <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_SEw3VE1wQzNzSlk&export=download'>rup-v2.4.6.zip</a></li>
 <li>Modificar la inclusión de los ficheros CSS y JS:<br>
 <br>
 <blockquote><code>&lt;xxxYYY&gt;War\WebContent</code>\WEB-INF\layouts\includes\rup.styles.min.inc<br>
@@ -108,7 +108,7 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
 </code></pre>
 </li></blockquote></blockquote>
 
-<ul><li>NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QV9YMVFXcVBRTXc&export=download'>templates-v2.4.6.zip</a></li></ul>
+<ul><li>NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_N1JoWHBQd1VXV0E&export=download'>templates-v2.4.6.zip</a></li></ul>
 
 <li>Actualizar el repositorio de dependencias Maven con la nueva <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_NDVVVUZjaE1TSUU&export=download'>versión 2.4.6</a>, que contiene la nueva versión de la librería  (<a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_LXAyTnpzWkVjZXM&export=download'>x38ShLibClasses</a>)</li>
 
@@ -135,7 +135,7 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
 </ul>
 </li>
 
-<li>Finalmente, no olvides actualizar el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U0p3OFloTERDLVU&export=download'>Plugin UDA (v2.4.0)</a> y las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QV9YMVFXcVBRTXc&export=download'>Plantillas (v2.4.6)</a>, o si lo prefieres el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_RWdUbk5ib3g5MDA&export=download'>Eclipse Helios UDA (v2.4.6)</a> completo.<br>
+<li>Finalmente, no olvides actualizar el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U0p3OFloTERDLVU&export=download'>Plugin UDA (v2.4.0)</a> y las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_N1JoWHBQd1VXV0E&export=download'>Plantillas (v2.4.6)</a>, o si lo prefieres el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TGhXZk5xSXpMbUU&export=download'>Eclipse Helios UDA (v2.4.6)</a> completo.<br>
 </li>
 </ol>
 <p>
