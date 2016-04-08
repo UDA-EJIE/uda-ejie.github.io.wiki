@@ -14,13 +14,13 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
 <li><a href='http://maven.apache.org/' target="_blank">Apache Maven</a> versión 2.0.9 o superior (se ha validado también con la versión 3.0)</li>
 <ul>
 <li>Configurar las variables de entorno M2_HOME, M2_REPO y el fichero settings.xml</li>
-<li>Descomprimir el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TEllbWM4ZXcxTFk&export=download'>repositorio suministrado</a>, el cual además de contener la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U3NwbHhnbG5vMXM&export=download'>x38ShLibClasses</a> y de XLNetS, evitará la descarga de todas las librerías necesarias desde Internet</li>
+<li>Descomprimir el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_NDVVVUZjaE1TSUU&export=download'>repositorio suministrado</a>, el cual además de contener la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_LXAyTnpzWkVjZXM&export=download'>x38ShLibClasses</a> y de XLNetS, evitará la descarga de todas las librerías necesarias desde Internet</li>
 </ul>
 
 <li><a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>Librerías de infraestructura</a>, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>usr.rar</a> en la unidad de disco seleccionada</li>
 </ul>
 
-Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse,<a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TDIybWVPaEJBS0E&export=download'>Helios UDA</a>, ejecutar Eclipse, y seguir los siguientes pasos:
+Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TGhXZk5xSXpMbUU&export=download'>Helios UDA</a>, ejecutar Eclipse, y seguir los siguientes pasos:
 <ul>
 <li>Activando la perspectiva "JavaEE", dar de alta un nuevo servidor de aplicaciones. En la pestaña "Servers", con botón derecho, activar "New>Server", configurando el "Oracle Weblogic Server 11g" instalado previamente</li>
 <li>En la ventana "Window>Preferences":</li>
@@ -78,7 +78,7 @@ Eclipse solicitará reiniciarse para crear correctamente todos los ficheros.<br>
 <br>
 </li>
 
-<li><b>Actualizar las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_RUtDU3pSLVZ5Smc&export=download'>plantillas de generación de código</a></b> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
+<li><b>Actualizar las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_N1JoWHBQd1VXV0E&export=download'>plantillas de generación de código</a></b> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
 <br>
 NOTA: Se recomienda borrar la carpeta "ECLIPSE_HOME\templates\" para garantizar la  correcta eliminación de las plantillas anteriores.<br>
 <br>
@@ -89,7 +89,7 @@ NOTA: Se recomienda borrar la carpeta "ECLIPSE_HOME\templates\" para garantizar 
 Además recuerde que deberá instalar también:<br>
 <ul>
 <li>Las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_amloVEpLX0RKTlU&export=download'>extensiones de Hibernate Tools</a></li>
-<li>La librería <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U3NwbHhnbG5vMXM&export=download'>"x38ShLibClasses-x.x.x.jar"</a></li>
+<li>La librería <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_LXAyTnpzWkVjZXM&export=download'>"x38ShLibClasses-x.x.x.jar"</a></li>
 </ul>
 
 <br>
