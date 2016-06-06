@@ -12,6 +12,133 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 Si lo que buscas es información sobre como mantener tu entorno de desarrollo actualizado, debes consultar la sección <a href='https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar'>"Instalar"</a>.<br>
 <br>
 <br>
+<h3>v2.4.7 (31-Mayo-2016)</h3>
+
+<b>Para modificar la versión de los componentes RUP</b>
+<ol>
+<li>Cambiar la carpeta <code>xxxStatics\WebContent</code>\rup por la carpeta incluida en el fichero <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_NzdTS0d6R0w0OXM&export=download'>rup-v2.4.7.zip</a></li>
+<li>Modificar la inclusión de los ficheros CSS y JS:<br>
+<br>
+<blockquote><code>&lt;xxxYYY&gt;War\WebContent</code>\WEB-INF\layouts\includes\rup.styles.min.inc<br>
+<blockquote>Sustituir la línea 6:<br>
+<pre><code>&lt;!-- BASE (sub-productos para patrones) --&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/rup.min-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+</code></pre></blockquote></blockquote>
+<blockquote><code>&lt;xxxYYY&gt;War\WebContent</code>\WEB-INF\layouts\includes\rup.styles.inc<br>
+<blockquote>Sustituir las líneas 11-35:<br>
+<pre><code>&lt;!-- Patrones (basic-theme) --&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.sprite-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.base-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.accordion-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.autocomplete-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.breadCrumb-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.combo-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.contextMenu-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.date-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.feedback-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.grid-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.grid.jerarquia-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.lang-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.menu-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.messages-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.report-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.table-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.tabs-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.time-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.toolbar-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.tooltip-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.upload-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.validate-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.wizard-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.tree-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+<br>
+</code></pre></blockquote></blockquote>
+
+<blockquote><code>&lt;xxxYYY&gt;War\WebContent</code>\WEB-INF\layouts\includes\rup.scripts.min.inc<br>
+<blockquote>Modificar la línea 17:<br>
+<pre><code>&lt;script src="${staticsUrl}/rup/scripts/min/rup.min-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+</code></pre>
+</blockquote></blockquote>
+
+<blockquote><code>&lt;xxxYYY&gt;War\WebContent</code>\WEB-INF\layouts\includes\rup.scripts.inc<br>
+<blockquote>Modificar las líneas 22-24 y 59-98:<br>
+<pre><code>&lt;!-- RUP-CORE --&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.utils-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.base-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.compatibility-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+<br>
+...<br>
+<br>
+&lt;!-- Patrones RUP --&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.accordion-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.autocomplete-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.breadCrumb-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.combo-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.contextMenu-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.date-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.dialog-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.feedback-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.form-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.grid-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.grid.jerarquia-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.lang-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.menu-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.message-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.report-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.core-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.contextMenu-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.filter-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.search-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.toolbar-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.feedback-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.fluid-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.formEdit-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.inlineEdit-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.multiselection-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.jerarquia-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup_table/rup.table.masterDetail-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.tabs-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.time-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.toolbar-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.tooltip-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.upload-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.validate-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.wizard-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.tree-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+</code></pre>
+</li></blockquote></blockquote>
+
+<ul><li>NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_OFdMX0llYlc5VDg&export=download'>templates-v2.4.7.zip</a></li></ul>
+
+<li>Actualizar el repositorio de dependencias Maven con la nueva <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_dzVPQWp1YWl1ZDQ&export=download'>versión 2.4.7</a>, que contiene la nueva versión de la librería  (<a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_dUxGLXhXWTdhUlE&export=download'>x38ShLibClasses</a>)</li>
+
+<li>Actualizar el fichero "<code>pom.xml</code>" del proyecto <code>xxxEAR</code> para dejar acorde las dependencias de las librerías:<br>
+<br>
+<ul>
+<li>Actualizar la versión de x38:<br>
+<pre><code>&lt;dependency&gt;<br>
+    ...<br>
+	&lt;org.springframework.version&gt;3.1.2.RELEASE&lt;/org.springframework.version&gt;<br>
+	&lt;org.springframework.security.version&gt;3.1.2.RELEASE&lt;/org.springframework.security.version&gt;<br>
+	&lt;org.logback.version&gt;1.0.6&lt;/org.logback.version&gt;<br>
+	&lt;org.slf4j.version&gt;1.6.6&lt;/org.slf4j.version&gt;<br>
+    &lt;com.ejie.x38.version&gt;2.4.7-RELEASE&lt;/com.ejie.x38.version&gt;<br>
+&lt;/dependency&gt;<br>
+<br>
+</code></pre>
+</li>
+
+<li>Abre el "<code>build.xml</code>" del proyecto <code>xxxEAR</code> con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)</li>
+<li>Ejecuta la tarea "mavenRunDependencies" (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías <code>xxxEAR\APP_INF\lib</code></li>
+<li>Sobre el proyecto <code>xxxEAR</code> pulsa F5 (Refresh)</li>
+<li>Borra versión o versiones anteriores, en caso de que permanezca alguna</li>
+</ul>
+</li>
+
+<li>Finalmente, no olvides actualizar el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U0p3OFloTERDLVU&export=download'>Plugin UDA (v2.4.0)</a> y las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_OFdMX0llYlc5VDg&export=download'>Plantillas (v2.4.7)</a>, o si lo prefieres el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_ald2N2ZCUk85RXc&export=download'>Eclipse Helios UDA (v2.4.7)</a> completo.<br>
+</li>
+</ol>
+<p>
 <h3>v2.4.6 (21-Marzo-2016)</h3>
 
 <b>Para modificar la versión de los componentes RUP</b>
