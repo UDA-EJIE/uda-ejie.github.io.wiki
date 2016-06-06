@@ -20,7 +20,6 @@
 <ul>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Formacion">Formación</a></li>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Videos">Videos</a></li>
-<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Roadmap">Roadmap</a></li>
 </ul>
 </li>
 
