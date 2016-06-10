@@ -29,6 +29,7 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
 <pre><code>&lt;!-- Patrones (basic-theme) --&gt;<br>
 &lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.sprite-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
 &lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.base-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
+&lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.button-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
 &lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.accordion-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
 &lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.autocomplete-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
 &lt;link href="${staticsUrl}/rup/basic-theme/theme.rup.breadCrumb-2.4.7.css" rel="stylesheet" type="text/css" /&gt;<br>
@@ -77,6 +78,7 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
 &lt;script src="${staticsUrl}/rup/scripts/rup.contextMenu-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
 &lt;script src="${staticsUrl}/rup/scripts/rup.date-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
 &lt;script src="${staticsUrl}/rup/scripts/rup.dialog-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
+&lt;script src="${staticsUrl}/rup/scripts/rup.button-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
 &lt;script src="${staticsUrl}/rup/scripts/rup.feedback-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
 &lt;script src="${staticsUrl}/rup/scripts/rup.form-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
 &lt;script src="${staticsUrl}/rup/scripts/rup.grid-2.4.7.js" type="text/javascript"&gt;&lt;/script&gt;<br>
