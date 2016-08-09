@@ -20,7 +20,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
 <li><a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>Librerías de infraestructura</a>, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>usr.rar</a> en la unidad de disco seleccionada</li>
 </ul>
 
-Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_ald2N2ZCUk85RXc&export=download'>Helios UDA</a>, ejecutar Eclipse, y seguir los siguientes pasos:
+Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_OXlHMFJwb2ROU28&export=download'>Helios UDA</a>, ejecutar Eclipse, y seguir los siguientes pasos:
 <ul>
 <li>Activando la perspectiva "JavaEE", dar de alta un nuevo servidor de aplicaciones. En la pestaña "Servers", con botón derecho, activar "New>Server", configurando el "Oracle Weblogic Server 11g" instalado previamente</li>
 <li>En la ventana "Window>Preferences":</li>
@@ -56,7 +56,7 @@ El asistente de generación de proyectos de <img src='https://uda-ejie.github.io
 También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento ["Instalacion\_PC\_local\_WLS11\_proveedores.pdf"](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_b0VWazJGaW9PUk0&export=download).
 
 <br>
-En el caso de que solo quiera instalar el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U0p3OFloTERDLVU&export=download'>plugin UDA</a> en Eclipse, deberá realizar los siguientes pasos:<br>
+En el caso de que solo quiera instalar el <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_YkEyZUlEb1dvRnM&export=download'>plugin UDA</a> en Eclipse, deberá realizar los siguientes pasos:<br>
 <ol>
 <li><b>Desinstalar la versión previa del plugin</b> realizando las siguientes acciones:</li>
 <ul>
@@ -70,7 +70,7 @@ En el caso de que solo quiera instalar el <a href='https://docs.google.com/uc?au
 <br>
 </li>
 </ul>
-<li><b>Instalar la nueva versión del <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_U0p3OFloTERDLVU&export=download'>plugin UDA</a></b> para lo que se debe descargar y descomprimir en una ubicación temporal para proceder a su instalación.<br>
+<li><b>Instalar la nueva versión del <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_YkEyZUlEb1dvRnM&export=download'>plugin UDA</a></b> para lo que se debe descargar y descomprimir en una ubicación temporal para proceder a su instalación.<br>
 <br>
 En "Eclipse>Window>Preferences>Available Software Site", crear un site que referencie la ubicación temporal e instalarlo desde "Eclipse>Help>Install New Software", seleccionándolo.<br>
 <br>
@@ -78,7 +78,7 @@ Eclipse solicitará reiniciarse para crear correctamente todos los ficheros.<br>
 <br>
 </li>
 
-<li><b>Actualizar las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_OFdMX0llYlc5VDg&export=download'>plantillas de generación de código</a></b> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
+<li><b>Actualizar las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_dWZjak5UYmRpUk0&export=download'>plantillas de generación de código</a></b> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
 <br>
 NOTA: Se recomienda borrar la carpeta "ECLIPSE_HOME\templates\" para garantizar la  correcta eliminación de las plantillas anteriores.<br>
 <br>
