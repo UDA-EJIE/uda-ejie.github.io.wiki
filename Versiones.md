@@ -2,6 +2,27 @@ _[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t
 
 En esta sección mantendremos el historial de versiones liberadas.
 <br>
+<h3>2.4.8 (9-Agosto-2016)</h3>
+<hr/>
+<h4>Componentes RUP</h4>
+<ul>
+<li><a href='https://github.com/UDA-EJIE/udaRUP/issues?q=milestone%3Av2.4.8+label%3Abug' target='_blank'>Correción de bugs detectados en la versión anterior de los componentes</a></li>
+</ul>
+<h4>Plugin UDA</h4>
+<ul>
+<li><a href='https://github.com/UDA-EJIE/udaPlugin/issues?q=milestone%3Av2.4.8' target='_blank'>Plugin UDA: Adecuación de la cadena de conexión a base de datos usando Service Name</a></li>
+</ul>
+
+_NOTA: Esta versión manteniene el componente rup.maint por compatibilidad con versiones anteriores._<br>
+En la sección UDA v2.4.8 (9-Agosto-2016) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TFMxZFVrMFJDQVk&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
+<br>
+Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrollo, se recomienda guardar los cambios convenientemente en Subversion y
+<ul>
+<li>descomprimir y sustituir la carpeta rup en el proyecto de estáticos (codappStatics).</li>
+<li>modificar los ficheros ".inc" con la versión correspondiente de los patrones.</li>
+</ul>
+<br>
+<br>
 <h3>2.4.7 (31-Mayo-2016)</h3>
 <hr/>
 <h4>Componentes RUP</h4>
