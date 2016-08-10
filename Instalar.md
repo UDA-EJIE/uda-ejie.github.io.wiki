@@ -20,7 +20,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
 <li><a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>Librerías de infraestructura</a>, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download'>usr.rar</a> en la unidad de disco seleccionada</li>
 </ul>
 
-Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_OXlHMFJwb2ROU28&export=download'>Helios UDA</a>, ejecutar Eclipse, y seguir los siguientes pasos:
+Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_eng5RmV1YTk3Z1E&export=download'>Helios UDA</a>, ejecutar Eclipse, y seguir los siguientes pasos:
 <ul>
 <li>Activando la perspectiva "JavaEE", dar de alta un nuevo servidor de aplicaciones. En la pestaña "Servers", con botón derecho, activar "New>Server", configurando el "Oracle Weblogic Server 11g" instalado previamente</li>
 <li>En la ventana "Window>Preferences":</li>
@@ -78,7 +78,7 @@ Eclipse solicitará reiniciarse para crear correctamente todos los ficheros.<br>
 <br>
 </li>
 
-<li><b>Actualizar las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_dWZjak5UYmRpUk0&export=download'>plantillas de generación de código</a></b> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
+<li><b>Actualizar las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_b3dWblVzVTJOT0E&export=download'>plantillas de generación de código</a></b> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
 <br>
 NOTA: Se recomienda borrar la carpeta "ECLIPSE_HOME\templates\" para garantizar la  correcta eliminación de las plantillas anteriores.<br>
 <br>

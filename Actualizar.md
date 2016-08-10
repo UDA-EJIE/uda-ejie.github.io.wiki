@@ -108,7 +108,7 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
 &lt;script src="${staticsUrl}/rup/scripts/rup.tree-2.4.8.js" type="text/javascript"&gt;&lt;/script&gt;<br>
 </code></pre></blockquote></blockquote>
 <br>
-NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_dWZjak5UYmRpUk0&export=download'>templates-v2.4.8.zip</a>
+NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_b3dWblVzVTJOT0E&export=download'>templates-v2.4.8.zip</a>
 </li>
 </ol>
 <br>
@@ -130,14 +130,14 @@ NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.go
 <li>En "Eclipse>Window>Preferences>Available Software Site", crear un site que referencie la ubicación temporal e instalarlo desde "Eclipse>Help>Install New Software", seleccionándolo.</li>
 <li>Eclipse solicitará reiniciarse para crear correctamente todos los ficheros.</li>
 </ul>
-<li><b>Actualizar</b> las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_dWZjak5UYmRpUk0&export=download'>plantillas de generación de código</a> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
+<li><b>Actualizar</b> las <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_b3dWblVzVTJOT0E&export=download'>plantillas de generación de código</a> descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".<br>
 <br>
 NOTA: Se recomienda borrar la carpeta "ECLIPSE_HOME\templates\" para garantizar la  correcta eliminación de las plantillas anteriores.<br>
 <br>
 </li>
 </ul>
 <br>
-Como alternativa se puede descargar el eclipse configurado con la última versión del plugin y las plantillas (<a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_OXlHMFJwb2ROU28&export=download'>Eclipse Helios UDA (v2.4.8)</a>).<br></li>
+Como alternativa se puede descargar el eclipse configurado con la última versión del plugin y las plantillas (<a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_eng5RmV1YTk3Z1E&export=download'>Eclipse Helios UDA (v2.4.8)</a>).<br></li>
 <p>
 <h3>v2.4.7 (31-Mayo-2016)</h3>
 
