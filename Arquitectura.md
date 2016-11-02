@@ -1,5 +1,3 @@
-_[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FArquitectura)_
-
 Para poder decidir que deben generar los asistentes de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />, previamente se han identificado y definido los componentes software básicos que compondrán el sistema final así como sus responsabilidades y modelos de interacción, es decir, primero se ha establecido su arquitectura y después cómo se automatiza su generación. Es evidente por lo tanto que los sistemas desarrollados a partir de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> siguen siempre una arquitectura predefinida.
 
 <h3>Arquitectura conceptual</h3>
