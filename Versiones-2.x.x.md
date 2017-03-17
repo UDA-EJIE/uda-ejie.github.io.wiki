@@ -10,7 +10,8 @@ En esta sección mantendremos el historial de versiones liberadas.
 <ul>
 <li>Permitir la <a href='https://github.com/UDA-EJIE/udaLib/issues?q=milestone%3Av2.4.9' target='_blank'></a>configuración de la pantalla de login de Xlnets</a></li>
 </ul>
-_NOTA: Esta versión manteniene el componente rup.maint por compatibilidad con versiones anteriores._<br>
+
+_NOTA: Esta versión mantiene el componente rup.maint por compatibilidad con versiones anteriores._<br>
 En la sección UDA v2.4.9 (24-Febrero-2017) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
 <br>
 Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrollo, se recomienda guardar los cambios convenientemente en Subversion y
@@ -31,7 +32,7 @@ Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrol
 <li><a href='https://github.com/UDA-EJIE/udaPlugin/issues?q=milestone%3Av2.4.8' target='_blank'>Plugin UDA: Adecuación de la cadena de conexión a base de datos usando Service Name</a></li>
 </ul>
 
-_NOTA: Esta versión manteniene el componente rup.maint por compatibilidad con versiones anteriores._<br>
+_NOTA: Esta versión mantiene el componente rup.maint por compatibilidad con versiones anteriores._<br>
 En la sección UDA v2.4.8 (9-Agosto-2016) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TFMxZFVrMFJDQVk&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
 <br>
 Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrollo, se recomienda guardar los cambios convenientemente en Subversion y
