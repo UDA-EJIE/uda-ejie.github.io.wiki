@@ -1,7 +1,13 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 3.0.0. En caso necesario, también se puede acceder al [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones2).
 
-###3.0.0 (24-Febero-2017)
-=========================
+### 3.0.0 (24-Febero-2017)
+
+***
+
+
+> **NOTA: Esta versión rompe la compatibilidad con las versiones 2.x.x**
+
+
 
 #### Servidor
 * Oracle Weblogic Server 10.3.6
@@ -20,7 +26,5 @@ Incluye los plugins OEPE, Hibernate Tools, Subversive, [plugin UDA](https://docs
 * jQuery 1.12.4
 * jQueryUI 1.12.0
 
-
-**NOTA: Esta versión no es compatible con las anteriores**
 
 En la sección UDA v3.0.0 (24-Febrero-2017) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download') podrás encontrar la lista de cambios realizados en esta versión.
