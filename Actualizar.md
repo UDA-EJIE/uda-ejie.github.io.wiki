@@ -108,7 +108,7 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
 &lt;script src="${staticsUrl}/rup/scripts/rup.tree-2.4.9.js" type="text/javascript"&gt;&lt;/script&gt;<br>
 </code></pre></blockquote></blockquote>
 <br>
-NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TmlxTUw5bndBMW8&export=download'>templates-v2.4.9.zip</a>
+NOTA: Los ficheros actualizados puedes obtenerlos desde <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_eEZLVDJ2cmRPWms&export=download'>templates-v2.4.9.zip</a>
 </li>
 </ol>
 <br>
