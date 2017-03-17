@@ -19,10 +19,10 @@ El espíritu del proyecto, y por tanto su principal objetivo, es aumentar la pro
 Si te interesa verlo en funcionamiento puedes ver
 <ul>
 <li>los <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Videos">videos</a></li>
-<li>la <a href='http://www.ejie.eus/x21aPilotoPatronesWar/' target="_blank">aplicación de demostración</a></li>
+<li>la <a href='http://www.ejie.eus/x21aAppWar/' target="_blank">aplicación de demostración</a></li>
 </ul>
 
-Y también puedes profundizar en 
+Y también puedes profundizar en
 <ul>
 <li>las <a href='https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Arquitectura'>guías, y recomendaciones funcionales y técnicas</a></li>
 <li>las <a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Componentes">utilidades, herramientas, librerías, plugins</a></li>
@@ -30,7 +30,7 @@ Y también puedes profundizar en
 <li>la <a href='https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Documentacion'>documentación</a></li>
 </ul>
 
-Si, por el contrario, quieres pasar a la acción 
+Si, por el contrario, quieres pasar a la acción
 <ul>
 <li>partiendo de cero, consulta cómo <a href='https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar'>Instalar</a></li>
 <li>si ya has instalado alguna versión anteriormente, puedes ver cómo <a href='https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar'>Actualizar</a> desde tu <a href='https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones'>versión</a> </li>
