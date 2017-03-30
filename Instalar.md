@@ -16,7 +16,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
 * [Librerías de infraestructura](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download), necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero [usr.rar](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download) en la unidad de disco seleccionada
 
 
-Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, [Neon UDA](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_M09pS2NuTlptVjQ&export=download), ejecutar Eclipse, y seguir los siguientes pasos:
+Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, [Neon UDA](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TVBrNzFOZDFFb3c&export=download), ejecutar Eclipse, y seguir los siguientes pasos:
 * Activando la perspectiva "JavaEE", dar de alta un nuevo servidor de aplicaciones. En la pestaña "Servers", con botón derecho, activar "New>Server", configurando el "Oracle Weblogic Server 11g" instalado previamente.
 * En la ventana "Window>Preferences":
 

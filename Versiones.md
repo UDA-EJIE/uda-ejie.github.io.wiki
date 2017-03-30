@@ -1,13 +1,20 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 3.0.0. En caso necesario, también se puede acceder al [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones2).
 
+### 3.0.1 (27-Marzo-2017)
+***
+
+#### RUP
+Corrección de bugs para [facilitar la migración](https://github.com/UDA-EJIE/udaRUP/commit/53f85e6b3b3b0769ca40e478994fa6aa94b43837) de proyectos en versión 2.x.x a versión 3.x.x.
+Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=milestone%3Av3.0.1).
+
+En la sección UDA v3.0.1 (27-Marzo-2017) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
+
+
 ### 3.0.0 (24-Febero-2017)
 
 ***
 
-
 > **NOTA: Esta versión rompe la compatibilidad con las versiones 2.x.x**
-
-
 
 #### Servidor
 * Oracle Weblogic Server 10.3.6
