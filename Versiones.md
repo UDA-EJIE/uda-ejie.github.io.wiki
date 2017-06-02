@@ -5,12 +5,12 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 ***
 
 #### RUP
-Corrección de bugs en la [integración con los portales de Euskadi.eus](https://github.com/UDA-EJIE/udaRUP/issues/48).
-Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.1.0).
+* Corrección de bugs en la [integración con los portales de Euskadi.eus](https://github.com/UDA-EJIE/udaRUP/issues/48).
+* Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.1.0).
 
 #### LIB
-Appender de Logback para facilitar la integración con infraestructura de trazas
-Validación de campos Order by mediante Whitelist
+* Appender de logback para facilitar la integración con infraestructura de trazas.
+* Validación de campos Order by mediante Whitelist.
 
 En la sección UDA v3.1.0 (1-Junio-2017) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
 
@@ -19,8 +19,8 @@ En la sección UDA v3.1.0 (1-Junio-2017) del archivo [ChangeLog.txt](https://doc
 ***
 
 #### RUP
-Corrección de bugs para [facilitar la migración](https://github.com/UDA-EJIE/udaRUP/commit/53f85e6b3b3b0769ca40e478994fa6aa94b43837) de proyectos en versión 2.x.x a versión 3.x.x.
-Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=milestone%3Av3.0.1).
+* Corrección de bugs para [facilitar la migración](https://github.com/UDA-EJIE/udaRUP/commit/53f85e6b3b3b0769ca40e478994fa6aa94b43837) de proyectos en versión 2.x.x a versión 3.x.x.
+* Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=milestone%3Av3.0.1).
 
 En la sección UDA v3.0.1 (27-Marzo-2017) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
 

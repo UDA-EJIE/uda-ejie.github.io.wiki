@@ -1,5 +1,6 @@
-En esta página tratamos de recoger toda la documentación de los componentes de UDA:
+En esta página tratamos de recoger toda la documentación de UDA a partir de la versión 3:
 
+####Documentación 3.x
 
 * **Arquitectura**
   * [Arquitectura Conceptual](http://www.slideshare.net/andermartinez/arquitectura-conceptualv110)
@@ -58,3 +59,8 @@ En esta página tratamos de recoger toda la documentación de los componentes de
     * [Plugin - Guía de Desarrollo](http://www.slideshare.net/andermartinez/plugin-uda-guiadedesarrollov110)
     * [Plugin - Guía de uso de plantillas](http://www.slideshare.net/andermartinez/plugin-uda-guiadeusodeplantillasv110)
     * [Plugin - Guía de uso](http://www.slideshare.net/andermartinez/plugin-uda-guiadeusodelpluginv110)
+
+
+####Documentación 2.x
+
+La documentación se puede encontrar en el [siguiente fichero](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_MlN3U3g5ODE3b2s&export=download)
