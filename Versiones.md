@@ -1,5 +1,20 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 3.0.0. En caso necesario, también se puede acceder al [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+
+### 3.1.0 (1-Junio-2017)
+***
+
+#### RUP
+Corrección de bugs en la [integración con los portales de Euskadi.eus](https://github.com/UDA-EJIE/udaRUP/issues/48).
+Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.1.0).
+
+#### LIB
+Appender de Logback para facilitar la integración con infraestructura de trazas
+Validación de campos Order by mediante Whitelist
+
+En la sección UDA v3.1.0 (1-Junio-2017) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
+
+
 ### 3.0.1 (27-Marzo-2017)
 ***
 

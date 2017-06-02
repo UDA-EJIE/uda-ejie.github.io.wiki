@@ -10,13 +10,13 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
 
 * <a href='http://maven.apache.org/' target="_blank">Apache Maven</a> versión 2.0.9 o superior
   * Configurar las variables de entorno M2_HOME, M2_REPO y el fichero settings.xml
-  * Descomprimir el [repositorio suministrado](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_Zk8xSnhWRkRVVkE&export=download), el cual además de contener la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> [x38ShLibClasses](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_T0sxbWV5eUV4THM&export=download) y de XLNetS, evitará la descarga de todas las librerías necesarias desde Internet
+  * Descomprimir el [repositorio suministrado](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_Tnl5eGJiUE9JV28&export=download), el cual además de contener la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> [x38ShLibClasses](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_VUFOQVRWdl9pMWc&export=download) y de XLNetS, evitará la descarga de todas las librerías necesarias desde Internet
 
 
 * [Librerías de infraestructura](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download), necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero [usr.rar](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_V2NuX0FtY3ItRUk&export=download) en la unidad de disco seleccionada
 
 
-Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, [Neon UDA](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_S21UaHV0dXM5cWM&export=download), ejecutar Eclipse, y seguir los siguientes pasos:
+Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, [Neon UDA](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_ZWZ0RG1jRW5sNVk&export=download), ejecutar Eclipse, y seguir los siguientes pasos:
 * Activando la perspectiva "JavaEE", dar de alta un nuevo servidor de aplicaciones. En la pestaña "Servers", con botón derecho, activar "New>Server", configurando el "Oracle Weblogic Server 11g" instalado previamente.
 * En la ventana "Window>Preferences":
 
@@ -48,13 +48,13 @@ En el caso de que solo quiera instalar el [plugin UDA](https://docs.google.com/u
 
    En "Eclipse>Window>Preferences>Available Software Site", crear un site que referencie la ubicación temporal e instalarlo desde "Eclipse>Help>Install New Software", seleccionándolo. Eclipse solicitará reiniciarse para crear correctamente todos los ficheros.
 
-3. **Actualizar las [plantillas de generación de código](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_TmlxTUw5bndBMW8&export=download)** descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".
+3. **Actualizar las [plantillas de generación de código](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_MXJyM1hlX1FFU1U&export=download)** descargándolas y almacenándolas en el directorio templates bajo "ECLIPSE_HOME".
   NOTA: Se recomienda borrar la carpeta "ECLIPSE_HOME\templates\" para garantizar la  correcta eliminación de las plantillas anteriores.
 
 
 Además recuerde que deberá instalar también:<br>
 * Las [extensiones de Hibernate Tools](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_d25mUE9USjdPTUE&export=download)
-* La librería [x38ShLibClasses-x.x.x.jar](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_T0sxbWV5eUV4THM&export=download)
+* La librería [x38ShLibClasses-x.x.x.jar](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_VUFOQVRWdl9pMWc&export=download)
 
 
 Si se va a utilizar <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> en un entorno distinto al de EJIE-GV se recomienda adaptar las plantillas suministradas a su contenedor preferido.
