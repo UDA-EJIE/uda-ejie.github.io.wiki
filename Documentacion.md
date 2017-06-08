@@ -3,26 +3,25 @@ En esta página tratamos de recoger toda la documentación de UDA a partir de la
 ### Documentación 3.x
 
 * **Arquitectura**
-  * [Arquitectura Conceptual](http://www.slideshare.net/andermartinez/arquitectura-conceptualv110)
-  * [Selección de tecnologías](http://www.slideshare.net/andermartinez/seleccion-tecnologiasv200-20940899)
+  * [Arquitectura Conceptual](https://github.com/UDA-EJIE/udaLib/blob/master/doc/architecture/Arquitectura_Conceptual.v1.1.0.pdf)
 
 
 * **Guías de uso**
-  * [Guía de Desarrollo](http://www.slideshare.net/andermartinez/guia-desarrollov110)
-  * [Guía de Desarrollo de Web Services](http://www.slideshare.net/andermartinez/guia-desarrollo-webservicesv101)
-  * [Anexo - Serialización](http://www.slideshare.net/andermartinez/anexo-configuracion-yusodejackson)
-  * [Anexo - Excepciones](http://www.slideshare.net/andermartinez/anexo-gestion-deexcepciones)
-  * [Anexo - Properties](http://www.slideshare.net/andermartinez/anexo-gestion-deproperties)
-  * [Anexo - Seguridad](http://www.slideshare.net/andermartinez/anexo-gestion-deseguridad)
-  * [Anexo - Validaciones](http://www.slideshare.net/andermartinez/anexo-gestion-devalidaciones)
-  * [Anexo - Internacionalización](http://www.slideshare.net/andermartinez/anexo-gestion-idiomatica)
-  * [Anexo - Informes](https://www.slideshare.net/andermartinez/uda-anexo-generacion-deinformes)
-  * [Anexo - WebDAV](http://www.slideshare.net/andermartinez/anexo-uso-webdavv100)
-  * [Anexo - Emulación xhr iframes](http://www.slideshare.net/andermartinez/anexo-emulacion-xhriframes)
+  * [Guía de Desarrollo](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Guia_Desarrollo.v1.1.0.pdf)
+  * [Guía de Desarrollo de Web Services](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Guia_Desarrollo_Web_Services.v1.0.2.pdf)
+  * [Anexo - Serialización](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Configuracion_y_uso_de_Jackson.pdf)
+  * [Anexo - Excepciones](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Gestion_de_excepciones.pdf)
+  * [Anexo - Properties](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Gestion_de_properties.pdf)
+  * [Anexo - Seguridad](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Gestion_de_seguridad.pdf)
+  * [Anexo - Validaciones](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Gestion_de_validaciones.pdf)
+  * [Anexo - Internacionalización](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Gestion_idiomatica.pdf)
+  * [Anexo - Informes](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Generacion_de_informes.pdf)
+  * [Anexo - WebDAV](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Uso_webDAV.v1.0.0.pdf)
+  * [Anexo - Emulación xhr iframes](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Emulacion_xhr_iframes.pdf)
 
 
 * **Instalación**
-    * [Instalación PC local ](http://www.slideshare.net/andermartinez/instalacion-pc-localwls11proveedoresv143)
+    * [Instalación PC local ](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/install/Instalacion_PC_local_WLS11_proveedores.v1.4.3.pdf)
 
 
 * **Patrones**
@@ -56,9 +55,10 @@ En esta página tratamos de recoger toda la documentación de UDA a partir de la
 
 
 * **Plugin UDA**
-    * [Plugin - Guía de Desarrollo](http://www.slideshare.net/andermartinez/plugin-uda-guiadedesarrollov110)
-    * [Plugin - Guía de uso de plantillas](http://www.slideshare.net/andermartinez/plugin-uda-guiadeusodeplantillasv110)
-    * [Plugin - Guía de uso](http://www.slideshare.net/andermartinez/plugin-uda-guiadeusodelpluginv110)
+    * [Plugin - Guía de Desarrollo](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/Plugin_UDA-Guia_de_desarrollo.v.1.1.0.pdf)
+    * [Plugin - Guía de uso de plantillas](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/Plugin_UDA-Guia_de_uso_de_plantillas.v.1.1.0.pdf)
+    * [Plugin - Guía de uso](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/Plugin_UDA-Guia_de_uso_del_plugin.v.1.1.0.pdf)
+    * [Plugin - Esquema ejemplo](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/UDA_SCHEMA.sql)
 
 
 ### Documentación 2.x
