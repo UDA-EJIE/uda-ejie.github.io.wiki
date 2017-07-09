@@ -1,8 +1,6 @@
-_[English version](http://translate.google.es/translate?sl=es&tl=en&js=n&prev=_t&hl=es&ie=UTF-8&u=https%3A%2F%2Fgithub.com%2Fsergisu%2Fcac%2Fwiki%2FComponentes)_
-
 <p>
 A continuación se describen las piezas que componen <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' />. En algunos casos son componentes software en otros son guías y recomendaciones técnicas, pero la integración de todos ellos contribuye a la generación automática de código Java observando los estándares de desarrollo de <a href='http://www.ejie.eus/' target="_blank">Ejie</a>.<br>
-Puedes ver en funcionamiento los <a href='http://www.ejie.eus/x21aPilotoPatronesWar/' target="_blank">componentes que ofrece UDA</a>.
+Puedes ver en funcionamiento los <a href='http://www.ejie.eus/x21aAppWar/' target="_blank">componentes que ofrece UDA</a>.
 </p>    
 
 <h4>Arquitectura</h4>
