@@ -5,7 +5,7 @@
 <ul>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Arquitectura">Arquitectura conceptual</a></li>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Patrones">Patrones de interacción web</a></li>
-<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Documentacion">Documentación</a></li>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Documentación">Documentación</a></li>
 </ul>
 </li>
 
@@ -16,9 +16,9 @@
 </ul>
 </li>
 
-<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Documentacion">Documentación</a>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Documentación">Documentación</a>
 <ul>
-<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Formacion">Formación</a></li>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Formación">Formación</a></li>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Videos">Videos</a></li>
 </ul>
 </li>
