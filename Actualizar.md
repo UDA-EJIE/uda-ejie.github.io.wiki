@@ -6,6 +6,9 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 
 Si lo que buscas es información sobre como mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar).
 
+### v3.2.0 (26-Octubre-2017)
+La actualización a esta versión se describe de forma detallada en este [documento](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/UPGRADE.md#v320-25-octubre-2017).
+
 
 ### v3.1.1 (11-Octubre-2017)
 
