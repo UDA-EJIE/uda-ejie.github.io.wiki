@@ -4,7 +4,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 ***
 
 #### RUP
-* rup_table: Modificación de la implementación interna para pasar de [http://www.trirand.com/blog/]jqGrid a [https://datatables.net/]datatable
+* rup_table: Modificación de la implementación interna para pasar de [jqGrid](http://www.trirand.com/blog/) a [datatable](https://datatables.net/).
 * Bootstrap: Actualización a la versión 4.1.0
 * Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.4.0).
 
