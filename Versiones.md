@@ -1,5 +1,46 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 3.0.0. En caso necesario, también se puede acceder al [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+### 3.4.0 (7-Mayo-2018)
+***
+
+#### RUP
+* rup_table: Modificación de la implementación interna para pasar de [http://www.trirand.com/blog/]jqGrid a [https://datatables.net/]datatable
+* Bootstrap: Actualización a la versión 4.1.0
+* Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.4.0).
+
+#### LIB
+Refactorización de métodos para la migración del componente rup_table
+
+#### Plugin
+Corrección de [nombre de columnas en el método rowMapper](https://github.com/UDA-EJIE/udaPlugin/commit/2b9772b7175c6916e1e7a93eb29c823708b4ea1b).
+
+En la sección UDA v3.4.0 (7-Mayo-2018) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
+
+
+
+### 3.3.0 (15-Enero-2018)
+***
+
+#### RUP
+* Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.3.0).
+
+En la sección UDA v3.3.0 (15-Enero-2018) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
+
+
+
+### 3.2.0 (26-Octubre-2017)
+***
+
+#### RUP
+* geoEuskadi: [Ejemplo de integración en aplicación UDA](https://github.com/UDA-EJIE/udaRUP/issues/72).
+* Serializador y deserializador para BigDecimal con [parametrización del número de decimales](https://github.com/UDA-EJIE/udaRUP/issues/68).
+* Combo y autocomplete en la [tabla con edición inline](https://github.com/UDA-EJIE/udaRUP/issues/64).
+* Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.2.0).
+
+En la sección UDA v3.2.0 (26-Octubre-2017) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
+
+
+
 ### 3.1.1 (11-Octubre-2017)
 ***
 
