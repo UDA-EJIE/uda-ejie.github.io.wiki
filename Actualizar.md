@@ -6,8 +6,115 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 
 Si lo que buscas es información sobre como mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar).
 
+### v3.4.0 (7-Mayo-2018)
+
+Para actualizar una aplicación UDA a la versión v3.4.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.4.0.zip](https://docs.google.com/uc?authuser=0&id=1qwoaCZO7L4xmEpcPxO-3mermY5bfXrhj&export=download).
+
+#### Templates
+
+Para generar código correspondiente a la versión v3.4.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://docs.google.com/uc?authuser=0&id=19lkTP5bmWHIPVuG7TYHzgT87R2qRu-TH&export=download) y el plugin UDA.
+
+#### Actualizar la versión de x38:
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://docs.google.com/uc?authuser=0&id=1PoD96I7b6F0fG_9uQY70OGPyp6lOsZqQ&export=download) o utilizar el [repositorio Maven](https://docs.google.com/uc?authuser=0&id=1ZYopeu7LM_FTIL-tNdq4sTRSEE1U2d5o&export=download) y seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+		<org.springframework.version>3.2.17.RELEASE</org.springframework.version>
+		<org.springframework.security.version>3.2.9.RELEASE</org.springframework.security.version>
+		<org.logback.version>1.1.7</org.logback.version>
+		<org.slf4j.version>1.7.21</org.slf4j.version>
+		<com.ejie.x38.version>3.4.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
+
+
+### v3.3.0 (15-Enero-2018)
+
+Para actualizar una aplicación UDA a la versión v3.3.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.3.0.zip](https://github.com/UDA-EJIE/udaRUP/releases/download/v3.3.0/rup-v3.3.0.zip).
+
+#### Templates
+
+Para generar código correspondiente a la versión v3.3.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v3.3.0/templates-v3.3.0.zip).
+
+#### Actualizar la versión de x38:
+
+Para actualizar la versión de la librería de x38 se deberán seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+		<org.springframework.version>3.2.17.RELEASE</org.springframework.version>
+		<org.springframework.security.version>3.2.9.RELEASE</org.springframework.security.version>
+		<org.logback.version>1.1.7</org.logback.version>
+		<org.slf4j.version>1.7.21</org.slf4j.version>
+		<com.ejie.x38.version>3.3.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
+
+
 ### v3.2.0 (26-Octubre-2017)
-La actualización a esta versión se describe de forma detallada en este [documento](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/UPGRADE.md#v320-25-octubre-2017).
+
+Para actualizar una aplicación UDA a la versión v3.2.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.2.0.zip](https://github.com/UDA-EJIE/udaRUP/releases/download/v3.2.0/rup-v3.2.0.zip).
+
+#### Templates
+
+Para generar código correspondiente a la versión v3.2.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v3.2.0/templates-v3.2.0.zip).
+
+#### Actualizar la versión de x38:
+
+Para actualizar la versión de la librería de x38 se deberán seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+		<org.springframework.version>3.2.17.RELEASE</org.springframework.version>
+		<org.springframework.security.version>3.2.9.RELEASE</org.springframework.security.version>
+		<org.logback.version>1.1.7</org.logback.version>
+		<org.slf4j.version>1.7.21</org.slf4j.version>
+		<com.ejie.x38.version>3.2.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
 
 
 ### v3.1.1 (11-Octubre-2017)
