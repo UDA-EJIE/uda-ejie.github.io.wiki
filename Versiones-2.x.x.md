@@ -1,10 +1,48 @@
 En esta sección mantendremos el historial de versiones liberadas.
 <br>
+<h3>2.4.12 (7-Mayo-2018)</h3>
+<hr/>
+<h4>Componentes RUP</h4>
+<ul>
+<li>Ampliar los <a href='https://github.com/UDA-EJIE/udaRUP/issues/95' target='_blank'>puntos de extension de rup_validate</a></li>
+</ul>
+
+_NOTA: Esta versión mantiene el componente rup.maint por compatibilidad con versiones anteriores._<br>
+En la sección UDA v2.4.12 (7-Mayo-2018) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
+<br>
+Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrollo, se recomienda guardar los cambios convenientemente en Subversion y
+<ul>
+<li>descomprimir y sustituir la carpeta rup en el proyecto de estáticos (codappStatics).</li>
+<li>modificar los ficheros ".inc" con la versión correspondiente de los patrones.</li>
+</ul>
+<br>
+<br>
+
+
+<h3>2.4.11 (23-Noviembre-2017)</h3>
+<hr/>
+<h4>Componentes RUP</h4>
+<ul>
+<li>Corrección de bugs en <a href='https://github.com/UDA-EJIE/udaRUP/issues/76' target='_blank'>rup_form</a> y <a href='https://github.com/UDA-EJIE/udaRUP/issues/77' target='_blank'>rup_upload</a></li>
+</ul>
+
+_NOTA: Esta versión mantiene el componente rup.maint por compatibilidad con versiones anteriores._<br>
+En la sección UDA v2.4.11 (23-Noviembre-2017) del archivo <a href='https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download'>ChangeLog.txt</a> podrás encontrar la lista de cambios realizados en esta versión.
+<br>
+Para adecuar los patrones RUP en una aplicación que ya se encuentre en desarrollo, se recomienda guardar los cambios convenientemente en Subversion y
+<ul>
+<li>descomprimir y sustituir la carpeta rup en el proyecto de estáticos (codappStatics).</li>
+<li>modificar los ficheros ".inc" con la versión correspondiente de los patrones.</li>
+</ul>
+<br>
+<br>
+
+
 <h3>2.4.10 (1-Junio-2017)</h3>
 <hr/>
 <h4>Componentes RUP</h4>
 <ul>
-[Correción de bugs](https://github.com/UDA-EJIE/udaRUP/issues/41)
+<li><a href='https://github.com/UDA-EJIE/udaRUP/issues/41' target='_blank'>Correción de bugs</a></li>
 </ul>
 
 _NOTA: Esta versión mantiene el componente rup.maint por compatibilidad con versiones anteriores._<br>
