@@ -5,6 +5,108 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 * Los ficheros originales de RUP no han sido modificados.
 
 Si lo que buscas es información sobre como mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar).
+  
+***
+
+### v3.6.0 (19-Noviembre-2018)
+
+Para actualizar una aplicación UDA a la versión v3.6.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.6.0.zip](https://docs.google.com/uc?authuser=0&id=1bwVe2uyVWCKO4PEUKg-f8bZJtB6No6Fu&export=download).
+
+	* NOTA: 
+	En el componente rup_table se han modificado los enlaces por botones.
+	Se sustituye: 
+	- Enlace cancelar: id del componente + " _detail_link_cancel"
+	- Enlace limpiar: id del componente + " _filter_cleanLink"
+	
+	Por 
+	- Botón cancelar: id del componente + "_detail_button_cancel"
+	- Botón limpiar: id del componente + "_filter_cleanButton" 
+	
+
+#### Templates
+
+Para generar código correspondiente a la versión v3.6.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://docs.google.com/uc?authuser=0&id=12rhPeGp_W724pd7BONxM-Vw-ysX7yM7a&export=download).
+
+#### Actualizar la versión de x38:
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://docs.google.com/uc?authuser=0&id=1WzAsSWYH6coQvk3dTeQLocD_xHwZTBFR&export=download) o utilizar el [repositorio Maven](https://docs.google.com/uc?authuser=0&id=1rhXb6FJp4qyJoUgEI7pjrKSi6Gj9o7RR&export=download) y seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+		<org.springframework.version>3.2.17.RELEASE</org.springframework.version>
+		<org.springframework.security.version>3.2.9.RELEASE</org.springframework.security.version>
+		<org.logback.version>1.1.7</org.logback.version>
+		<org.slf4j.version>1.7.21</org.slf4j.version>
+		<com.ejie.x38.version>3.6.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
+  
+***
+
+### v3.5.0 (7-Julio-2018)
+
+Para actualizar una aplicación UDA a la versión v3.5.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.5.0.zip](https://docs.google.com/uc?authuser=0&id=1be2JUA513Pckj-hg1qfEulqEJYLzfGGr&export=download).
+
+#### Templates
+
+Para generar código correspondiente a la versión v3.5.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://docs.google.com/uc?authuser=0&id=1B-1_YviZc-zn9a5zP4W2JotjaM--XTWM&export=download) y el [plugin UDA](https://docs.google.com/uc?authuser=0&id=15zIsIx3eAWc--S4XrZRsUsXLvmBDTgc3&export=download).
+
+	NOTA: Desde esta versión el formulario de filtrado del componente rup_table se genera desde el plugin UDA como jsp independiente.
+		_<codApp>Nombre_War
+			|-WebContent
+				|-WEB-INF
+					|-views
+						|-_vista_
+							_vista_.jsp
+							_vista-includes_.jsp
+							|-includes
+								_vista_Edit.jsp
+								_vista_FilterForm.jsp
+
+
+#### Actualizar la versión de x38:
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://docs.google.com/uc?authuser=0&id=1ESo7VG0yL1tgtG0BlL_p0M66COTggeti&export=download) o utilizar el [repositorio Maven](https://docs.google.com/uc?authuser=0&id=1o3erMRkm0RQyvX1txHV2mh4ymNGlci82&export=download) y seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+		<org.springframework.version>3.2.17.RELEASE</org.springframework.version>
+		<org.springframework.security.version>3.2.9.RELEASE</org.springframework.security.version>
+		<org.logback.version>1.1.7</org.logback.version>
+		<org.slf4j.version>1.7.21</org.slf4j.version>
+		<com.ejie.x38.version>3.5.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
+  
+***
 
 ### v3.4.0 (7-Mayo-2018)
 
@@ -41,7 +143,8 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 * Sobre el proyecto xxxEAR pulsa F5 (Refresh)
 
 * Borra versión o versiones anteriores, en caso de que permanezca alguna.
-
+  
+***
 
 ### v3.3.0 (15-Enero-2018)
 
@@ -78,7 +181,8 @@ Para actualizar la versión de la librería de x38 se deberán seguir los siguie
 * Sobre el proyecto xxxEAR pulsa F5 (Refresh)
 
 * Borra versión o versiones anteriores, en caso de que permanezca alguna.
-
+  
+***
 
 ### v3.2.0 (26-Octubre-2017)
 
@@ -115,19 +219,22 @@ Para actualizar la versión de la librería de x38 se deberán seguir los siguie
 * Sobre el proyecto xxxEAR pulsa F5 (Refresh)
 
 * Borra versión o versiones anteriores, en caso de que permanezca alguna.
-
+  
+***
 
 ### v3.1.1 (11-Octubre-2017)
 
 La actualización de esta versión implica únicamente modificar las plantillas de generación de código.
 
 * [Plantillas (v3.1.1)](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_akR2eGFWZE0tOUE&export=download), o si lo prefieres el [Eclipse NEON UDA (v3.1.1)](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_aTQ5NzhmZXItNnc&export=download)</a> completo. 
-
+  
+***
 
 ### v3.1.0 (1-Junio-2017)
 
 La actualización a esta versión se describe de forma detallada en este [documento](https://github.com/UDA-EJIE/udaRUP/tree/master/doc/UPGRADE.md).
-
+  
+***
 
 ### v3.0.1 (27-Marzo-2017)
 
