@@ -21,11 +21,20 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 	Se sustituye: 
 	- Enlace cancelar: id del componente + " _detail_link_cancel"
 	- Enlace limpiar: id del componente + " _filter_cleanLink"
-	
+
 	Por 
 	- Botón cancelar: id del componente + "_detail_button_cancel"
 	- Botón limpiar: id del componente + "_filter_cleanButton" 
 	
+
+**_Para hacer uso del componente rup_table responsive_**, en el fichero `codappStatics\WebContent\codapp\scripts\codappNombre\vista.js` 
+
+	Sustituir: 
+	     $("#vista").rup_table({
+
+	Por:
+	     $("#vista").rup_datatable({
+
 
 #### Templates
 
@@ -70,16 +79,16 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 Para generar código correspondiente a la versión v3.5.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://docs.google.com/uc?authuser=0&id=1B-1_YviZc-zn9a5zP4W2JotjaM--XTWM&export=download) y el [plugin UDA](https://docs.google.com/uc?authuser=0&id=15zIsIx3eAWc--S4XrZRsUsXLvmBDTgc3&export=download).
 
 	NOTA: Desde esta versión el formulario de filtrado del componente rup_table se genera desde el plugin UDA como jsp independiente.
-		_<codApp>Nombre_War
+		<codApp>NombreWar
 			|-WebContent
 				|-WEB-INF
 					|-views
-						|-_vista_
-							_vista_.jsp
-							_vista-includes_.jsp
+						|-vista
+							vista.jsp
+							vista-includes.jsp
 							|-includes
-								_vista_Edit.jsp
-								_vista_FilterForm.jsp
+								vistaEdit.jsp
+								vistaFilterForm.jsp
 
 
 #### Actualizar la versión de x38:
