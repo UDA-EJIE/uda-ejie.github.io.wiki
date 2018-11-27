@@ -1,10 +1,35 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 3.0.0. En caso necesario, también se puede acceder al [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+### 3.6.0 (19-Noviembre-2018)
+***
+
+#### RUP
+* rup_table rwd: Adaptación del plugin de maestro-detalle
+* Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.6.0).
+
+#### LIB
+[Testing unitario y de integración](https://github.com/UDA-EJIE/udaLib/tree/master/x38ShLibClasses/test-integration) de las funcionalidades de la librería
+
+En la sección UDA v3.6.0 (19-Noviembre-2018) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
+
+
+
+### 3.5.0 (7-Julio-2018)
+***
+
+#### RUP
+* [Testing de componentes rup](https://github.com/UDA-EJIE/udaRUP/tree/master/spec) mediante [Jasmine Framework](https://jasmine.github.io/)
+* Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.5.0).
+
+En la sección UDA v3.5.0 (7-Julio-2018) del archivo [ChangeLog.txt](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_QVZhLUM0QlFxOGc&export=download) podrás encontrar la lista de cambios realizados en esta versión.
+
+
+
 ### 3.4.0 (7-Mayo-2018)
 ***
 
 #### RUP
-* rup_table: Modificación de la implementación interna para pasar de [jqGrid](http://www.trirand.com/blog/) a [datatable](https://datatables.net/).
+* rup_table rwd: Modificación de la implementación interna para pasar de [jqGrid](http://www.trirand.com/blog/) a [datatable](https://datatables.net/).
 * Bootstrap: Actualización a la versión 4.1.0
 * Corrección de [incidencias reportadas](https://github.com/UDA-EJIE/udaRUP/issues?q=is%3Aissue+is%3Aclosed+milestone%3Av3.4.0).
 
