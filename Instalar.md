@@ -31,7 +31,7 @@ Una vez instalados todos estos elementos se deberá descomprimir el fichero que 
   * Acceder a "UDA" para configurar el path que contiene las plantillas, "ECLIPSE_HOME\templates", y marcar la casilla "Desarrollo para EJIE"
 
 
-También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento ["Instalacion\_PC\_local\_WLS11\_proveedores.pdf"]().
+También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento ["Instalacion\_PC\_local\_WLS11\_proveedores.pdf"](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS11_proveedores.v1.4.5.pdf).
 
 En el caso de que solo quiera instalar el [plugin UDA](https://drive.google.com/drive/folders/0B2jWuJHnBpz_Ql81RVVTc2lKSzg) en Eclipse, deberá realizar los siguientes pasos:<br>
 
