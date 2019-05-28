@@ -64,4 +64,4 @@ En esta página tratamos de recoger toda la documentación de UDA a partir de la
 
 ### Documentación 2.x
 
-La documentación se puede encontrar en el [siguiente fichero](https://docs.google.com/uc?authuser=0&id=0B2jWuJHnBpz_MlN3U3g5ODE3b2s&export=download).
+La documentación se puede encontrar en el [siguiente fichero](https://drive.google.com/open?id=1WkjVuMvDrZlh6dVyXocTvIXsHaiOYObN).
