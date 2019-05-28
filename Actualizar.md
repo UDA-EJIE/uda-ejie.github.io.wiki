@@ -8,6 +8,159 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
   
 ***
 
+### v3.7.2 (2-Mayo-2019)
+
+Para actualizar una aplicación UDA a la versión v3.7.2 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.7.2.zip](https://docs.google.com/uc?authuser=0&id=1GdCqkDYIW-ap4xiN8-N9HvZAc-_Fvdg4&export=download).
+
+	* NOTA: 
+	En el componente rup_table se han modificado los enlaces por botones.
+	Se sustituye: 
+	- Enlace cancelar: id del componente + " _detail_link_cancel"
+	- Enlace limpiar: id del componente + " _filter_cleanLink"
+
+	Por 
+	- Botón cancelar: id del componente + "_detail_button_cancel"
+	- Botón limpiar: id del componente + "_filter_cleanButton" 
+	
+
+**_Para hacer uso del componente rup_table responsive_**, en el fichero `codappStatics\WebContent\codapp\scripts\codappNombre\vista.js` 
+
+	Sustituir: 
+	     $("#vista").rup_table({
+
+	Por:
+	     $("#vista").rup_datatable({
+
+
+#### Templates
+
+Para generar código correspondiente a la versión v3.7.2 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://docs.google.com/uc?authuser=0&id=1AeQuKjiiqvSeoS6-b2dtj7q5brSmx0sa&export=download).
+
+***
+
+### v3.7.1 (23-Abril-2019)
+
+Para actualizar una aplicación UDA a la versión v3.7.1 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.7.1.zip](https://docs.google.com/uc?authuser=0&id=1BIoCgQNE0-2nP4y9ZoV0LkWsTMUphqEg&export=download).
+
+	* NOTA: 
+	En el componente rup_table se han modificado los enlaces por botones.
+	Se sustituye: 
+	- Enlace cancelar: id del componente + " _detail_link_cancel"
+	- Enlace limpiar: id del componente + " _filter_cleanLink"
+
+	Por 
+	- Botón cancelar: id del componente + "_detail_button_cancel"
+	- Botón limpiar: id del componente + "_filter_cleanButton" 
+	
+
+**_Para hacer uso del componente rup_table responsive_**, en el fichero `codappStatics\WebContent\codapp\scripts\codappNombre\vista.js` 
+
+	Sustituir: 
+	     $("#vista").rup_table({
+
+	Por:
+	     $("#vista").rup_datatable({
+
+
+#### Templates y plugin
+
+Para generar código correspondiente a la versión v3.7.1 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://docs.google.com/uc?authuser=0&id=1IktoSEROPpdKFisz-ydbeYIZvo_tT62S&export=download) y también la versión del plugin instalada en el [Eclipse NEON](https://docs.google.com/uc?authuser=0&id=1UyWU1HUqWXN-AgjN8adbug-uJaxErwM5&export=download).
+
+
+#### Actualizar la versión de x38:
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://docs.google.com/uc?authuser=0&id=1Qrb-D_FW5sCQs44gIlyUFBKwzlOgcDla&export=download) y seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+		<org.springframework.version>3.2.17.RELEASE</org.springframework.version>
+		<org.springframework.security.version>3.2.9.RELEASE</org.springframework.security.version>
+		<org.logback.version>1.1.7</org.logback.version>
+		<org.slf4j.version>1.7.21</org.slf4j.version>
+		<com.ejie.x38.version>3.7.1-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
+
+
+
+***
+
+### v3.7.0 (28-Febrero-2019)
+
+Para actualizar una aplicación UDA a la versión v3.7.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v3.7.0.zip](https://docs.google.com/uc?authuser=0&id=1264jzYH-flt3z3nJ2fFGBFe_89IEKWCY&export=download).
+
+	* NOTA: 
+	En el componente rup_table se han modificado los enlaces por botones.
+	Se sustituye: 
+	- Enlace cancelar: id del componente + " _detail_link_cancel"
+	- Enlace limpiar: id del componente + " _filter_cleanLink"
+
+	Por 
+	- Botón cancelar: id del componente + "_detail_button_cancel"
+	- Botón limpiar: id del componente + "_filter_cleanButton" 
+	
+
+**_Para hacer uso del componente rup_table responsive_**, en el fichero `codappStatics\WebContent\codapp\scripts\codappNombre\vista.js` 
+
+	Sustituir: 
+	     $("#vista").rup_table({
+
+	Por:
+	     $("#vista").rup_datatable({
+
+
+#### Templates
+
+Para generar código correspondiente a la versión v3.7.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://docs.google.com/uc?authuser=0&id=1W-ulDV1O-aj4CwGNEdGMq1sg_7DWVH_I&export=download).
+
+#### Actualizar la versión de x38:
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://docs.google.com/uc?authuser=0&id=172gtjOPGXZh9rL4ayW65O2K8gpjGEwkO&export=download) y seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+		<org.springframework.version>3.2.17.RELEASE</org.springframework.version>
+		<org.springframework.security.version>3.2.9.RELEASE</org.springframework.security.version>
+		<org.logback.version>1.1.7</org.logback.version>
+		<org.slf4j.version>1.7.21</org.slf4j.version>
+		<com.ejie.x38.version>3.7.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
+  
+***
+
 ### v3.6.0 (19-Noviembre-2018)
 
 Para actualizar una aplicación UDA a la versión v3.6.0 se deben realizar las siguientes modificaciones.
