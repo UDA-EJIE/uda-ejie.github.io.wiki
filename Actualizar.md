@@ -45,15 +45,15 @@ Para actualizar una aplicación UDA a la versión v4.0.0 se deben realizar las s
 		<div class="form-row">
 			<div class="form-groupMaterial col-sm">
 			  	<form:input path="nombre" id="nombre" required="required" />
-		     	<label for="nombre"><spring:message code="nombre" /></label>
+		     	        <label for="nombre"><spring:message code="nombre" /></label>
 			</div>
 			<div class="form-groupMaterial col-sm">
 			  	<form:input path="apellido1" id="apellido1" required="required" />
-		     	<label for="apellido1"><spring:message code="apellido1" /></label>
+		     	        <label for="apellido1"><spring:message code="apellido1" /></label>
 			</div>
 			<div class="form-groupMaterial col-sm">
 			  	<form:input path="apellido2" id="apellido2" required="required" />
-		     	<label for="apellido2"><spring:message code="apellido2" /></label>
+		     	        <label for="apellido2"><spring:message code="apellido2" /></label>
 			</div>
 		</div>
 		<div class="row justify-content-center">
@@ -72,10 +72,10 @@ Para actualizar una aplicación UDA a la versión v4.0.0 se deben realizar las s
 			<!-- Feedback del formulario de detalle -->
 			<div id ="example_detail_feedback"></div>	
 			<div class="form-row">
-				<!-- Campos del formulario de detalle -->
-				<div class="form-groupMaterial col-sm">
+			    <!-- Campos del formulario de detalle -->
+			    <div class="form-groupMaterial col-sm">
 			    	<form:input path="id" id="id_detailForm_table" />
-					<label for="id_detailForm_table"><spring:message code="id" /></label>
+				<label for="id_detailForm_table"><spring:message code="id" /></label>
 			    </div>
 			    
 			    <div class="form-groupMaterial col-sm">
