@@ -8,6 +8,20 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
   
 ***
 
+### v4.2.0 (XX-Abril-2020)
+
+Para actualizar una aplicación UDA a la versión v4.2.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v4.2.0.zip](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.2.0/rup-v4.2.0.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v4.2.0 de UDA mediante el plugin de generación de código, se deberá actualizar con el correspondiente al sistema operativo con el que se trabaje, siendo estos [windows](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_windows.zip) o [linux](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.1.0/udaPlugin_4.1.0_linux.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.0/templates-v4.2.0.zip) que correspondan a la versión.
+
+
+
 ### v4.1.0 (12-Noviembre-2019)
 
 Para actualizar una aplicación UDA a la versión v4.1.0 se deben realizar las siguientes modificaciones.
