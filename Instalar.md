@@ -8,7 +8,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
   * Configurar su integración con XLNets (sistema de seguridad estándar de EJIE-GV)
 
 
-* <a href='http://maven.apache.org/' target="_blank">Apache Maven</a> versión 2.0.9 o superior
+* <a href='http://maven.apache.org/' target="_blank">Apache Maven</a> versión 3.2.5
   * Configurar las variables de entorno M2_HOME, M2_REPO y el fichero settings.xml
   * Descomprimir el [repositorio suministrado](https://drive.google.com/drive/folders/1lGMFN6CiVUOvlN4Vvfq6c6bDPPAjktXF), el cual además de contener la librería de utilidades de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' /> [x38ShLibClasses](https://drive.google.com/drive/folders/1lGMFN6CiVUOvlN4Vvfq6c6bDPPAjktXF) y de XLNetS, evitará la descarga de todas las librerías necesarias desde Internet
 
