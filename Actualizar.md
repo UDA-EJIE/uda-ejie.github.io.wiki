@@ -5,6 +5,8 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 * Los ficheros originales de RUP no han sido modificados.
 
 Si lo que buscas es información sobre como mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar) o por el contrario, si lo que quieres es actualizar una aplicación con UDA 3.x.x, debes de consultar la wiki [Actualizar 3.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-3.x.x).
+
+**IMPORTANTE:** a partir de la versión 4.1.0 de UDA es necesario hacer uso de la función **initRupI18nPromise()** para cargar los recursos idiomáticos, se puede encontrar más información dentro de este documento en el [apartado de la versión 4.1.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar/_edit#v410-12-noviembre-2019).
   
 ***
 
@@ -14,13 +16,11 @@ Para actualizar una aplicación UDA a la versión v4.2.0 se deben realizar las s
 
 #### Componentes RUP
 
-Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v4.2.0.zip](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.2.0/rup-v4.2.0.zip).
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.2.0/rup-v4.2.0.zip).
 
 #### Plugin y Templates
 
 Para generar código correspondiente a la versión v4.2.0 de UDA mediante el plugin de generación de código, se deberá actualizar con el correspondiente al sistema operativo con el que se trabaje, siendo estos [windows](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_windows.zip) o [linux](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_linux.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.0/templates-v4.2.0.zip) que correspondan a la versión.
-
-
 
 ### v4.1.0 (12-Noviembre-2019)
 
@@ -28,19 +28,36 @@ Para actualizar una aplicación UDA a la versión v4.1.0 se deben realizar las s
 
 #### Componentes RUP
 
-Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v4.1.0.zip](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.1.0/rup-v4.1.0.zip).
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.1.0/rup-v4.1.0.zip).
 
 #### Templates
 
 Para generar código correspondiente a la versión v4.1.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.1.0/templates-v4.1.0.zip).
 
+#### Estáticos
 
+En esta versión de UDA se ha incluido la función **initRupI18nPromise()**, esta se encargará de cargar los recursos idiomáticos cuando estén disponibles, evitando así demorar la carga de la aplicación.
 
-
+Es importante remarcar que, para usar esta función de manera correcta, sólo se debe usar para cargar recursos idiomáticos y no toda la lógica de la vista con la que se esté trabajando. Un ejemplo de buena práctica sería el siguiente:
+```js
+initRupI18nPromise.then(function(){
+    options_role_combo = {
+        source : [
+           {label: "---", value:""},
+           {label: $.rup.i18n.app["GRID_simple##rol"]["administrador"], value:"administrador"},
+           {label: $.rup.i18n.app["GRID_simple##rol"]["desarrollador"], value:"desarrollador"},
+           {label: $.rup.i18n.app["GRID_simple##rol"]["espectador"], value:"espectador"},
+           {label: $.rup.i18n.app["GRID_simple##rol"]["informador"], value:"informador"},
+           {label: $.rup.i18n.app["GRID_simple##rol"]["manager"], value:"manager"}
+        ],
+        width: "100%",
+        customClasses: ["select-material"]
+    };
+});
+```
 ### v4.0.0 (28-Junio-2019)
 
 La actualización de una aplicación UDA desde una versión 3.x.x a la nueva versión v4.0.0 se recoge de forma más detallada en el siguente [documento](https://github.com/UDA-EJIE/udaRUP/blob/develop/doc/MIGRACION_3-4.md).
-
 
 En caso de cualquier caso, es recomendable actualizar 
 * el entorno de desarrollo con las librerías.
