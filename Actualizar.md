@@ -18,6 +18,57 @@ Para actualizar una aplicación UDA a la versión v4.2.0 se deben realizar las s
 
 Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.2.0/rup-v4.2.0.zip).
 
+#### Estáticos
+
+Las siguientes líneas han de ser eliminadas del fichero ```_layoutLoader.js```:
+```javascript
+// Evitar conflictos entre Bootstrap y jQueryUI
+$.fn.bootstrapBtn = $.fn.button.noConflict();
+```
+
+#### Includes del WAR
+
+Debido a ciertas modificaciones en la generación de los recursos estáticos, se deberán modificar los siguientes ficheros existentes en el directorio ```xxxYYYWar/WebContent/WEB-INF/layouts/includes```, dejándolos tal y como se muestran en los ejemplos:
+
+* rup.scripts.inc
+```jsp
+<%@page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8"%>
+
+<%-- DESARROLLO --%>
+<script src="${staticsUrl}/rup/js/rup.js" type="text/javascript"></script>
+```
+
+* rup.scripts.min.inc
+```jsp
+<%@page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8"%>
+
+<%-- PRODUCCION --%>
+<script src="${staticsUrl}/rup/js/rup.min.js" type="text/javascript"></script>
+```
+
+* rup.styles.inc
+```jsp
+<%@page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8"%>
+
+<%-- DESARROLLO --%>
+<link href="${staticsUrl}/rup/css/rup.css" rel="stylesheet" type="text/css" />
+```
+
+* rup.styles.min.inc
+```jsp
+<%@page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8"%>
+
+<%-- PRODUCCION --%>
+<link href="${staticsUrl}/rup/css/rup.min.css" rel="stylesheet" type="text/css" />
+```
+
+* rup.styles.portal.inc
+```jsp
+<%@page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8"%>
+
+<link href="${staticsUrl}/rup/portal/rup.min.css" rel="stylesheet" type="text/css" />
+```
+
 #### Plugin y Templates
 
 Para generar código correspondiente a la versión v4.2.0 de UDA mediante el plugin de generación de código, se deberá actualizar con el correspondiente al sistema operativo con el que se trabaje, siendo estos [windows](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_windows.zip) o [linux](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_linux.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.0/templates-v4.2.0.zip) que correspondan a la versión.
@@ -29,10 +80,6 @@ Para actualizar una aplicación UDA a la versión v4.1.0 se deben realizar las s
 #### Componentes RUP
 
 Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.1.0/rup-v4.1.0.zip).
-
-#### Templates
-
-Para generar código correspondiente a la versión v4.1.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.1.0/templates-v4.1.0.zip).
 
 #### Estáticos
 
@@ -55,6 +102,10 @@ initRupI18nPromise.then(function(){
     };
 });
 ```
+#### Templates
+
+Para generar código correspondiente a la versión v4.1.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.1.0/templates-v4.1.0.zip).
+
 ### v4.0.0 (28-Junio-2019)
 
 La actualización de una aplicación UDA desde una versión 3.x.x a la nueva versión v4.0.0 se recoge de forma más detallada en el siguente [documento](https://github.com/UDA-EJIE/udaRUP/blob/develop/doc/MIGRACION_3-4.md).
@@ -63,8 +114,3 @@ En caso de cualquier caso, es recomendable actualizar
 * el entorno de desarrollo con las librerías.
 * las [plantillas de generación de código](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.0.0/templates-v4.0.0.zip).
 * el [plugin UDA](https://github.com/UDA-EJIE/udaPlugin/releases/tag/v4.0.0) en el IDE de desarrollo.
-
-
-
-
-
