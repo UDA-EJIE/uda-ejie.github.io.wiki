@@ -1,5 +1,7 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 4.0.0. En caso necesario, también se puede acceder al [histórico de la rama 3.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-3.x.x) e [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+### 4.2.1 (29-Mayo-2020)
+***
 ### 4.2.0 (24-Abril-2020)
 ***
 ### 4.1.0 (12-Noviembre-2019)
