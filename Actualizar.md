@@ -10,6 +10,37 @@ Si lo que buscas es información sobre como mantener tu entorno de desarrollo ac
   
 ***
 
+### v4.2.2 (19-Noviembre-2020)
+
+Para actualizar una aplicación UDA a la versión v4.2.2 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.2.2/rup-v4.2.2.zip).
+
+#### JSP del footer
+
+En esta versión de UDA se ha de editar el ```div``` que alberga el footer de la aplicación y que se encuentra en la JSP cuyo nombre es **footer**. Este archivo puede ser encontrado dentro de la carpeta ```xxxYYYWar\WebContent\WEB-INF\layouts```.
+
+El ```div``` tendrá el siguiente aspecto:
+```html
+<div class="footer-row-base p-5">
+	<img class="img-fluid mx-auto d-block" src="${staticsUrl}/x21a/images/web01-2014_claim_pertsona_helburu_es.gif" />
+</div>
+```
+
+Habrá que sustituirlo por el siguiente:
+```html
+<div class="d-flex justify-content-center align-items-center">
+	<img class="img-fluid position-absolute" src="${staticsUrl}/x21a/images/web01-2014_claim_pertsona_helburu_es.gif" />
+	<img class="img-fluid w-100" src="${staticsUrl}/x21a/images/web01-2014_oina_logo_atzekoa.gif" />
+</div>
+```
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v4.2.2 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.2/udaPlugin_4.2.2_all.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.2/templates-v4.2.2.zip) que correspondan a la versión.
+
 ### v4.2.1 (29-Mayo-2020)
 
 Para actualizar una aplicación UDA a la versión v4.2.1 se deben realizar las siguientes modificaciones.
