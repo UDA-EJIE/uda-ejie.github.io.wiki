@@ -16,7 +16,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
 * [Librerías de infraestructura](https://drive.google.com/drive/folders/1lGMFN6CiVUOvlN4Vvfq6c6bDPPAjktXF), necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero [usr.rar](https://drive.google.com/drive/folders/1lGMFN6CiVUOvlN4Vvfq6c6bDPPAjktXF) en la unidad de disco seleccionada
 
 
-Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, [Eclipse 2020-03 (con plugin v4.2.2)](https://drive.google.com/file/d/1-OUsZoDJALeb933fER9CdErdeZDiwnk9), ejecutarlo, y seguir los siguientes pasos:
+Una vez instalados todos estos elementos se deberá descomprimir el fichero que contiene el Eclipse, [Eclipse 2020-03 (con plugin v4.2.2)](https://drive.google.com/file/d/1X_RWizziIBA5Yy1UIyq4k0iz0R5DJ5ek), ejecutarlo, y seguir los siguientes pasos:
 * Activando la perspectiva "JavaEE", dar de alta un nuevo servidor de aplicaciones. En la pestaña "Servers", con botón derecho, activar "New>Server", configurando el "Oracle Weblogic Server 11g" instalado previamente.
 * En la ventana "Window>Preferences":
 
