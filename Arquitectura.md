@@ -56,24 +56,26 @@ Con el objeto de dividir la complejidad de la arquitectura en módulos más mane
 
 | **Tecnología** | **Versión** | **Función** | **Capa** |
 |:---------------|:------------|:------------|:---------|
-|jQuery          |1.8.0        |Vista y Ajax |Presentación|
-|jQueryUI        |1.8.23       |Vista y Ajax |Presentación|
-|Tiles           |2.2.2        |Plantillado  |Presentación|
-|JSTL            |1.2          |Vista        |Presentación|
-|Spring MVC      |3.1.2        |Control      |Presentación|
-|Enterprise Java Beans|3.0          |Remoting     |Remoting  |
-|Spring Framework|3.1.2        |Servicio     |Servicio  |
+|Bootstrap       |4.4.1        |Vista RWD    |Presentación|
+|jQuery          |3.4.1        |Vista y Ajax |Presentación|
+|jQueryUI        |1.12.1       |Vista y Ajax |Presentación|
+|Handlebars      |4.5.3        |Plantillado  |Presentación|
+|Jasmine         |3.5.0        |Testing      |Presentación|
+|Karma           |4.4.1        |Testing      |Presentación|
+|Tiles           |3.0.8        |Plantillado  |Presentación|
+|Jackson         |2.7.9        |Serialización|Presentación|
+|Spring MVC      |4.3.22       |Control      |Presentación|
+|Spring Framework|4.3.22       |Servicio     |Servicio  |
+|Spring Framework|4.3.22       |Modelo de datos|Modelo    |
+|Spring Security |4.2.11       |Seguridad    |Todas     |
+|Logback         |1.2.3        |Trazas       |Todas     |
+|Slf4j           |1.7.30       |Trazas       |Todas     |
+|Hibernate Validator|5.4.3          |Validación   |Servicio|
 |JTA             |1.1          |Transaccionalidad|Acceso a datos|
-|Spring JDBC     |3.1.2        |Persistencia JDBC|Acceso a datos|
+|Spring JDBC     |4.3.22       |Persistencia JDBC|Acceso a datos|
 |EclipseLink     |2.3.0        |Persistencia JPA2.0|Acceso a datos|
-|Spring Framework|3.1.2        |Modelo de datos|Modelo    |
-|Spring Framework|3.1.2        |Contenedor IoC|Todas     |
-|Spring AOP      |3.1.2        |Aspectos     |Todas     |
-|Spring Security |3.1.2        |Seguridad    |Todas     |
-|Logback         |1.0.6        |Trazas       |Todas     |
-|Slf4j           |1.6.6        |Trazas       |Todas     |
-|Hibernate Validator|4.2          |Validación   |Todas     |
-|Weblogic        |10.3.5       |Servidor de aplicaciones|Contenedor JEE|
+|Enterprise Java Beans|3.0          |Remoting     |Remoting  |
+|Weblogic        |10.3.6       |Servidor de aplicaciones|Contenedor JEE|
 |Java Development Kit|6            |Maquina Virtual Java|JVM       |
 
 <h3>Documentación</h3>
