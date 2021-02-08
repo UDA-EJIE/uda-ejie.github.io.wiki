@@ -1,4 +1,4 @@
-### Documentación 4.x
+### Versiones 4.x
 
 * **Arquitectura**
   * [Arquitectura Conceptual](https://github.com/UDA-EJIE/udaLib/blob/master/doc/architecture/Arquitectura_Conceptual.v1.1.0.pdf)
@@ -59,7 +59,7 @@
     * [Plugin - Esquema ejemplo](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/UDA_SCHEMA.sql)
 
 <details>
-	<summary>Documentación 3.x</summary>
+	<summary>Versiones 3.x</summary>
 	
 * **Arquitectura**
   * [Arquitectura Conceptual](https://github.com/UDA-EJIE/udaLib/blob/support-3.x/doc/architecture/Arquitectura_Conceptual.v1.1.0.pdf)
@@ -123,7 +123,7 @@
 </details>
 
 <details>
-	<summary>Documentación 2.x</summary>
+	<summary>Versiones 2.x</summary>
 
 La documentación se puede encontrar en el [siguiente fichero](https://drive.google.com/open?id=1WkjVuMvDrZlh6dVyXocTvIXsHaiOYObN).
 
