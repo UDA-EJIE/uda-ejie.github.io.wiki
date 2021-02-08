@@ -80,7 +80,7 @@
 
 
 * **Instalación**
-    * [Instalación PC local ](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS11_proveedores.v1.4.5.pdf)
+    * [Instalación PC local ](https://github.com/UDA-EJIE/udaPlugin/blob/v3.7.1/doc/install/Instalacion_PC_local_WLS11_proveedores.v1.4.3.pdf)
 
 
 * **Patrones**
@@ -115,10 +115,10 @@
 
 
 * **Plugin UDA**
-    * [Plugin - Guía de Desarrollo](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/Plugin_UDA-Guia_de_desarrollo.v.1.1.0.pdf)
-    * [Plugin - Guía de uso de plantillas](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/Plugin_UDA-Guia_de_uso_de_plantillas.v.1.1.0.pdf)
-    * [Plugin - Guía de uso](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/Plugin_UDA-Guia_de_uso_del_plugin.v.1.1.0.pdf)
-    * [Plugin - Esquema ejemplo](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/guides/UDA_SCHEMA.sql)
+    * [Plugin - Guía de Desarrollo](https://github.com/UDA-EJIE/udaPlugin/blob/v3.7.1/doc/guides/Plugin_UDA-Guia_de_desarrollo.v.1.1.0.pdf)
+    * [Plugin - Guía de uso de plantillas](https://github.com/UDA-EJIE/udaPlugin/blob/v3.7.1/doc/guides/Plugin_UDA-Guia_de_uso_de_plantillas.v.1.1.0.pdf)
+    * [Plugin - Guía de uso](https://github.com/UDA-EJIE/udaPlugin/blob/v3.7.1/doc/guides/Plugin_UDA-Guia_de_uso_del_plugin.v.1.1.0.pdf)
+    * [Plugin - Esquema ejemplo](https://github.com/UDA-EJIE/udaPlugin/blob/v3.7.1/doc/guides/UDA_SCHEMA.sql)
 
 </details>
 
