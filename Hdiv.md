@@ -34,6 +34,8 @@ El los proyectos web (WAR):
 
 -Añadir el listener y el filtro de Hdiv en el web.xml
 El filtro debe ser el primero en registrarse. Para ello se situará por delante del filtro de UDA.
+
+***
 ````xml
 <!-- Hdiv Init Listener -->
 <listener>
@@ -49,6 +51,7 @@ El filtro debe ser el primero en registrarse. Para ello se situará por delante 
   <url-pattern>/*</url-pattern>
 </filter-mapping>
 ```
+***
 
 -Añadir una clase de configuración que extienda de la clase UDA4HdivConfigurerAdapter.
 Un ejemplo básico sería el siguiente:
