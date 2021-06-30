@@ -37,15 +37,47 @@ El filtro debe ser el primero en registrarse. Para ello se situará por delante 
 ````xml
 <!-- Hdiv Init Listener -->
 <listener>
-<listener-class>org.hdiv.listener.InitListener</listener-class>
+  <listener-class>org.hdiv.listener.InitListener</listener-class>
 </listener>
 <!-- Hdiv Validator Filter -->
 <filter>
-<filter-name>ValidatorFilter</filter-name>
-<filter-class>org.hdiv.filter.ValidatorFilter</filter-class>
+  <filter-name>ValidatorFilter</filter-name>
+  <filter-class>org.hdiv.filter.ValidatorFilter</filter-class>
 </filter>
 <filter-mapping>
-<filter-name>ValidatorFilter</filter-name>
-<url-pattern>/*</url-pattern>
+  <filter-name>ValidatorFilter</filter-name>
+  <url-pattern>/*</url-pattern>
 </filter-mapping>
+```
+
+-Añadir una clase de configuración que extienda de la clase UDA4HdivConfigurerAdapter.
+Un ejemplo básico sería el siguiente:
+
+````java
+@Configuration
+public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
+@Override
+protected String getHomePage() {
+return "/";
+}
+@Override
+protected String getLoginPage() {
+return "/loginPage";
+}
+protected String getDashboardUser() {
+return "dashboard-admin";
+}
+protected String getDashboardPass() {
+return "password";
+}
+@Override
+public void addCustomExclusions(final ExclusionRegistry registry) {
+}
+@Override
+public void addCustomRules(final RuleRegistry registry) {
+}
+@Override
+public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {
+}
+}
 ```
