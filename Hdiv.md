@@ -59,28 +59,28 @@ Un ejemplo básico sería el siguiente:
 ```java
 @Configuration
 public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
-@Override
-protected String getHomePage() {
-return "/";
-}
-@Override
-protected String getLoginPage() {
-return "/loginPage";
-}
-protected String getDashboardUser() {
-return "dashboard-admin";
-}
-protected String getDashboardPass() {
-return "password";
-}
-@Override
-public void addCustomExclusions(final ExclusionRegistry registry) {
-}
-@Override
-public void addCustomRules(final RuleRegistry registry) {
-}
-@Override
-public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {
-}
+ @Override
+ protected String getHomePage() {
+   return "/";
+ }
+ @Override
+ protected String getLoginPage() {
+   return "/loginPage";
+ }
+ protected String getDashboardUser() {
+   return "dashboard-admin";
+ }
+ protected String getDashboardPass() {
+   return "password";
+ }
+ @Override
+ public void addCustomExclusions(final ExclusionRegistry registry) {
+ }
+ @Override
+ public void addCustomRules(final RuleRegistry registry) {
+ }
+ @Override
+ public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {
+ }
 }
 ```
