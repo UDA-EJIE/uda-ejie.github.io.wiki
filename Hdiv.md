@@ -84,3 +84,14 @@ public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
  }
 }
 ```
+
+Más adelante en el punto 6 se explicará con más detalle la configuración de la librería.
+En el método "getHomePage" se establecerá la URL por la que se accede a la aplicación.
+En "getLoginPage" se especifica la URL de la página de login.
+En "getDashboardUser" y "getDashboardPass" se especifica el usuario y contraseña de acceso al dashboard de Hdiv. En este dashboard se muestra la información de seguridad relativa a la aplicación.
+Para acceder a esta vista de información:
+{appContextPath}/hdiv-services/dashboard
+
+Para añadir exclusiones de validación se hará uso del método "addCustomExclusions".
+Si se necesitan crear nuevas reglas de validación, se hará uso del método "addCustomRules". Aquí se especificará un nombre de validación y los patrones aceptados y/o rechazados.
+Un ejemplo de validación en la que se aceptan únicamente valores numéricos sería:
