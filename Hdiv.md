@@ -34,7 +34,7 @@ El los proyectos web (WAR):
 
 -Añadir el listener y el filtro de Hdiv en el web.xml
 El filtro debe ser el primero en registrarse. Para ello se situará por delante del filtro de UDA.
-
+````xml
 <!-- Hdiv Init Listener -->
 <listener>
 <listener-class>org.hdiv.listener.InitListener</listener-class>
@@ -48,3 +48,4 @@ El filtro debe ser el primero en registrarse. Para ello se situará por delante 
 <filter-name>ValidatorFilter</filter-name>
 <url-pattern>/*</url-pattern>
 </filter-mapping>
+```
