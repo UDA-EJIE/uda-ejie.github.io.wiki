@@ -218,3 +218,92 @@ El envío de datos al servidor será de dos tipos:
 <li>• Formularios con tags de Spring</li>
 <li>• Peticiones tipo REST</li>
 <ul>
+
+<h2>4.1 Formularios con tags de Spring</h2>
+Los formularios deben hacer uso de los tags de spring y definir el campo action.
+
+<spring:url value="/url" var="url"/>
+<form:form id="form_id" action="${url}">
+
+Es importante incluir el taglib de spring-form.
+
+<%@ taglib prefix="form" uri="/WEB-INF/tld/spring-form.tld"%>
+
+Los datos estáticos de los formularios como combos, radios, checkbox, etc., se deberán cargar en tiempo de renderizado.
+Lo más común es emplear el modelo para añadir estos datos como atributos:
+
+<b>Controller</b>
+```java
+Map<String,String> att = new LinkedHashMap<String,String>();
+att.put("value1", "value1Name");
+att.put("value2", "value2Name");
+model.addAttribute("attname", att);
+```
+<b>JSP</b>
+```jsp
+<form:select path="name" id="estado_filter_table" class="rup-combo" items="${attname}"/>
+```
+<b>Controller</b>
+```java
+model.addAttribute("attname2", att2ValueList);
+```
+<b>JSP</b>
+```jsp
+<form:select path="name2" class="rup-combo">
+  <form:option value="">&nbsp;</form:option>
+  <form:options items="${attname2}" itemLabel="desc" itemValue="key"/>
+</form:select>
+```
+
+Es importante comprender que los datos permitidos en un formulario están asociados al “action” del mismo.
+Si se modifica la URL del formulario, esta no corresponderá con los parámetros permitidos y la petición será bloqueada.
+
+La librería considera que los campos definidos como hidden no son editables, con lo que si estos sufren modificaciones (su valor no corresponde al del momento de renderizado del formulario) la petición será bloqueada.
+
+Si hay campos ocultos en los que las modificaciones están permitidas, estos deberán ser inputs ocultos.
+
+```jsp
+<form:input path="parameter" style="display: none"/>
+```
+
+<h2>4.2 Envío de entidades tipo REST</h2>
+
+Las entidades deberán ser de tipo SecureIdContainer o SecureIdentifiable.
+Siempre serán representadas por un identificador único.
+Este identificador viajará encriptado. Se proporcionará el valor original en el campo con nombre “nid”.
+
+SecureIdentifiable: En caso de que la entidad posea un atributo llamado “id” o requiera de clave compuesta.
+Se crearán los métodos getId y setId.
+
+SecureIdContainer: Si la entidad tiene un atributo identificativo (código cuyo nombre de atributo es distinto de “id”) o si el objeto no es una entidad en sí misma, pero contiene una, esta implementará SecureIdentifiable.
+Para identificar el atributo identificador, se anotará este con @TrustAssertion(idFor = EntidadActual.class).
+
+Un ejemplo de SecureIdContainer.
+
+<b>Clase entidad:</b>
+```java
+public class Entidad implements java.io.Serializable, SecureIdContainer {
+  @TrustAssertion(idFor = Entidad.class)
+  private Integer codEntidad;
+}
+```
+
+<b>Clase que no es una entidad en sí, pero hace uso de una:</b>
+```java
+public class EntidadDAO implements java.io.Serializable, SecureIdContainer {
+  @TrustAssertion(idFor = Entidad.class)
+  private Integer codEntidad;
+}
+```
+
+Al enviar las entidades a cliente, se harán en forma de Resource.
+
+```java
+new Resource<Entidad>(entidad);
+public @ResponseBody Resource<Entidad> get(@PathVariable String id)
+public @ResponseBody TableResourceResponseDto<Entidad> filter()
+```
+
+La librería x38 hace uso de la clase TableResourceResponseDto para enviar las entidades como Resources. Esta clase es compatible con el componente tabla.
+
+<h1>5  Path variables</h1>
