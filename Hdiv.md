@@ -2,7 +2,7 @@ UDA ofrece una librería de seguridad que integra x38 y Hdiv.
 En esta wikise detallan los pasos necesarios para su instalación y uso.
 Se podrá encontrar más información en la documentación oficial de Hdiv disponible en (apartado library).
 
-<h1>Validaciones</h1>
+<h1>1  Validaciones</h1>
 La librería de Hdiv realiza tres tipos de validaciones:
 <ul>
  <li>• Control de acceso</li>
@@ -26,7 +26,7 @@ Existe una validación por defecto que podrá ser completada por el desarrollado
 Se trata de validar los datos enviados en campos de texto.
 Existe una validación por defecto que podrá ser completada por el desarrollador.
 
-<h1>Instalación de la librería:</h1>
+<h1>2  Instalación de la librería:</h1>
 
 -La librería de Hdiv forma parte de la x38 >=5.x. Se cargarán las dependencias necesarias al hacer uso de la x38.
 
@@ -86,12 +86,43 @@ public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
 ```
 
 Más adelante en el punto 6 se explicará con más detalle la configuración de la librería.
+
 En el método "getHomePage" se establecerá la URL por la que se accede a la aplicación.
+
 En "getLoginPage" se especifica la URL de la página de login.
+
 En "getDashboardUser" y "getDashboardPass" se especifica el usuario y contraseña de acceso al dashboard de Hdiv. En este dashboard se muestra la información de seguridad relativa a la aplicación.
+
 Para acceder a esta vista de información:
 {appContextPath}/hdiv-services/dashboard
 
 Para añadir exclusiones de validación se hará uso del método "addCustomExclusions".
+
 Si se necesitan crear nuevas reglas de validación, se hará uso del método "addCustomRules". Aquí se especificará un nombre de validación y los patrones aceptados y/o rechazados.
+
 Un ejemplo de validación en la que se aceptan únicamente valores numéricos sería:
+```java
+registry.addRule("numerico").acceptedPattern("^[0-9]+$");
+```
+
+Para asignar las reglas existentes a URLs o parámetros se hará uso de customConfigureEditableValidation.
+
+Un ejemplo de asignación de la regla de valores booleanos sería el siguiente:
+```java
+validationConfigurer
+.addValidation("/.*")
+.forParameters("parameter.name")
+.rules("boolean")
+.target(ValidationTargetType.CLIENT_PARAMETERS);
+
+```
+El atributo CLIENT_PARAMETERS se refiere a parámetros creados directamente en el cliente sin ser enviados desde el servidor (javascript).
+
+-Cambiar el archivo mvc-config.xml para que el base scan encuentre el archivo de configuración.
+
+<h1>3  Habilitar acceso</h1>
+Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de spring spring:url o permitidas desde el controlador. El método aconsejado es mediante el tag de spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (javascript).
+
+Las peticiones realizadas a URLs no generadas de las siguientes maneras serán bloqueadas.
+
+<h2>3.1 Spring:url </h2>
