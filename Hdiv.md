@@ -4,6 +4,8 @@ Se podrá encontrar más información en la documentación oficial de Hdiv dispo
 
 <h1>Validaciones</h1>
 La librería de Hdiv realiza tres tipos de validaciones:
- • Control de acceso
- • Validaciones de editables
- • Validaciones de integridad
+<ul>
+ <li>• Control de acceso</li>
+ <li>• Validaciones de editables</li>
+ <li>• Validaciones de integridad</li>
+</ul>
