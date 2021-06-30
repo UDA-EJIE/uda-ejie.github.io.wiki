@@ -307,3 +307,126 @@ public @ResponseBody TableResourceResponseDto<Entidad> filter()
 La librería x38 hace uso de la clase TableResourceResponseDto para enviar las entidades como Resources. Esta clase es compatible con el componente tabla.
 
 <h1>5  Path variables</h1>
+
+Las URLs de peticiones que hagan uso de path variables deberán cumplir con el siguiente patrón:
+
+La última variable corresponderá al identificador de la entidad.
+Las variables en la URL que correspondan a la entidad y no estén modificados deberán tener el mismo nombre que el atributo de la propiedad.
+Se recomienda que las variables estáticas de la URL sean una enumeración para controlar el valor de los mismos.
+Por ejemplo una variable con nombre “estado” cuyos valores se esperan entre “activo” e “inactivo”, se recomienda que sea un enumerado al menos en el path.
+
+En caso de que el valor de una variable no quiera ser validado por integridad, se marcará en el controlador de la siguiente manera:
+```java
+@PathVariable @TrustAssertion(idFor = NoEntity.class) Integer value
+```
+
+<h1>6  Configuración</h1>
+
+La librería ofrece la posibilidad de añadir configuración a la aportada por defecto.
+Las validaciones se configurarán desde la clase de configuración que extiende de UDA4HdivConfigurerAdapter.
+
+A continuación se exponen las opciones de configuración.
+
+<h2>6.1 Url exclusions - Start Pages</h2>
+Las URLs añadidas como urlexclusions no serán validadas.
+Se establecerá la URL (puede contener expresiones regulares) y se podrá especificar el verbo del método http al que aplica.
+
+```java
+@Override
+public void addCustomExclusions(final ExclusionRegistry registry) {
+  registry.addUrlExclusions("/url.html").method("GET");
+}
+```
+
+Como parte especial de URLs excluídas de validación se encuentran las URLs de entrada a la aplicación y login.
+
+Estas se configuran de la siguiente manera:
+
+```java
+@Override
+protected String getHomePage() {
+  return "/";
+}
+@Override
+protected String getLoginPage() {
+  return "/loginPage";
+}
+```
+
+<h2>6.2 Text fields validation</h2>
+
+Se permite especificar la validación de valor de parámetro por nombre de parámetro y URL.
+
+Esta regla se compone de la URL en la que se aplica la validación, el patrón aceptado, el rechazado y el nombre que se da a la regla.
+En la regla se podrá especificar el patrón aceptado y/o el rechazado.
+
+<h3>6.2.1 AcceptedPattern</h3>
+
+Patrón de valores aceptados en el parámetro.
+Se compone de expresiones regulares.
+
+<h3>6.2.2 RejectedPattern</h3>
+
+Patrón de valores rechazados en el parámetro.
+Se compone de expresiones regulares.
+
+A continuación se muestra un ejemplo de regla de validación de editables.
+
+```java
+@Override
+public void addCustomRules(final RuleRegistry registry)
+  registry.addRule("customValidation")
+   .acceptedPattern("^[a-zA-Z0-9@.\\-_]*$");
+}
+@Override
+public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
+  validationConfigurer.addValidation(".*").rules("customValidation");
+}
+```
+
+<h2>6.3 Parameter exclusions - Start Parameters</h2>
+
+Al igual que se ofrece una opción para evitar la validación por URLs, se permite excluir las validaciones de parámetros en concreto.
+Estas exclusiones pueden especificarse por URL siguiendo una expresión regular.
+
+A continuación se muestra un ejemplo de configuración para la exclusión del parámetro “paramName” para todas las URLs que empiezan por “section/”.
+
+```java
+@Override
+public void addExclusions(ExclusionRegistry registry) {
+registry.addParamExclusions("paramName").forUrls("/section/.*");;
+}
+```
+
+<h2>6.4 Parámetros generados en cliente</h2>
+
+En ocasiones hay parámetros que son generados en el cliente y por lo tanto desconocidos para la parte servidora.
+
+Una petición con este tipo de parámetros sería bloqueada por la librería por tratarse de datos no autorizados por el servidor.
+
+Si es necesario que estos parámetros sigan siendo creados en la parte cliente (js, html) se deberá añadir una validación indicando que son parámetros creados en cliente esperados por el servidor.
+
+Esta configuración se hará de la siguiente manera:
+
+Parámetro generado en cliente con validación por defecto:
+
+```java
+@Override
+public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
+  validationConfigurer.addValidation("/.*")
+   .forParameters("paramName")
+   .target(ValidationTargetType.CLIENT_PARAMETERS;
+}
+```
+
+Parámetro generado en cliente con validación personalizada:
+
+```java
+@Override
+public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
+  validationConfigurer.addValidation("/.*")
+   .forParameters("paramName")
+   .rules("customValidation")
+   .target(ValidationTargetType.CLIENT_PARAMETERS).disableDefaults();
+}
+```
