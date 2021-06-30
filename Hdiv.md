@@ -13,7 +13,24 @@ La librería de Hdiv realiza tres tipos de validaciones:
 
 La configuración de seguridad se podrá modificar desde la consola modificada teniendo esta prioridad sobre la definida en la propia aplicación.
 
-<h2>1.1 Control de acceso</h2>
+<h2>1.1  Control de acceso</h2>
 Se trata de determinar qué URLs quedan accesibles para el usuario.
 Por defecto ninguna URL será permitida a no ser que se habilite desde la parte servidora de la aplicación.
 Más adelante se muestra cómo habilitar los accesos.
+
+<h2>1.2  Validación de editables</h2>
+Se trata de validar los datos enviados en campos de texto.
+Existe una validación por defecto que podrá ser completada por el desarrollador.
+
+<h2>1.3  Validación de integridad</h2>
+Se trata de validar los datos enviados en campos de texto.
+Existe una validación por defecto que podrá ser completada por el desarrollador.
+
+<h1>Instalación de la librería:</h1>
+
+-La librería de Hdiv forma parte de la x38 >=5.x. Se cargarán las dependencias necesarias al hacer uso de la x38.
+
+El los proyectos web (WAR):
+
+-Añadir el listener y el filtro de Hdiv en el web.xml
+El filtro debe ser el primero en registrarse. Para ello se situará por delante del filtro de UDA.
