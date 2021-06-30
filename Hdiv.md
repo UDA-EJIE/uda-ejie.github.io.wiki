@@ -146,3 +146,75 @@ Las URLs que coinciden con el siguiente listado están excluidas de validación 
 ```
 
 <h2>3.2 Link allower </h2>
+
+Se ha implementado una herramienta que permite habilitar URLs desde el controlador:
+@UDALink.
+
+Esta herramienta se utiliza en forma de anotación.
+Consta de dos partes, identificación del link y accesos permitidos.
+
+Al acceder al método del controlador con esta anotación, se habilitará el acceso a los links definidos en linkTo.
+
+Por ejemplo, un método anotado de la siguiente manera permite el acceso a las peticiones de los métodos marcados como UDALink “edit” y “remove”.
+
+```java
+@UDALink(name = "get", linkTo = {@UDALinkAllower(name = "edit" ), @UDALinkAllower(name = "remove" )})
+```
+
+Una condición para el uso de esta anotación, es que en el caso de existir path variables en el mapping de los métodos a habilitar, el nombre de las path variables debe coincidir con el nombre de atributo del objeto enviado en la response.
+Solo se permitirá el acceso a los métodos que coincida esta regla, es decir, siguiendo con el ejemplo anterior no se podrá editar o eliminar ningún objeto que no haya sido devuelto en el método con nombre “get”.
+
+```java
+@UDALink(name = "remove")
+@RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
+```
+
+El atributo id debe existir en el objeto devuelto por el método “get”.
+
+Si el método al que se quiere dar acceso se encuentra en otro controlador, se hara uso de el atributo “linkClass” de la anotación UDALinkAllower dentro de UDALink.
+
+```java
+@UDALink(name = "get",
+linkTo = {@UDALinkAllower(name = "edit",
+linkClass = CustomOtherController.class) })
+```
+
+Hay casos en los que no todas las entidades devueltas por el método del controlador deben tener acceso a los links anotados.
+Para discriminar parte de estos recursos se hará uso del atributo “allower”.
+
+```java
+@UDALink(name = "get",
+linkTo = {@UDALinkAllower(name = "edit",
+allower = CustomController.class) })
+```
+
+Este atributo define la clase en la que se encuentra el predicado con la lógica de clasificación.
+El predicado debe ser un método público y estático que devuelva un pbjeto de tipo LinkPredicate<Tipo_De_Entidad> con la implementación del método “test”.
+El método test recibe el objeto ”LinkInfo“ como parámetro.
+
+```java
+public class LinkInfo<T> {
+ private final String linkId;
+ private final T entity;
+ private final HttpServletRequest request;
+}
+```
+
+A continuación se muestra un ejemplo de implementación:
+
+```java
+public static LinkPredicate<Entidad> getEntidadLinkPredicate() {
+ return new LinkPredicate<Entidad>() {
+  @Override
+  public boolean test(LinkInfo<Entidad> linkInfo) {
+   return !linkInfo.getEntity().isClosed();
+  }
+ };
+}
+```
+<h1>4  Envío de datos</h1>
+El envío de datos al servidor será de dos tipos:
+<ul>
+<li>• Formularios con tags de Spring</li>
+<li>• Peticiones tipo REST</li>
+<ul>
