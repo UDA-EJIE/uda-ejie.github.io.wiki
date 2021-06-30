@@ -36,7 +36,7 @@ El los proyectos web (WAR):
 El filtro debe ser el primero en registrarse. Para ello se situará por delante del filtro de UDA.
 
 ***
-````xml
+```xml
 <!-- Hdiv Init Listener -->
 <listener>
   <listener-class>org.hdiv.listener.InitListener</listener-class>
@@ -56,7 +56,7 @@ El filtro debe ser el primero en registrarse. Para ello se situará por delante 
 -Añadir una clase de configuración que extienda de la clase UDA4HdivConfigurerAdapter.
 Un ejemplo básico sería el siguiente:
 
-````java
+```java
 @Configuration
 public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
 @Override
