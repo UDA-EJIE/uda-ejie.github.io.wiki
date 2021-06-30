@@ -121,8 +121,28 @@ El atributo CLIENT_PARAMETERS se refiere a parámetros creados directamente en e
 -Cambiar el archivo mvc-config.xml para que el base scan encuentre el archivo de configuración.
 
 <h1>3  Habilitar acceso</h1>
-Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de spring spring:url o permitidas desde el controlador. El método aconsejado es mediante el tag de spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (javascript).
+Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de spring spring:url o permitidas desde el controlador. 
+El método aconsejado es mediante el tag de spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (javascript).
 
 Las peticiones realizadas a URLs no generadas de las siguientes maneras serán bloqueadas.
 
 <h2>3.1 Spring:url </h2>
+Esta forma de generar las URLs hace que el servidor sea el encargado de crearlas y de registrarlas.
+En las URLs se añadirá un parámetro de seguridad encargado de identificar el enlace.
+
+Incorrecta:
+```jsp
+<a class="nav-link" href="/appContext/url">
+```
+Adecuada:
+```jsp
+<spring:url value="/url" var="url"/>
+<a class="nav-link" href=${url}>
+```
+
+Las URLs que coinciden con el siguiente listado están excluidas de validación en la configuración de la librería, y por lo tanto no requieren del tag de spring.
+```
+/scripts/.*, /styles/.*, /fonts/.*, /error, /*.gif
+```
+
+<h2>3.2 Link allower </h2>
