@@ -430,3 +430,21 @@ public void customConfigureEditableValidation(final ValidationConfigurer validat
    .target(ValidationTargetType.CLIENT_PARAMETERS).disableDefaults();
 }
 ```
+
+# 7 Dashboard de la aplicación
+Cuando se despliega una aplicación que hace uso de la librería Hdiv, también se despliega un dashboard dónde poder ver cómo de securizada está la aplicación, sus entidades etc.
+
+Para poder acceder hay que añadir `/hdiv-services/dashboard` a la URL tras el nombre de la aplicación. Antes de poder acceder, nos aparecerá un formulario para ingresar el nombre de usuario y su contraseña, ambos están definidos en la clase `UDA4HdivConfig`. El formulario es el siguiente:
+<div>
+    <img alt="Hdiv Dashboard Login 1" src="https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard_login1.png"/>
+</div>
+
+A continuación, volverá a aparecer el mismo formulario, pero esta vez habrá que ingresar el nombre de usuario y contraseña usados para acceder al panel de gestión de WebLogic. A continuación, una captura que muestra el formulario:
+<div>
+    <img src="https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard_login2.png"/>
+</div>
+
+Una vez ingresados ambos usuarios, se mostrará el dashboard:
+<div>
+    <img src="https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard.png"/>
+</div>
