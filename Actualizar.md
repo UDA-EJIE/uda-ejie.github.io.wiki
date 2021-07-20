@@ -10,6 +10,30 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
   
 ***
 
+### v5.0.1 (20-julio-2021)
+
+Para actualizar una aplicación UDA a la versión v5.0.1 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.0.1/rup-v5.0.1.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v5.0.1 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.0.1/udaPlugin_5.0.1_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.0.1/templates-v5.0.1.zip) que correspondan a la versión.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.0.1) y seguir los siguientes pasos:
+
+* Actualizar fichero ```pom.xml```
+
+```xml
+<properties>
+	<com.ejie.x38.version>5.0.1-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
 ### v5.0.0 (30-junio-2021)
 
 La actualización de una aplicación UDA desde una versión 4.x.x a la nueva versión v5.0.0 se recoge de forma más detallada en el siguiente [documento](https://github.com/UDA-EJIE/udaRUP/blob/develop/doc/MIGRACION_4-5.md).
