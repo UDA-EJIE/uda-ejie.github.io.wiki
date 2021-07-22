@@ -26,7 +26,7 @@ Existe una validación por defecto que podrá ser completada por el desarrollado
 Se trata de validar los datos enviados en campos de texto.
 Existe una validación por defecto que podrá ser completada por el desarrollador.
 
-<h1>2  Instalación de la librería:</h1>
+<h1>2  Instalación de la librería</h1>
 
 -La librería de Hdiv forma parte de la x38 >=5.x. Se cargarán las dependencias necesarias al hacer uso de la x38.
 
@@ -215,19 +215,23 @@ public static LinkPredicate<Entidad> getEntidadLinkPredicate() {
 <h1>4  Envío de datos</h1>
 El envío de datos al servidor será de dos tipos:
 <ul>
-<li>• Formularios con tags de Spring</li>
-<li>• Peticiones tipo REST</li>
-<ul>
+<li>Formularios con tags de Spring</li>
+<li>Peticiones tipo REST</li>
+</ul>
 
 <h2>4.1 Formularios con tags de Spring</h2>
 Los formularios deben hacer uso de los tags de spring y definir el campo action.
 
+```jsp
 <spring:url value="/url" var="url"/>
 <form:form id="form_id" action="${url}">
+```
 
 Es importante incluir el taglib de spring-form.
 
+```jsp
 <%@ taglib prefix="form" uri="/WEB-INF/tld/spring-form.tld"%>
+```
 
 Los datos estáticos de los formularios como combos, radios, checkbox, etc., se deberán cargar en tiempo de renderizado.
 Lo más común es emplear el modelo para añadir estos datos como atributos:
