@@ -452,3 +452,6 @@ Una vez ingresados ambos usuarios, se mostrará el dashboard:
 <div>
     <img src="https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard.png"/>
 </div>
+
+# 8 Aspectos a tener en cuenta
+Por el momento al menos, no se pueden usar los combos mixtos en las aplicaciones que tengan Hdiv activado. El motivo es simple, Hdiv funciona con identificadores cifrados y al utilizar combos mixtos, van a existir identificadores sin cifrar, dando lugar a un bloqueo por parte de Hdiv por ser un problema de seguridad.
