@@ -277,7 +277,7 @@ En esta versión de UDA se ha incluido la función **initRupI18nPromise()**, est
 
 Es importante remarcar que, para usar esta función de manera correcta, sólo se debe usar para cargar recursos idiomáticos y no toda la lógica de la vista con la que se esté trabajando. Un ejemplo de buena práctica sería el siguiente:
 ```js
-initRupI18nPromise.then(function(){
+window.initRupI18nPromise.then(function(){
     options_role_combo = {
         source : [
            {label: "---", value:""},
