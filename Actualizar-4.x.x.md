@@ -10,6 +10,51 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
   
 ***
 
+### v4.3.1 (4-febrero-2022)
+
+Para actualizar una aplicación UDA a la versión v4.3.1 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.3.1/rup-v4.3.1.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v4.3.1 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.3.1/udaPlugin_4.3.1_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.1/templates-v4.3.1.zip) que correspondan a la versión.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v4.3.1) y seguir los siguientes pasos:
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>4.3.1-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+El fichero ```xxxAppWar\WebContent\WEB-INF\includeTemplate.inc``` contiene una asignación incorrecta por no ser el lugar adecuado (solo si se generó la aplicación como desarrollo para EJIE) y otra totalmente innecesaria, por lo tanto, hay que eliminar ambas:
+```inc
+<script>
+//Habilitamos el envío de trazas a PIB
+window.IS_EJIE = true;
+</script>
+```
+
+```inc
+<c:set var="staticsUrl" value='${staticsUrl}' />
+```
+
+Siempre y cuando se trate de un desarrollo para EJIE, es posible habilitar el envío de trazas a PIB definiendo en los ficheros correctos el primer bloque de código anteriormente eliminado. Esto nos ayudará a conocer el uso real de los componentes, permitiéndonos enfocarnos más en el desarrollo de unos u otros. Si se desea activar, hay que incluir el siguiente bloque de código en todos los ```xxxAppWar\WebContent\WEB-INF\layouts\template***.jsp``` justo antes del cierre de la etiqueta **head**:
+```jsp
+<script>
+	// Habilitar el envío de trazas a PIB.
+	window.IS_EJIE = true;
+</script>
+```
+
 ### v4.3.0 (23-julio-2021)
 
 Para actualizar una aplicación UDA a la versión v4.3.0 se deben realizar las siguientes modificaciones.
