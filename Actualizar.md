@@ -22,7 +22,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Plugin y Templates
 
-Para generar código correspondiente a la versión v5.0.3 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.0.3/udaPlugin_5.0.3_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.0.3/templates-v5.0.3.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes a versiones no compatibles con la JDK 1.8.
+Para generar código correspondiente a la versión v5.0.3 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.0.3/udaPlugin_5.0.3_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.0.3/templates-v5.0.3.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes de Eclipse IDE a versiones no compatibles con la JDK 1.8.
 
 #### Actualizar la versión de x38
 
