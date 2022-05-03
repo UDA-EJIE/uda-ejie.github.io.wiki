@@ -12,6 +12,29 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
   
 ***
 
+### v5.0.3 (3-mayo-2022)
+
+Para actualizar una aplicación UDA a la versión v5.0.3 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.0.3/rup-v5.0.3.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v5.0.3 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.0.3/udaPlugin_5.0.3_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.0.3/templates-v5.0.3.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes a versiones no compatibles con la JDK 1.8.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.0.3) y seguir los siguientes pasos:
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>5.0.3-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
 ### v5.0.2 (29-diciembre-2021)
 
 Para actualizar una aplicación UDA a la versión v5.0.2 se deben realizar las siguientes modificaciones.
