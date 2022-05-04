@@ -6,6 +6,7 @@
 
 * **Guías de uso**
   * [Guía de Desarrollo](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Guia_Desarrollo.v1.1.0.pdf)
+  * [Guía de Desarrollo - Integración con HDIV](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Hdiv)
   * [Guía de Desarrollo de Web Services](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Guia_Desarrollo_Web_Services.v1.0.2.pdf)
   * [Anexo - Serialización](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Configuracion_y_uso_de_Jackson.pdf)
   * [Anexo - Excepciones](https://github.com/UDA-EJIE/udaLib/blob/master/doc/guides/Anexo-Gestion_de_excepciones.pdf)
