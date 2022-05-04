@@ -1,14 +1,15 @@
 En esta sección iremos indicando como mantenerse actualizado con las últimas versiones disponibles de los componentes de <img src='https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png' alt='UDA' />, es decir, cuando ya se dispone de una aplicación generada y se desea incorporar las últimas actualizaciones.
 
 **Para el proceso de actualización se da por hecho lo siguiente**:
-* La actualización se realiza sobre una aplicación con la versión 5.0.0 de RUP. La actualización directa desde versiones anteriores requiere realizar bastantes modificaciones extras.
+* La actualización se realiza sobre una aplicación con la versión previa dentro de la misma _mayor version_ 5.x.x. La actualización desde versiones anteriores requiere realizar bastantes modificaciones extras y no está recomendada.
 * Los ficheros originales de RUP no han sido modificados.
 
 Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar) o por el contrario, si lo que quieres es actualizar una aplicación con UDA 4.x.x, debes de consultar la wiki [Actualizar 4.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-4.x.x).
 
 **IMPORTANTE:** 
-* desde la versión 4.1.0 de UDA, es necesario hacer uso de la función **initRupI18nPromise()** para cargar los recursos idiomáticos, se puede encontrar más información dentro de este documento en el [apartado de la versión 4.1.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-4.x.x#v410-12-noviembre-2019).
-* por el momento al menos, no se pueden usar los combos mixtos en las aplicaciones que tengan Hdiv activado. El motivo es simple, Hdiv funciona con identificadores cifrados y al utilizar combos mixtos, van a existir identificadores sin cifrar, dando lugar a un bloqueo por parte de Hdiv por ser un problema de seguridad.
+* Desde la integración con HDIV las versiones de la librería de utilidades (x38) deben ser compatibles con la versión del agente instalado en los dominios de despliegue de las aplicaciones. En base a esto, indicar: 
+    * La versión 5.0.3 es compatible con la versión 2.8.27 del agente HDIV
+    * Las versiones 5.0.1 y 5.0.2 son compatibles con la versión 2.6.8 del agente HDIV  
   
 ***
 
@@ -26,7 +27,7 @@ Para generar código correspondiente a la versión v5.0.3 de UDA mediante el plu
 
 #### Actualizar la versión de x38
 
-Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.0.3) y seguir los siguientes pasos:
+Para actualizar la ~~librería~~ habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.0.3) y seguir los siguientes pasos:
 
 * Actualizar fichero ```xxxEar\pom.xml```
 ```xml
@@ -34,6 +35,225 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 	<com.ejie.x38.version>5.0.3-RELEASE</com.ejie.x38.version>
 </properties>
 ```
+Además se deberán actualizar las dependencias de HDIV.
+
+* Eliminar en el fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<hdivsecurity.version>2.4.1</hdivsecurity.version>
+</properties>
+<dependencies>
+	<dependency>
+		<groupId>com.hdivsecurity</groupId>
+		<artifactId>hdiv-for-services</artifactId>
+		<version>${hdivsecurity.version}</version>
+		<exclusions>
+			<exclusion>
+				<groupId>com.github.fge</groupId>
+				<artifactId>btf</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>com.github.fge</groupId>
+				<artifactId>jackson-coreutils</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>com.fasterxml.jackson.module</groupId>
+				<artifactId>jackson-module-jsonSchema</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>net.jcip</groupId>
+				<artifactId>jcip-annotations</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>com.edropple.jregex</groupId>
+				<artifactId>jregex</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>com.github.fge</groupId>
+				<artifactId>json-patch</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>com.github.jsqlparser</groupId>
+				<artifactId>jsqlparser</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>javax.annotation</groupId>
+				<artifactId>jsr250-api</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>net.sourceforge.streamsupport</groupId>
+				<artifactId>streamsupport</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>stax</groupId>
+				<artifactId>stax-api</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>javax.activation</groupId>
+				<artifactId>activation</artifactId>
+			</exclusion>
+			<exclusion>
+				<groupId>org.freemarker</groupId>
+				<artifactId>freemarker</artifactId>
+			</exclusion>
+		</exclusions>
+	</dependency>
+</dependencies>
+```
+
+* Insertar las nuevas dependencias de HDIV:
+```xml
+<properties>
+	<hdivsecurity.version>2.6.6</hdivsecurity.version>
+	<org.hdiv.version>2.8.27</org.hdiv.version>
+	<org.hdiv.ee.version>3.5.2</org.hdiv.ee.version>
+</properties>
+
+<dependencies>
+	<dependency>
+		<groupId>com.hdivsecurity</groupId>
+		<artifactId>hdiv-for-services-hateoas0</artifactId>
+		<version>${hdivsecurity.version}</version>
+		<exclusions>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-webmvc</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-aop</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-beans</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-context</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-core</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-expression</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-web</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>commons-logging</groupId>
+			  <artifactId>commons-logging</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>com.edropple.jregex</groupId>
+			  <artifactId>jregex</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-jdbc</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>com.fasterxml.jackson.module</groupId>
+			  <artifactId>jackson-module-jsonSchema</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>javax.annotation</groupId>
+			  <artifactId>jsr250-api</artifactId>				
+			</exclusion>
+			<exclusion>
+			  <groupId>javax.activation</groupId>
+			  <artifactId>activation</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>net.jcip</groupId>
+			  <artifactId>jcip-annotations</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>commons-io</groupId>
+			  <artifactId>commons-io</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>com.fasterxml.jackson.core</groupId>
+			  <artifactId>jackson-annotations</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.slf4j</groupId>
+			  <artifactId>slf4j-api</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>org.springframework</groupId>
+			  <artifactId>spring-tx</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>javax.validation</groupId>
+			  <artifactId>validation-api</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>com.fasterxml.jackson.core</groupId>
+			  <artifactId>jackson-core</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>com.google.code.findbugs</groupId>
+			  <artifactId>jsr305</artifactId>
+			</exclusion>
+			<exclusion>
+			  <groupId>net.sourceforge.streamsupport</groupId>
+			  <artifactId>streamsupport</artifactId>
+			</exclusion>
+		</exclusions>
+	</dependency>
+	<dependency>
+	  <groupId>org.hdiv</groupId>
+	  <artifactId>hdiv-config</artifactId>
+	  <version>${org.hdiv.ee.version}</version>
+	</dependency>
+	<dependency>
+	  <groupId>org.hdiv</groupId>
+	  <artifactId>hdiv-core</artifactId>
+	  <version>${org.hdiv.ee.version}</version>
+	</dependency>
+	<dependency>
+	  <groupId>org.hdiv</groupId>
+	  <artifactId>hdiv-services</artifactId>
+	  <version>${org.hdiv.ee.version}</version>
+	</dependency>
+	<dependency>
+	  <groupId>org.hdiv.ee</groupId>
+	  <artifactId>hdiv-ee-discovery-core</artifactId>
+	  <version>${org.hdiv.version}</version>
+	</dependency>
+	<dependency>
+	  <groupId>org.hdiv.ee</groupId>
+	  <artifactId>hdiv-ee-commons</artifactId>
+	  <version>${org.hdiv.version}</version>
+	</dependency>
+	<dependency>
+	  <groupId>org.hdiv.ee</groupId>
+	  <artifactId>hdiv-ee-config</artifactId>
+	  <version>${org.hdiv.version}</version>
+	</dependency>	
+	<dependency>
+	  <groupId>org.hdiv.ee</groupId>
+	  <artifactId>hdiv-ee-spring-mvc</artifactId>
+	  <version>${org.hdiv.version}</version>
+	</dependency>
+	<dependency>
+		<groupId>javassist</groupId>
+		<artifactId>javassist</artifactId>
+		<version>3.6.0.GA</version>
+	</dependency>
+	<dependency>
+		<groupId>commons-dbcp</groupId>
+		<artifactId>commons-dbcp</artifactId>
+		<version>1.2.2</version>
+	</dependency>
+
+</dependencies>
+```
+
 
 ### v5.0.2 (29-diciembre-2021)
 
