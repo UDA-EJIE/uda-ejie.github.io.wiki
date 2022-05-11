@@ -10,6 +10,29 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
   
 ***
 
+### v4.3.2 (10-mayo-2022)
+
+Para actualizar una aplicación UDA a la versión v4.3.2 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.3.2/rup-v4.3.2.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v4.3.2 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.2/templates-v4.3.2.zip) con las que corresponden a la versión.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v4.3.2) y seguir los siguientes pasos:
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>4.3.2-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
 ### v4.3.1 (4-febrero-2022)
 
 Para actualizar una aplicación UDA a la versión v4.3.1 se deben realizar las siguientes modificaciones.
