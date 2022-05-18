@@ -9,8 +9,11 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
 **IMPORTANTE:** 
 * Desde la integración con HDIV las versiones de la librería de utilidades (x38) deben ser compatibles con la versión del agente instalado en los dominios de despliegue de las aplicaciones. En base a esto, indicar: 
     * La versión 5.0.3 es compatible con la versión 2.8.27 del agente HDIV
-    * Las versiones 5.0.1 y 5.0.2 son compatibles con la versión 2.6.8 del agente HDIV  
-  
+    * Las versiones 5.0.1 y 5.0.2 son compatibles con la versión 2.6.8 del agente HDIV
+* Existe la posibilidad de que el validador de JavaScript de Eclipse IDE arroje falsos positivos con operadores de ES2020 cuando analice la carpeta de estáticos de UDA, a fin de evitar este inconveniente, hay que suspender los validadores de JavaScript sobre la carpeta problemática:
+    * Para ello, se debe acceder a las propiedades del proyecto de estáticos, después acceder a la sección de validación y una vez situados en la fila que hace referencia a las validaciones de JavaScript, pulsar sobre el botón que hay en la columna de ajustes (tercera columna) y se abrirá una nueva ventana.
+    * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
+    * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 ***
 
 ### v5.0.3 (3-mayo-2022)
