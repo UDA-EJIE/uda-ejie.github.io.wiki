@@ -242,6 +242,18 @@ model.addAttribute("bandeja", bandeja);
 //caso2
 model.addAttribute("bandejaCifrada",new IdentifiableModelWrapperImpl<Bandeja>(bandejaCifrada, "codBandeja"));
 ```
+En el primer caso se mandan los datos como siempre, solo que la entidad no va cifrada, en el segundo caso la entidad iría cifrada, para ello la definición es la siguiente, el nombre de la variable, el WrapperImpl con el tipo de tu propia clase, la variable y por último el nombre del campo clave de tu clase.
+a la hora de mostrarlo en la jsp, quedaría así:
+
+```java
+//caso1
+<form:form modelAttribute="bandeja" id="ejemplo_filter_form" action="${url}" method="POST">
+//caso2
+<form:hidden path="codBandeja" id="codBandejaEjemplo" value="${bandejaCifrada.entity.codBandeja}"/>
+```
+En el caso 1 , haremos el populate de todos los los datos de forma convencional, por ejemplo informando al modelAtribute.
+En el caso 2, para poder usar la clave primaria, para mostrar o para luego reutilizarla invocaremos a la variable ${bandejaCifrada.entity.codBandeja}.
+
 <h1>4  Envío de datos</h1>
 El envío de datos al servidor será de dos tipos:
 <ul>
