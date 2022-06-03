@@ -212,6 +212,36 @@ public static LinkPredicate<Entidad> getEntidadLinkPredicate() {
  };
 }
 ```
+<h2>3.3 Permitir subentitis </h2>
+Si una entidad tiene subentidades y queremos que todas las claves vayan cifradas, deberemos añadir el atributo, allowSubEntities=true:
+
+```java
+@UDALink(name = "get", linkTo = { 
+	@UDALinkAllower(name = "edit", allowSubEntities=true),
+	@UDALinkAllower(name = "remove"), 
+	@UDALinkAllower(name = "getProvincias", linkClass=TableComarcaController.class, allowSubEntities=true), 
+	@UDALinkAllower(name = "getApellidos", linkClass=TableUsuarioController.class),
+	@UDALinkAllower(name = "filter") })
+@RequestMapping(value = "/{id}", method = RequestMethod.GET)
+ public @ResponseBody Resource<X21aAlumno> get(@PathVariable BigDecimal id) {
+       X21aAlumno x21aAlumno = new X21aAlumno();
+	x21aAlumno.setId(id);
+        x21aAlumno = this.x21aAlumnoService.find(x21aAlumno);
+        TableX21aAlumnoController.logger.info("[GET - findBy_PK] : Obtener X21aAlumno por PK");
+        return new Resource<X21aAlumno>(x21aAlumno);
+ }
+```
+
+
+<h2>3.4 Cifrar en el model </h2>
+Las claves primarias de una clave con hdiv pueden ir cifradas desde el controller a través del model&view de spring, a continuación se muestra un ejemplo de código :
+
+```java
+//caso1
+model.addAttribute("bandeja", bandeja);
+//caso2
+model.addAttribute("bandejaCifrada",new IdentifiableModelWrapperImpl<Bandeja>(bandejaCifrada, "codBandeja"));
+```
 <h1>4  Envío de datos</h1>
 El envío de datos al servidor será de dos tipos:
 <ul>
