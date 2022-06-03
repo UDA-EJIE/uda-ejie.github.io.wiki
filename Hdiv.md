@@ -1,6 +1,4 @@
-UDA ofrece una librería de seguridad que integra x38 y Hdiv.
-En esta wikise detallan los pasos necesarios para su instalación y uso.
-Se podrá encontrar más información en la documentación oficial de Hdiv disponible en (apartado library).
+UDA ofrece una librería de seguridad que integra x38 y Hdiv. En esta wiki se detallan los pasos necesarios para su instalación y uso.
 
 # 1 Validaciones
 
@@ -14,27 +12,23 @@ La configuración de seguridad se podrá modificar desde la consola modificada t
 
 ## 1.1 Control de acceso
 
-Se trata de determinar qué URLs quedan accesibles para el usuario.
-Por defecto ninguna URL será permitida a no ser que se habilite desde la parte servidora de la aplicación.
-Más adelante se muestra cómo habilitar los accesos.
+Se trata de determinar qué URLs quedan accesibles para el usuario. Por defecto ninguna URL será permitida a no ser que se habilite desde la parte servidora de la aplicación. Más adelante se muestra cómo habilitar los accesos.
 
 ## 1.2 Validación de editables
 
-Se trata de validar los datos enviados en campos de texto.
-Existe una validación por defecto que podrá ser completada por el desarrollador.
+Se trata de validar los datos enviados en campos de texto. Existe una validación por defecto que podrá ser completada por el desarrollador.
 
 ## 1.3 Validación de integridad
 
-Se trata de validar los datos enviados en campos de texto.
-Existe una validación por defecto que podrá ser completada por el desarrollador.
+Se trata de validar los datos enviados en campos de texto. Existe una validación por defecto que podrá ser completada por el desarrollador.
 
 # 2 Instalación de la librería
 
-La librería de Hdiv forma parte de la x38 >=5.x. Se cargarán las dependencias necesarias al hacer uso de la x38.
+La librería de Hdiv forma parte de la x38 desde la versión 5.0.0. Se cargarán las dependencias necesarias al hacer uso de la x38.
 
 El los proyectos web (WAR):
 
-- Añadir el listener y el filtro de Hdiv en el web.xml. El filtro debe ser el primero en registrarse. Para ello se situará por delante del filtro de UDA:
+- Añadir el listener y el filtro de Hdiv en el `web.xml`. El filtro debe ser el primero en registrarse. Para ello, se situará por delante del filtro de UDA:
 
 	```xml
 	<!-- Hdiv Init Listener -->
@@ -52,7 +46,7 @@ El los proyectos web (WAR):
 	</filter-mapping>
 	```
 
-- Añadir una clase de configuración que extienda de la clase UDA4HdivConfigurerAdapter. Un ejemplo básico sería el siguiente:
+- Añadir una clase de configuración que extienda de la clase `UDA4HdivConfigurerAdapter`. Un ejemplo básico sería el siguiente:
 
 	```java
 	@Configuration
@@ -80,20 +74,19 @@ El los proyectos web (WAR):
 	}
 	```
 
-Más adelante en el punto 6 se explicará con más detalle la configuración de la librería.
+Más adelante en el punto [Configuración](#6-configuración) se explicará con más detalle la configuración de la librería.
 
-En el método "getHomePage" se establecerá la URL por la que se accede a la aplicación.
+En el método *getHomePage* se establecerá la URL por la que se accede a la aplicación.
 
-En "getLoginPage" se especifica la URL de la página de login.
+En *getLoginPage* se especifica la URL de la página de login.
 
-En "getDashboardUser" y "getDashboardPass" se especifica el usuario y contraseña de acceso al dashboard de Hdiv. En este dashboard se muestra la información de seguridad relativa a la aplicación.
+En *getDashboardUser* y *getDashboardPass* se especifica el usuario y contraseña de acceso al dashboard de Hdiv. En este dashboard se muestra la información de seguridad relativa a la aplicación.
 
-Para acceder a esta vista de información:
-{appContextPath}/hdiv-services/dashboard
+Para acceder a esta vista de información: `{appContextPath}/hdiv-services/dashboard`
 
-Para añadir exclusiones de validación se hará uso del método "addCustomExclusions".
+Para añadir exclusiones de validación se hará uso del método *addCustomExclusions*.
 
-Si se necesitan crear nuevas reglas de validación, se hará uso del método "addCustomRules". Aquí se especificará un nombre de validación y los patrones aceptados y/o rechazados.
+Si se necesitan crear nuevas reglas de validación, se hará uso del método *addCustomRules*. Aquí se especificará un nombre de validación y los patrones aceptados y/o rechazados.
 
 Un ejemplo de validación en la que se aceptan únicamente valores numéricos sería:
 
@@ -112,14 +105,14 @@ validationConfigurer
 	.rules("boolean")
 	.target(ValidationTargetType.CLIENT_PARAMETERS);
 ```
-El atributo CLIENT_PARAMETERS se refiere a parámetros creados directamente en el cliente sin ser enviados desde el servidor (javascript).
+El atributo CLIENT_PARAMETERS se refiere a parámetros creados directamente en el cliente sin ser enviados desde el servidor (JavaScript).
 
 Cambiar el archivo mvc-config.xml para que el base scan encuentre el archivo de configuración.
 
 # 3 Habilitar acceso
 
-Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de spring spring:url o permitidas desde el controlador. 
-El método aconsejado es mediante el tag de spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (javascript).
+Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de Spring spring:url o permitidas desde el controlador. 
+El método aconsejado es mediante el tag de Spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (javascript).
 
 Las peticiones realizadas a URLs no generadas de las siguientes maneras serán bloqueadas.
 
@@ -141,22 +134,13 @@ Adecuada:
 <a class="nav-link" href=${url}>
 ```
 
-Las URLs que coinciden con el siguiente listado están excluidas de validación en la configuración de la librería, y por lo tanto no requieren del tag de spring.
-
-```
-/scripts/.*, /styles/.*, /fonts/.*, /error, /*.gif
-```
+Las URLs que coinciden con el siguiente listado están excluidas de validación en la configuración de la librería, y por lo tanto no requieren del tag de Spring: `/scripts/.*, /styles/.*, /fonts/.*, /error, /*.gif`
 
 ## 3.2 Link allower
 
-Se ha implementado una herramienta que permite habilitar URLs desde el controlador: @UDALink.
+Se ha implementado una herramienta que permite habilitar URLs desde el controlador: `@UDALink`.
 
-Esta herramienta se utiliza en forma de anotación.
-Consta de dos partes, identificación del link y accesos permitidos.
-
-Al acceder al método del controlador con esta anotación, se habilitará el acceso a los links definidos en linkTo.
-
-Por ejemplo, un método anotado de la siguiente manera permite el acceso a las peticiones de los métodos marcados como UDALink “edit” y “remove”.
+Esta herramienta se utiliza en forma de anotación. Consta de dos partes, identificación del link y accesos permitidos. Al acceder al método del controlador con esta anotación, se habilitará el acceso a los links definidos en linkTo. Por ejemplo, un método anotado de la siguiente manera permite el acceso a las peticiones de los métodos marcados como **UDALink** *edit* y *remove*:
 
 ```java
 @UDALink(name = "get", linkTo = {
@@ -166,16 +150,17 @@ Por ejemplo, un método anotado de la siguiente manera permite el acceso a las p
 ```
 
 Una condición para el uso de esta anotación, es que en el caso de existir path variables en el mapping de los métodos a habilitar, el nombre de las path variables debe coincidir con el nombre de atributo del objeto enviado en la response.
-Solo se permitirá el acceso a los métodos que coincida esta regla, es decir, siguiendo con el ejemplo anterior no se podrá editar o eliminar ningún objeto que no haya sido devuelto en el método con nombre “get”.
+
+Solo se permitirá el acceso a los métodos que coincida esta regla, es decir, siguiendo con el ejemplo anterior no se podrá editar o eliminar ningún objeto que no haya sido devuelto en el método con nombre *get*:
 
 ```java
 @UDALink(name = "remove")
 @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
 ```
 
-El atributo id debe existir en el objeto devuelto por el método “get”.
+El atributo id debe existir en el objeto devuelto por el método *get*.
 
-Si el método al que se quiere dar acceso se encuentra en otro controlador, se hara uso de el atributo “linkClass” de la anotación UDALinkAllower dentro de UDALink.
+Si el método al que se quiere dar acceso se encuentra en otro controlador, se hara uso de el atributo *linkClass* de la anotación **UDALinkAllower** dentro de **UDALink**:
 
 ```java
 @UDALink(name = "get", linkTo = {
@@ -183,8 +168,7 @@ Si el método al que se quiere dar acceso se encuentra en otro controlador, se h
 })
 ```
 
-Hay casos en los que no todas las entidades devueltas por el método del controlador deben tener acceso a los links anotados.
-Para discriminar parte de estos recursos se hará uso del atributo “allower”.
+Hay casos en los que no todas las entidades devueltas por el método del controlador deben tener acceso a los links anotados. Para discriminar parte de estos recursos, se hará uso del atributo *allower*:
 
 ```java
 @UDALink(name = "get", linkTo = {
@@ -192,9 +176,7 @@ Para discriminar parte de estos recursos se hará uso del atributo “allower”
 })
 ```
 
-Este atributo define la clase en la que se encuentra el predicado con la lógica de clasificación.
-El predicado debe ser un método público y estático que devuelva un pbjeto de tipo LinkPredicate<Tipo_De_Entidad> con la implementación del método “test”.
-El método test recibe el objeto ”LinkInfo“ como parámetro.
+Este atributo define la clase en la que se encuentra el predicado con la lógica de clasificación. El predicado debe ser un método público y estático que devuelva un objeto de tipo `LinkPredicate<Tipo_De_Entidad>` con la implementación del método *test*. El método *test* recibe el objeto `LinkInfo` como parámetro:
 
 ```java
 public class LinkInfo<T> {
@@ -217,9 +199,9 @@ public static LinkPredicate<Entidad> getEntidadLinkPredicate() {
 }
 ```
 
-## 3.3 Permitir subentitis
+## 3.3 Permitir subentities
 
-Si una entidad tiene subentidades y queremos que todas las claves vayan cifradas, deberemos añadir el atributo, allowSubEntities=true:
+Si una entidad tiene subentidades y queremos que todas las claves vayan cifradas, deberemos añadir el atributo `allowSubEntities=true`:
 
 ```java
 @UDALink(name = "get", linkTo = { 
@@ -242,7 +224,7 @@ public @ResponseBody Resource<X21aAlumno> get(@PathVariable BigDecimal id) {
 
 ## 3.4 Cifrar en el model
 
-Las claves primarias de una clave con hdiv pueden ir cifradas desde el controller a través del model&view de spring, a continuación se muestra un ejemplo de código:
+Las claves primarias de una clave con Hdiv pueden ir cifradas desde el controlador a través del model&view de Spring, a continuación se muestra un ejemplo:
 
 ```java
 //caso1
@@ -251,8 +233,7 @@ model.addAttribute("bandeja", bandeja);
 model.addAttribute("bandejaCifrada",new IdentifiableModelWrapperImpl<Bandeja>(bandejaCifrada, "codBandeja"));
 ```
 
-En el primer caso se mandan los datos como siempre, solo que la entidad no va cifrada, en el segundo caso la entidad iría cifrada, para ello la definición es la siguiente, el nombre de la variable, el WrapperImpl con el tipo de tu propia clase, la variable y por último el nombre del campo clave de tu clase.
-a la hora de mostrarlo en la jsp, quedaría así:
+En el primer caso se mandan los datos como siempre, solo que la entidad no va cifrada, en el segundo caso la entidad iría cifrada, para ello la definición es la siguiente, el nombre de la variable, el WrapperImpl con el tipo de tu propia clase, la variable y por último el nombre del campo clave de tu clase. A la hora de mostrarlo en la JSP quedaría así:
 
 ```java
 //caso1
@@ -261,8 +242,9 @@ a la hora de mostrarlo en la jsp, quedaría así:
 <form:hidden path="codBandeja" id="codBandejaEjemplo" value="${bandejaCifrada.entity.codBandeja}"/>
 ```
 
-En el caso 1 , haremos el populate de todos los los datos de forma convencional, por ejemplo informando al modelAtribute.
-En el caso 2, para poder usar la clave primaria, para mostrar o para luego reutilizarla invocaremos a la variable ${bandejaCifrada.entity.codBandeja}.
+En el caso 1, haremos el populate de todos los los datos de forma convencional, por ejemplo, informando al modelAtribute.
+
+En el caso 2, para poder usar la clave primaria, para mostrar o para luego reutilizarla, invocaremos a la variable `${bandejaCifrada.entity.codBandeja}`.
 
 # 4 Envío de datos
 
@@ -272,7 +254,8 @@ El envío de datos al servidor será de dos tipos:
 - Peticiones tipo REST
 
 ## 4.1 Formularios con tags de Spring
-Los formularios deben hacer uso de los tags de spring y definir el campo action.
+
+Los formularios deben hacer uso de los tags de Spring y definir el campo action.
 
 ```jsp
 <spring:url value="/url" var="url"/>
@@ -286,6 +269,7 @@ Es importante incluir el taglib de spring-form.
 ```
 
 Los datos estáticos de los formularios como combos, radios, checkbox, etc., se deberán cargar en tiempo de renderizado.
+
 Lo más común es emplear el modelo para añadir estos datos como atributos:
 
 **Controller**
@@ -318,10 +302,9 @@ model.addAttribute("attname2", att2ValueList);
 </form:select>
 ```
 
-Es importante comprender que los datos permitidos en un formulario están asociados al “action” del mismo.
-Si se modifica la URL del formulario, esta no corresponderá con los parámetros permitidos y la petición será bloqueada.
+Es importante comprender que los datos permitidos en un formulario están asociados al *action* del mismo. Si se modifica la URL del formulario, esta no corresponderá con los parámetros permitidos y la petición será bloqueada.
 
-La librería considera que los campos definidos como hidden no son editables, con lo que si estos sufren modificaciones (su valor no corresponde al del momento de renderizado del formulario) la petición será bloqueada.
+La librería considera que los campos definidos como *hidden* no son editables, con lo que si estos sufren modificaciones (su valor no corresponde al del momento de renderizado del formulario), la petición será bloqueada.
 
 Si hay campos ocultos en los que las modificaciones están permitidas, estos deberán ser inputs ocultos.
 
@@ -331,17 +314,14 @@ Si hay campos ocultos en los que las modificaciones están permitidas, estos deb
 
 ## 4.2 Envío de entidades tipo REST
 
-Las entidades deberán ser de tipo SecureIdContainer o SecureIdentifiable.
-Siempre serán representadas por un identificador único.
-Este identificador viajará encriptado. Se proporcionará el valor original en el campo con nombre “nid”.
+Las entidades deberán ser de tipo `SecureIdContainer` o `SecureIdentifiable` y siempre serán representadas por un identificador único. Este identificador viajará cifrado y se proporcionará el valor original en el campo con nombre `nid`.
 
-SecureIdentifiable: En caso de que la entidad posea un atributo llamado “id” o requiera de clave compuesta.
-Se crearán los métodos getId y setId.
+**SecureIdentifiable**: En caso de que la entidad posea un atributo llamado `id` o requiera de clave compuesta.
+Se crearán los métodos *getId* y *setId*.
 
-SecureIdContainer: Si la entidad tiene un atributo identificativo (código cuyo nombre de atributo es distinto de “id”) o si el objeto no es una entidad en sí misma, pero contiene una, esta implementará SecureIdentifiable.
-Para identificar el atributo identificador, se anotará este con @TrustAssertion(idFor = EntidadActual.class).
+**SecureIdContainer**: Si la entidad tiene un atributo identificativo (código cuyo nombre de atributo es distinto de `id`) o si el objeto no es una entidad en sí misma, pero contiene una, esta implementará `SecureIdentifiable`. Para conocer el atributo identificador, se anotará con `@TrustAssertion(idFor = EntidadActual.class)`.
 
-Un ejemplo de SecureIdContainer.
+Un ejemplo de **SecureIdContainer**.
 
 **Clase entidad:**
 
@@ -361,7 +341,7 @@ public class EntidadDAO implements java.io.Serializable, SecureIdContainer {
 }
 ```
 
-Al enviar las entidades a cliente, se harán en forma de Resource.
+Al enviar las entidades a cliente, se harán en forma de `Resource`.
 
 ```java
 new Resource<Entidad>(entidad);
@@ -369,16 +349,15 @@ public @ResponseBody Resource<Entidad> get(@PathVariable String id)
 public @ResponseBody TableResourceResponseDto<Entidad> filter()
 ```
 
-La librería x38 hace uso de la clase TableResourceResponseDto para enviar las entidades como Resources. Esta clase es compatible con el componente tabla.
+La librería x38 hace uso de la clase `TableResourceResponseDto` para enviar las entidades como `Resources` y esta clase es compatible con el componente tabla.
 
 # 5 Path variables
 
 Las URLs de peticiones que hagan uso de path variables deberán cumplir con el siguiente patrón:
 
-La última variable corresponderá al identificador de la entidad.
-Las variables en la URL que correspondan a la entidad y no estén modificados deberán tener el mismo nombre que el atributo de la propiedad.
-Se recomienda que las variables estáticas de la URL sean una enumeración para controlar el valor de los mismos.
-Por ejemplo una variable con nombre “estado” cuyos valores se esperan entre “activo” e “inactivo”, se recomienda que sea un enumerado al menos en el path.
+- La última variable corresponderá al identificador de la entidad.
+- Las variables en la URL que correspondan a la entidad y no estén modificados deberán tener el mismo nombre que el atributo de la propiedad.
+- Se recomienda que las variables estáticas de la URL sean una enumeración para controlar el valor de los mismos. Por ejemplo una variable con nombre `estado` cuyos valores se esperan entre *activo* e *inactivo*, se recomienda que sea un enumerado al menos en el path.
 
 En caso de que el valor de una variable no quiera ser validado por integridad, se marcará en el controlador de la siguiente manera:
 
@@ -389,14 +368,13 @@ En caso de que el valor de una variable no quiera ser validado por integridad, s
 # 6 Configuración
 
 La librería ofrece la posibilidad de añadir configuración a la aportada por defecto.
-Las validaciones se configurarán desde la clase de configuración que extiende de UDA4HdivConfigurerAdapter.
+Las validaciones se configurarán desde la clase de configuración que extiende de `UDA4HdivConfigurerAdapter`.
 
-A continuación se exponen las opciones de configuración.
+A continuación, se exponen las opciones de configuración:
 
 ## 6.1 Url exclusions - Start Pages
 
-Las URLs añadidas como urlexclusions no serán validadas.
-Se establecerá la URL (puede contener expresiones regulares) y se podrá especificar el verbo del método http al que aplica.
+Las URLs añadidas como *urlexclusions* no serán validadas. Se establecerá la URL (puede contener expresiones regulares) y se podrá especificar el verbo del método HTTP al que aplica.
 
 ```java
 @Override
@@ -405,9 +383,7 @@ public void addCustomExclusions(final ExclusionRegistry registry) {
 }
 ```
 
-Como parte especial de URLs excluídas de validación se encuentran las URLs de entrada a la aplicación y login.
-
-Estas se configuran de la siguiente manera:
+Como parte especial de URLs excluídas de validación se encuentran las URLs de entrada a la aplicación y login. Estas se configuran de la siguiente manera:
 
 ```java
 @Override
@@ -423,22 +399,19 @@ protected String getLoginPage() {
 
 ## 6.2 Text fields validation
 
-Se permite especificar la validación de valor de parámetro por nombre de parámetro y URL.
+Se permite especificar la validación de valor de parámetro por nombre de parámetro y URL. Esta regla se compone de la URL en la que se aplica la validación, el patrón aceptado, el rechazado y el nombre que se da a la regla.
 
-Esta regla se compone de la URL en la que se aplica la validación, el patrón aceptado, el rechazado y el nombre que se da a la regla.
 En la regla se podrá especificar el patrón aceptado y/o el rechazado.
 
 ### 6.2.1 AcceptedPattern
 
-Patrón de valores aceptados en el parámetro.
-Se compone de expresiones regulares.
+Patrón de valores aceptados en el parámetro que se compone de expresiones regulares.
 
 ### 6.2.2 RejectedPattern
 
-Patrón de valores rechazados en el parámetro.
-Se compone de expresiones regulares.
+Patrón de valores rechazados en el parámetro que se compone de expresiones regulares.
 
-A continuación se muestra un ejemplo de regla de validación de editables.
+A continuación se muestra un ejemplo de regla de validación de editables:
 
 ```java
 @Override
@@ -454,10 +427,9 @@ public void customConfigureEditableValidation(final ValidationConfigurer validat
 
 ## 6.3 Parameter exclusions - Start Parameters
 
-Al igual que se ofrece una opción para evitar la validación por URLs, se permite excluir las validaciones de parámetros en concreto.
-Estas exclusiones pueden especificarse por URL siguiendo una expresión regular.
+Al igual que se ofrece una opción para evitar la validación por URLs, se permite excluir las validaciones de parámetros en concreto. Estas exclusiones pueden especificarse por URL siguiendo una expresión regular.
 
-A continuación se muestra un ejemplo de configuración para la exclusión del parámetro “paramName” para todas las URLs que empiezan por “section/”.
+A continuación se muestra un ejemplo de configuración para la exclusión del parámetro `paramName` para todas las URLs que empiezan por *section/*.
 
 ```java
 @Override
@@ -468,40 +440,36 @@ public void addExclusions(ExclusionRegistry registry) {
 
 ## 6.4 Parámetros generados en cliente
 
-En ocasiones hay parámetros que son generados en el cliente y por lo tanto desconocidos para la parte servidora.
+En ocasiones, hay parámetros que son generados en el cliente y por lo tanto, desconocidos para la parte servidora. Una petición con este tipo de parámetros sería bloqueada por la librería por tratarse de datos no autorizados por el servidor. Si es necesario que estos parámetros sigan siendo creados en la parte cliente (JavaScript, HTML) se deberá añadir una validación indicando que se tratan de parámetros creados en el cliente y son esperados por el servidor.
 
-Una petición con este tipo de parámetros sería bloqueada por la librería por tratarse de datos no autorizados por el servidor.
+Esta configuración se hará de las siguientes maneras:
 
-Si es necesario que estos parámetros sigan siendo creados en la parte cliente (js, html) se deberá añadir una validación indicando que son parámetros creados en cliente esperados por el servidor.
+- Parámetro generado en cliente con validación por defecto:
 
-Esta configuración se hará de la siguiente manera:
+	```java
+	@Override
+	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
+		validationConfigurer.addValidation("/.*")
+			.forParameters("paramName")
+			.target(ValidationTargetType.CLIENT_PARAMETERS;
+	}
+	```
 
-Parámetro generado en cliente con validación por defecto:
+- Parámetro generado en cliente con validación personalizada:
 
-```java
-@Override
-public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
-	validationConfigurer.addValidation("/.*")
-		.forParameters("paramName")
-		.target(ValidationTargetType.CLIENT_PARAMETERS;
-}
-```
-
-Parámetro generado en cliente con validación personalizada:
-
-```java
-@Override
-public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
-	validationConfigurer.addValidation("/.*")
-		.forParameters("paramName")
-		.rules("customValidation")
-		.target(ValidationTargetType.CLIENT_PARAMETERS).disableDefaults();
-}
-```
+	```java
+	@Override
+	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
+		validationConfigurer.addValidation("/.*")
+			.forParameters("paramName")
+			.rules("customValidation")
+			.target(ValidationTargetType.CLIENT_PARAMETERS).disableDefaults();
+	}
+	```
 
 ## 6.5 Configurar excepciones propagadas
 
-Para el manejo de excepciones personalizadas se puede usar un hander propio, para ello la definición en el mvc-config quedaría de esta forma:
+Para el manejo de excepciones personalizadas se puede usar un hander propio, para ello la definición en el `mvc-config.xml` quedaría de esta forma:
 
 ```xml
 <!-- Configurar Excepciones propagadas en los Controller -->
