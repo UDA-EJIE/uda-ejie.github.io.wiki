@@ -491,6 +491,14 @@ Para el manejo de excepciones personalizadas se puede usar un hander propio, par
  </bean>
 ```
 
+## 6.6 Configurar Multipart
+Para la subida de ficheros, hay que definir en el `mvc-config.xml` el siguiente bean o uno personalizado que extienda de este:
+
+```xml
+<!-- Permite la subida de ficheros -->
+<bean id="multipartResolver" class="org.hdiv.web.multipart.HdivCommonsMultipartResolver" />
+```
+
 # 7 Dashboard de la aplicación
 Cuando se despliega una aplicación que hace uso de la librería Hdiv, también se despliega un dashboard dónde poder ver cómo de securizada está la aplicación, sus entidades etc.
 
