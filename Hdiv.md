@@ -435,6 +435,20 @@ public void customConfigureEditableValidation(final ValidationConfigurer validat
 }
 ```
 
+<h2>6.5 Configurar excepciones propagadas</h2>
+Para el manejo de excepciones personalizadas se puede usar un hander propio para ello la definición en el mvx-config quedaría de esta forma:
+
+```java
+     <!-- Configurar Excepciones propagadas en los Controller -->
+	<bean class="com.ejie.x38.hdiv.config.WebConfig">
+		<property name="handlers">
+			<list>
+				<bean class="com.ejie.x21a.handler.X21aExceptionHandler" />
+			</list>
+		</property>
+	</bean>
+```
+
 # 7 Dashboard de la aplicación
 Cuando se despliega una aplicación que hace uso de la librería Hdiv, también se despliega un dashboard dónde poder ver cómo de securizada está la aplicación, sus entidades etc.
 
