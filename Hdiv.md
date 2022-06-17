@@ -239,7 +239,7 @@ En el primer caso se mandan los datos como siempre, solo que la entidad no va ci
 //caso1
 <form:form modelAttribute="bandeja" id="ejemplo_filter_form" action="${url}" method="POST">
 //caso2
-<form:hidden path="codBandeja" id="codBandejaEjemplo" value="${bandejaCifrada.entity.codBandeja}"/>
+<input:hidden path="codBandeja" id="codBandejaEjemplo" value="${bandejaCifrada.entity.codBandeja}">
 ```
 
 En el caso 1, haremos el populate de todos los los datos de forma convencional, por ejemplo, informando al modelAtribute.
