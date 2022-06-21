@@ -120,7 +120,7 @@ public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
 }
 ```
 
-Más adelante en el punto [Configuración](#6-configuración) se explicará con más detalle la configuración de la librería.
+Más adelante en el punto [Configuración](#5-configuración) se explicará con más detalle la configuración de la librería.
 
 En el método *getHomePage* se establecerá la URL por la que se accede a la aplicación.
 
@@ -140,7 +140,7 @@ Un ejemplo de validación en la que se aceptan únicamente valores numéricos se
 registry.addRule("numerico").acceptedPattern("^[0-9]+$");
 ```
 
-Para asignar las reglas existentes a URLs o parámetros se hará uso de customConfigureEditableValidation.
+Para asignar las reglas existentes a URLs o parámetros se hará uso de `customConfigureEditableValidation`.
 
 Un ejemplo de asignación de la regla de valores booleanos sería el siguiente:
 
@@ -151,7 +151,7 @@ validationConfigurer
 	.rules("boolean")
 	.target(ValidationTargetType.CLIENT_PARAMETERS);
 ```
-El atributo CLIENT_PARAMETERS se refiere a parámetros creados directamente en el cliente sin ser enviados desde el servidor (JavaScript).
+El atributo `CLIENT_PARAMETERS` se refiere a parámetros creados directamente en el cliente sin ser enviados desde el servidor (JavaScript).
 
 Cambiar el archivo `mvc-config.xml` para que el base scan encuentre el archivo de configuración.
 
