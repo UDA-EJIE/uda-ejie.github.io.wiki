@@ -1,6 +1,14 @@
-UDA ofrece una librería de seguridad que integra x38 y Hdiv. En esta wiki se detallan los pasos necesarios para su instalación y uso.
+# 1 Introducción
 
-# 1 Validaciones
+Hdiv es una solución de seguridad para aplicaciones web y APIs que cuenta con dos productos: uno para detectar vulnerabilidades de seguridad en el software y otro que protege ese software para que los sistemas estén securizados y poder automatizar esa seguridad sin que dependa de la acción directa de las personas.
+
+UDA, como conjunto de utilidades para el desarrollo de aplicaciones de Gobierno Vasco se ha integrado la solución de protección que propone Hdiv para mejorar estructuralmente el desarrollo seguro de las aplicaciones web y ofrece una librería de seguridad que integra x38 y Hdiv.
+
+La integración de UDA y Hdiv a través de una librería parametriza el comportamiento de Hdiv y posibilita el uso de mecanismos durante el desarrollo de software. En los siguientes apartados se describen los pasos necesarios para la instalación y la descripción de cómo adoptar esos mecanismos.
+
+Además de este documento se puede encontrar más información en la [documentación oficial de Hdiv](https://hdivsecurity.com/docs/supported/overview/).
+
+# 2 Validaciones
 
 La librería de Hdiv realiza tres tipos de validaciones:
 
@@ -10,69 +18,107 @@ La librería de Hdiv realiza tres tipos de validaciones:
 
 La configuración de seguridad se podrá modificar desde la consola modificada teniendo esta prioridad sobre la definida en la propia aplicación.
 
-## 1.1 Control de acceso
+## 2.1 Control de acceso
 
 Se trata de determinar qué URLs quedan accesibles para el usuario. Por defecto ninguna URL será permitida a no ser que se habilite desde la parte servidora de la aplicación. Más adelante se muestra cómo habilitar los accesos.
 
-## 1.2 Validación de editables
+## 2.2 Validación de editables
 
 Se trata de validar los datos enviados en campos de texto. Existe una validación por defecto que podrá ser completada por el desarrollador.
 
-## 1.3 Validación de integridad
+## 2.3 Validación de integridad
 
 Se trata de validar los datos enviados en campos de texto. Existe una validación por defecto que podrá ser completada por el desarrollador.
 
-# 2 Instalación de la librería
+# 3 Instalación de la librería
 
 La librería de Hdiv forma parte de la x38 desde la versión 5.0.0. Se cargarán las dependencias necesarias al hacer uso de la x38.
 
-El los proyectos web (WAR):
+## 3.1 Importación de dependencias
 
-- Añadir el listener y el filtro de Hdiv en el `web.xml`. El filtro debe ser el primero en registrarse. Para ello, se situará por delante del filtro de UDA:
+La carga de la librería se realiza mediante la configuración en el fichero de dependencias `pom.xml`:
 
-	```xml
-	<!-- Hdiv Init Listener -->
-	<listener>
-		<listener-class>org.hdiv.listener.InitListener</listener-class>
-	</listener>
-	<!-- Hdiv Validator Filter -->
-	<filter>
-		<filter-name>ValidatorFilter</filter-name>
-		<filter-class>org.hdiv.filter.ValidatorFilter</filter-class>
-	</filter>
-	<filter-mapping>
-		<filter-name>ValidatorFilter</filter-name>
-		<url-pattern>/*</url-pattern>
-	</filter-mapping>
-	```
+```xml
+<properties>
+	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	<com.ejie.x38.version>5.0.4-RELEASE</com.ejie.x38.version>
+	<hdivsecurity.version>2.6.6</hdivsecurity.version>
+	<org.hdiv.version>2.8.27</org.hdiv.version>
+	<org.hdiv.ee.version>3.5.2</org.hdiv.ee.version>
+	<org.springframework.version>4.3.22.RELEASE</org.springframework.version>
+	<org.springframework.security.version>4.2.11.RELEASE</org.springframework.security.version>
+	<org.logback.version>1.2.11</org.logback.version>
+	<org.slf4j.version>1.7.30</org.slf4j.version>
+	<org.apache.tiles.version>3.0.8</org.apache.tiles.version>
+	<org.jackson.version>2.7.9.5</org.jackson.version>
+</properties>
+<dependencies>
+	<!-- Hdiv -->
+	<dependency>
+		<groupId>com.hdivsecurity</groupId> <artifactId>hdiv-for-services</artifactId>
+		<version>${hdivsecurity.version}</version>
+		<exclusions>
+		...
+		</exclusions>
+	</dependency>
+	...
+```
 
-- Añadir una clase de configuración que extienda de la clase `UDA4HdivConfigurerAdapter`. Un ejemplo básico sería el siguiente:
+## 3.2 Configurar filtro y listener
 
-	```java
-	@Configuration
-	public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
-		@Override
-		protected String getHomePage() {
-			return "/";
-		}
-		@Override
-		protected String getLoginPage() {
-			return "/loginPage";
-		}
-		protected String getDashboardUser() {
-			return "dashboard-admin";
-		}
-		protected String getDashboardPass() {
-			return "password";
-		}
-		@Override
-		public void addCustomExclusions(final ExclusionRegistry registry) {}
-		@Override
-		public void addCustomRules(final RuleRegistry registry) {}
-		@Override
-		public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {}
+Añadir el listener y el filtro de Hdiv en el `web.xml`. El filtro debe ser el primero en registrarse. Para ello, se situará por delante del filtro de UDA:
+
+```xml
+<!-- Hdiv Init Listener -->
+<listener>
+	<listener-class>org.hdiv.listener.InitListener</listener-class>
+</listener>
+<!-- Hdiv Validator Filter -->
+<filter>
+	<filter-name>ValidatorFilter</filter-name>
+	<filter-class>org.hdiv.filter.ValidatorFilter</filter-class>
+</filter>
+<filter-mapping>
+	<filter-name>ValidatorFilter</filter-name>
+	<url-pattern>/*</url-pattern>
+</filter-mapping>
+```
+
+También se ha de modificar el `mvc-config.xml` para que el *component-scan* encuentre el archivo de configuración:
+```xml
+<!-- Crea un bean por cada clase anotada con @Component en el paquete 'com.ejie.x21a' -->
+<context:component-scan base-package="com.ejie.x21a" />
+```
+
+## 3.3 Configurar clase de parametrización
+
+Activado el filtro y el listener de Hdiv, será necesario añadir una clase de configuración para parametrizar el comportamiento de la librería dentro de la aplicación. A su vez esta clase extenderá de la clase `UDA4HdivConfigurerAdapter` incluida en la librería x38 donde se particulariza la adaptación de Hdiv en los desarrollos con UDA. Un ejemplo básico sería el siguiente:
+
+```java
+@Configuration
+public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
+	@Override
+	protected String getHomePage() {
+		return "/";
 	}
-	```
+	@Override
+	protected String getLoginPage() {
+		return "/loginPage";
+	}
+	protected String getDashboardUser() {
+		return "dashboard-admin";
+	}
+	protected String getDashboardPass() {
+		return "password";
+	}
+	@Override
+	public void addCustomExclusions(final ExclusionRegistry registry) {}
+	@Override
+	public void addCustomRules(final RuleRegistry registry) {}
+	@Override
+	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {}
+}
+```
 
 Más adelante en el punto [Configuración](#6-configuración) se explicará con más detalle la configuración de la librería.
 
@@ -107,16 +153,44 @@ validationConfigurer
 ```
 El atributo CLIENT_PARAMETERS se refiere a parámetros creados directamente en el cliente sin ser enviados desde el servidor (JavaScript).
 
-Cambiar el archivo mvc-config.xml para que el base scan encuentre el archivo de configuración.
+Cambiar el archivo `mvc-config.xml` para que el base scan encuentre el archivo de configuración.
 
-# 3 Habilitar acceso
+# 4 Mecanismos de protección
+
+A continuación, se detallan los mecanismos de protección que habilita la librería de Hdiv y que habrá que tener en cuenta en el desarrollo de la aplicación.
+
+## 4.1 Habilitar acceso
 
 Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de Spring spring:url o permitidas desde el controlador. 
-El método aconsejado es mediante el tag de Spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (javascript).
+El método aconsejado es mediante el tag de Spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (JavaScript).
+
+- Ejemplo caso 1 (recomendado):
+	
+	```jsp
+	<spring:url value="/patrones/feedback" var="feedback" htmlEscape="true"/>
+	<a class="dropdown-item" href="${feedback}">
+		<i class="mdi mdi-message-alert" aria-hidden="true"></i>
+		<spring:message code="feedback" />
+	</a>
+	```
+
+- Ejemplo caso 2:
+
+	```java
+	@UDALink(name = "getAllIds")
+	@GetMapping(value = "/allIds")
+	public @ResponseBody List<Resource<Usuario>> getAllIds(
+			@RequestParam(value = "q", required = true) String param,
+			@RequestParam(value = "c", required = true) boolean startsWith) {
+		TableUsuarioController.logger.info("[GET - find_ALL_ID] : Obtener CPs de Usuario");
+		Usuario usuario = new Usuario(param);
+		return ResourceUtils.fromListToResource(this.tableUsuarioService.findAllIds(usuario, startsWith));
+	}
+	```
 
 Las peticiones realizadas a URLs no generadas de las siguientes maneras serán bloqueadas.
 
-## 3.1 Spring:url
+### 4.1.1 Spring:url
 
 Esta forma de generar las URLs hace que el servidor sea el encargado de crearlas y de registrarlas.
 En las URLs se añadirá un parámetro de seguridad encargado de identificar el enlace.
@@ -134,9 +208,9 @@ Adecuada:
 <a class="nav-link" href=${url}>
 ```
 
-Las URLs que coinciden con el siguiente listado están excluidas de validación en la configuración de la librería, y por lo tanto no requieren del tag de Spring: `/scripts/.*, /styles/.*, /fonts/.*, /error, /*.gif`
+Las URLs que coinciden con el siguiente listado están excluidas de validación en la configuración de la librería, y por lo tanto no requieren del tag de Spring: `/scripts/.*`, `/styles/.*`, `/fonts/.*`, `/error`, `/*.gif`
 
-## 3.2 Link allower
+### 4.1.2 Link allower
 
 Se ha implementado una herramienta que permite habilitar URLs desde el controlador: `@UDALink`.
 
@@ -155,7 +229,7 @@ Solo se permitirá el acceso a los métodos que coincida esta regla, es decir, s
 
 ```java
 @UDALink(name = "remove")
-@RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
+@DeleteMapping(value = "/{id}")
 ```
 
 El atributo id debe existir en el objeto devuelto por el método *get*.
@@ -199,82 +273,29 @@ public static LinkPredicate<Entidad> getEntidadLinkPredicate() {
 }
 ```
 
-## 3.3 Permitir subentities
-
-Si una entidad tiene subentidades y queremos que todas las claves vayan cifradas, deberemos añadir el atributo `allowSubEntities=true`:
-
-```java
-@UDALink(name = "get", linkTo = { 
-	@UDALinkAllower(name = "edit", allowSubEntities=true),
-	@UDALinkAllower(name = "remove"), 
-	@UDALinkAllower(name = "getProvincias", linkClass=TableComarcaController.class, allowSubEntities=true), 
-	@UDALinkAllower(name = "getApellidos", linkClass=TableUsuarioController.class),
-	@UDALinkAllower(name = "filter")
-})
-@RequestMapping(value = "/{id}", method = RequestMethod.GET)
-public @ResponseBody Resource<X21aAlumno> get(@PathVariable BigDecimal id) {
-	X21aAlumno x21aAlumno = new X21aAlumno();
-	x21aAlumno.setId(id);
-	x21aAlumno = this.x21aAlumnoService.find(x21aAlumno);
-	TableX21aAlumnoController.logger.info("[GET - findBy_PK] : Obtener X21aAlumno por PK");
-	return new Resource<X21aAlumno>(x21aAlumno);
-}
-```
-
-
-## 3.4 Cifrar en el model
-
-Las claves primarias de una clave con Hdiv pueden ir cifradas desde el controlador a través del model&view de Spring, a continuación se muestra un ejemplo:
-
-```java
-//caso1
-model.addAttribute("bandeja", bandeja);
-//caso2
-model.addAttribute("bandejaCifrada", new IdentifiableModelWrapperImpl<Bandeja>(bandejaCifrada, "codBandeja"));
-```
-
-En el primer caso se mandan los datos como siempre, solo que la entidad no va cifrada, en el segundo caso la entidad iría cifrada, para ello la definición es la siguiente, el nombre de la variable, el WrapperImpl con el tipo de tu propia clase, la variable y por último el nombre del campo clave de tu clase. A la hora de mostrarlo en la JSP quedaría así:
-
-```java
-//caso1
-<form:form modelAttribute="bandeja" id="bandeja_filter_form" action="${url}" method="POST">
-	<form:hidden path="codBandeja" id="codBandeja">
-</form:form>
-//caso2
-<form:form modelAttribute="bandejaCifrada" id="bandejaCifrada_filter_form" action="${url}" method="POST">
-	<form:hidden path="codBandeja" id="codBandejaCifrada" value="${bandejaCifrada.entity.codBandeja}">
-</form:form>
-```
-
-En el caso 1, haremos el populate de todos los los datos de forma convencional, por ejemplo, informando al modelAtribute.
-
-En el caso 2, para poder usar la clave primaria, para mostrar o para luego reutilizarla, invocaremos a la variable `${bandejaCifrada.entity.codBandeja}`.
-
-# 4 Envío de datos
+## 4.2 Envío de datos
 
 El envío de datos al servidor será de dos tipos:
 
 - Formularios con tags de Spring
 - Peticiones tipo REST
 
-## 4.1 Formularios con tags de Spring
+### 4.2.1 Formularios con tags de Spring
 
-Los formularios deben hacer uso de los tags de Spring y definir el campo action.
+Los formularios deben hacer uso de los tags de Spring y definir el campo action:
 
 ```jsp
 <spring:url value="/url" var="url"/>
 <form:form id="form_id" action="${url}">
 ```
 
-Es importante incluir el taglib de spring-form.
+Es importante incluir el taglib de **spring-form**:
 
 ```jsp
 <%@ taglib prefix="form" uri="/WEB-INF/tld/spring-form.tld"%>
 ```
 
-Los datos estáticos de los formularios como combos, radios, checkbox, etc., se deberán cargar en tiempo de renderizado.
-
-Lo más común es emplear el modelo para añadir estos datos como atributos:
+Los datos estáticos de los formularios como combos, radios, checkbox, etc., se deberán cargar en tiempo de renderizado. Lo más común es emplear el modelo para añadir estos datos como atributos:
 
 **Controller**
 
@@ -310,18 +331,17 @@ Es importante comprender que los datos permitidos en un formulario están asocia
 
 La librería considera que los campos definidos como *hidden* no son editables, con lo que si estos sufren modificaciones (su valor no corresponde al del momento de renderizado del formulario), la petición será bloqueada.
 
-Si hay campos ocultos en los que las modificaciones están permitidas, estos deberán ser inputs ocultos.
+Si hay campos ocultos en los que las modificaciones están permitidas, estos deberán ser inputs ocultos:
 
 ```jsp
 <form:input path="parameter" style="display: none"/>
 ```
 
-## 4.2 Envío de entidades tipo REST
+### 4.2.2 Envío de entidades tipo REST
 
 Las entidades deberán ser de tipo `SecureIdContainer` o `SecureIdentifiable` y siempre serán representadas por un identificador único. Este identificador viajará cifrado y se proporcionará el valor original en el campo con nombre `nid`.
 
-**SecureIdentifiable**: En caso de que la entidad posea un atributo llamado `id` o requiera de clave compuesta.
-Se crearán los métodos *getId* y *setId*.
+**SecureIdentifiable**: En caso de que la entidad posea un atributo llamado `id` o requiera de clave compuesta. Se crearán los métodos *getId* y *setId*.
 
 **SecureIdContainer**: Si la entidad tiene un atributo identificativo (código cuyo nombre de atributo es distinto de `id`) o si el objeto no es una entidad en sí misma, pero contiene una, esta implementará `SecureIdentifiable`. Para conocer el atributo identificador, se anotará con `@TrustAssertion(idFor = EntidadActual.class)`.
 
@@ -355,7 +375,58 @@ public @ResponseBody TableResourceResponseDto<Entidad> filter()
 
 La librería x38 hace uso de la clase `TableResourceResponseDto` para enviar las entidades como `Resources` y esta clase es compatible con el componente tabla.
 
-# 5 Path variables
+### 4.2.3 Permitir subentities
+
+Si una entidad tiene subentidades y queremos que todas las claves vayan cifradas, deberemos añadir el atributo `allowSubEntities=true`:
+
+```java
+@UDALink(name = "get", linkTo = { 
+	@UDALinkAllower(name = "edit", allowSubEntities=true),
+	@UDALinkAllower(name = "remove"), 
+	@UDALinkAllower(name = "getProvincias", linkClass=TableComarcaController.class, allowSubEntities=true), 
+	@UDALinkAllower(name = "getApellidos", linkClass=TableUsuarioController.class),
+	@UDALinkAllower(name = "filter")
+})
+@GetMapping(value = "/{id}")
+public @ResponseBody Resource<X21aAlumno> get(@PathVariable BigDecimal id) {
+	X21aAlumno x21aAlumno = new X21aAlumno();
+	x21aAlumno.setId(id);
+	x21aAlumno = this.x21aAlumnoService.find(x21aAlumno);
+	TableX21aAlumnoController.logger.info("[GET - findBy_PK] : Obtener X21aAlumno por PK");
+	return new Resource<X21aAlumno>(x21aAlumno);
+}
+```
+
+
+### 4.2.4 Cifrar en el model
+
+Las claves primarias de una clave con Hdiv pueden ir cifradas desde el controlador a través del **ModelAndView** de Spring, a continuación se muestra un ejemplo:
+
+```java
+//caso1
+model.addAttribute("bandeja", bandeja);
+//caso2
+model.addAttribute("bandejaCifrada", new IdentifiableModelWrapperImpl<Bandeja>(bandejaCifrada, "codBandeja"));
+```
+
+En el primer caso se mandan los datos como siempre, solo que la entidad no va cifrada, en el segundo caso la entidad iría cifrada, para ello la definición es la siguiente, el nombre de la variable, el WrapperImpl con el tipo de tu propia clase, la variable y por último el nombre del campo clave de tu clase. A la hora de mostrarlo en la JSP quedaría así:
+
+```java
+//caso1
+<form:form modelAttribute="bandeja" id="bandeja_filter_form" action="${url}" method="POST">
+	<form:hidden path="codBandeja" id="codBandeja">
+</form:form>
+//caso2
+<form:form modelAttribute="bandejaCifrada" id="bandejaCifrada_filter_form" action="${url}" method="POST">
+	<form:hidden path="codBandeja" id="codBandejaCifrada" value="${bandejaCifrada.entity.codBandeja}">
+</form:form>
+```
+
+En el caso 1, haremos el populate de todos los los datos de forma convencional, por ejemplo, informando al modelAtribute.
+
+En el caso 2, para poder usar la clave primaria, para mostrar o para luego reutilizarla, invocaremos a la variable `${bandejaCifrada.entity.codBandeja}`.
+
+## 4.3 Path variables
 
 Las URLs de peticiones que hagan uso de path variables deberán cumplir con el siguiente patrón:
 
@@ -369,14 +440,14 @@ En caso de que el valor de una variable no quiera ser validado por integridad, s
 @PathVariable @TrustAssertion(idFor = NoEntity.class) Integer value
 ```
 
-# 6 Configuración
+# 5 Configuración
 
 La librería ofrece la posibilidad de añadir configuración a la aportada por defecto.
 Las validaciones se configurarán desde la clase de configuración que extiende de `UDA4HdivConfigurerAdapter`.
 
 A continuación, se exponen las opciones de configuración:
 
-## 6.1 Url exclusions - Start Pages
+## 5.1 Url exclusions - Start Pages
 
 Las URLs añadidas como *urlexclusions* no serán validadas. Se establecerá la URL (puede contener expresiones regulares) y se podrá especificar el verbo del método HTTP al que aplica.
 
@@ -401,21 +472,45 @@ protected String getLoginPage() {
 }
 ```
 
-## 6.2 Text fields validation
+## 5.2 Text fields validation
 
 Se permite especificar la validación de valor de parámetro por nombre de parámetro y URL. Esta regla se compone de la URL en la que se aplica la validación, el patrón aceptado, el rechazado y el nombre que se da a la regla.
 
-En la regla se podrá especificar el patrón aceptado y/o el rechazado.
+En la regla se podrá especificar el patrón aceptado y/o el rechazado, por ejemplo:
 
-### 6.2.1 AcceptedPattern
+```java
+@Override
+public void configure(SecurityConfigBuilder builder) {
+	builder.textFieldIntegration(TextFieldIntegration.LIBRARY_ONLY);
+}
+```
 
-Patrón de valores aceptados en el parámetro que se compone de expresiones regulares.
+### 5.2.1 AcceptedPattern
 
-### 6.2.2 RejectedPattern
+Patrón de valores aceptados en el parámetro que se compone de expresiones regulares. Por defecto UDA aplica los siguientes:
+
+```java
+@Override
+public final void addRules(final RuleRegistry registry) {
+	registry.addRule("numeric").acceptedPattern("^[0-9]+$");
+	registry.addRule("text").acceptedPattern("[a-zA-Z0-9@.\\-_~]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
+	registry.addRule("fulltext").acceptedPattern("[a-zA-Z0-9@.\\-_\\:~]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
+	registry.addRule("valueList").acceptedPattern("\\[([^()])*\\]");
+	registry.addRule("url").acceptedPattern("^(https?|ftp|file)://[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]");
+	registry.addRule("partialUrl").acceptedPattern("[a-zA-Z0-9@.\\-_\\/]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
+	registry.addRule("boolean").acceptedPattern("(\\W|^)(true|false)(\\W|$)");
+	registry.addRule("order").acceptedPattern("(\\W|^)(asc|desc)(\\W|$)");
+	registry.addRule("locale").acceptedPattern("(\\W|^)(es|eu|en|fr)(\\W|$)");
+
+	addCustomRules(registry);
+}
+```
+
+### 5.2.2 RejectedPattern
 
 Patrón de valores rechazados en el parámetro que se compone de expresiones regulares.
 
-A continuación se muestra un ejemplo de regla de validación de editables:
+A continuación, se muestra un ejemplo de regla de validación de editables:
 
 ```java
 @Override
@@ -429,11 +524,11 @@ public void customConfigureEditableValidation(final ValidationConfigurer validat
 }
 ```
 
-## 6.3 Parameter exclusions - Start Parameters
+## 5.3 Parameter exclusions - Start Parameters (no recomendado)
 
 Al igual que se ofrece una opción para evitar la validación por URLs, se permite excluir las validaciones de parámetros en concreto. Estas exclusiones pueden especificarse por URL siguiendo una expresión regular.
 
-A continuación se muestra un ejemplo de configuración para la exclusión del parámetro `paramName` para todas las URLs que empiezan por *section/*.
+A continuación se muestra un ejemplo de configuración para la exclusión del parámetro `paramName` para todas las URLs que empiezan por *section/*:
 
 ```java
 @Override
@@ -442,7 +537,7 @@ public void addExclusions(ExclusionRegistry registry) {
 }
 ```
 
-## 6.4 Parámetros generados en cliente
+## 5.4 Parámetros generados en cliente
 
 En ocasiones, hay parámetros que son generados en el cliente y por lo tanto, desconocidos para la parte servidora. Una petición con este tipo de parámetros sería bloqueada por la librería por tratarse de datos no autorizados por el servidor. Si es necesario que estos parámetros sigan siendo creados en la parte cliente (JavaScript, HTML) se deberá añadir una validación indicando que se tratan de parámetros creados en el cliente y son esperados por el servidor.
 
@@ -471,7 +566,7 @@ Esta configuración se hará de las siguientes maneras:
 	}
 	```
 
-## 6.5 Configurar excepciones propagadas
+## 5.5 Excepciones propagadas
 
 Para el manejo de excepciones personalizadas se puede usar un hander propio, para ello la definición en el `mvc-config.xml` quedaría de esta forma:
 
@@ -486,7 +581,7 @@ Para el manejo de excepciones personalizadas se puede usar un hander propio, par
 </bean>
 ```
 
-## 6.6 Configurar Multipart
+## 5.6 Peticiones multipart
 
 Para la subida de ficheros, hay que definir en el `mvc-config.xml` el siguiente bean o uno personalizado que extienda de este:
 
@@ -495,7 +590,93 @@ Para la subida de ficheros, hay que definir en el `mvc-config.xml` el siguiente 
 <bean id="multipartResolver" class="org.hdiv.web.multipart.HdivCommonsMultipartResolver" />
 ```
 
-# 7 Dashboard de la aplicación
+# 6 Modificación de respuesta
+
+El objeto de respuesta que se usa en las tablas ha cambiado y ahora ya no se puede devolver un objeto, sino un `Resource` del objeto, en el caso del siguiente ejemplo, es de la entidad *Usuario*:
+
+```java
+@UDALink(name = "edit", linkTo = { @UDALinkAllower(name = "filter") })
+@PutMapping(value = "/edit")
+public @ResponseBody Resource<Usuario> edit(@RequestBody Usuario usuario) {
+	Usuario usuarioAux = this.tableUsuarioService.update(usuario);
+	logger.info("Entity correctly updated!");
+	return new Resource<Usuario>(usuarioAux);
+}
+```
+
+# 7 Mensajes de control (errores más comunes)
+
+Cuando Hdiv bloquea una petición, lo justifica devolviendo en la respuesta un mensaje con el motivo. A continuación, se informa acerca de los errores más frecuentes:
+
+## 7.1 Unauthorized access: INVALID_PAGE_ID
+
+![Unauthorized access: INVALID_PAGE_ID](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/invalid_page_id.png "Unauthorized access: INVALID_PAGE_ID")
+
+Este error sucede porque se define una URL sin el tag de Spring URL.
+
+## 7.2 Unauthorized access: INVALID_PARAMETER_NAME
+
+Cuando el formulario contiene un campo que no existe en la entidad o un campo que no haya sido renderizado en la JSP:
+
+![Unauthorized access: INVALID_PARAMETER_NAME](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/invalid_parameter_name.png "Unauthorized access: INVALID_PARAMETER_NAME")
+
+## 7.3 Unauthorized access: INVALID_PARAMETER_VALUE
+
+Cuando se intenta añadir desde el cliente un campo nuevo en un formulario:
+
+![Unauthorized access: INVALID_PARAMETER_VALUE](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/invalid_parameter_value.png "Unauthorized access: INVALID_PARAMETER_VALUE")
+
+Si no está definido en la entidad como atributo o si estando definido en la entidad, no aparece declarado de forma explícita en el formulario, Hdiv bloquearía las peticiones.
+
+## 7.4 Unauthorized access: INVALID_HDIV_PARAMETER_VALUE
+
+Si el argumento `HDIV_STATE` ha sido modificado o se ha perdido:
+
+![Unauthorized access: INVALID_HDIV_PARAMETER_VALUE](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/invalid_hdiv_parameter_value.png "Unauthorized access: INVALID_HDIV_PARAMETER_VALUE")
+
+## 7.5 Unauthorized access: INVALID_HID_VALUE
+
+Si el identificador de una entidad es editado, este es el error que devolverá Hdiv:
+
+![Unauthorized access: INVALID_HID_VALUE](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/invalid_hid_value.png "Unauthorized access: INVALID_HID_VALUE")
+
+## 7.6 Unauthorized access: INVALID_BODY_FORMAT
+
+Se produce cuando se detecta una malformación en el body (JSON) y como consecuencia, ocurre una excepción en la validación:
+
+![Unauthorized access: INVALID_BODY_FORMAT](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/invalid_body_format.png "Unauthorized access: INVALID_BODY_FORMAT")
+
+## 7.7 Unauthorized access: URL not allowed
+
+Si la URL no ha sido declarada como permitida desde el controlador:
+
+![Unauthorized access: URL not allowed](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/url_not_allowed.png "Unauthorized access: URL not allowed")
+
+# 8 Cambios importantes
+
+Hasta ahora, había sido una práctica común generar campos en el cliente que posteriormente se enviarían al servidor o incluso generar y editar identificadores de los registros. Con la inclusión de la librería de Hdiv, todas estas prácticas quedan prohibidas y serán bloqueadas en caso de ser llevadas a cabo.
+
+Un cambio necesario para todas las aplicaciones que hasta ahora habían permitido la creación o modificación de identificadores desde el cliente, es la creación de secuencias en base de datos para que la inserción de registros puede ser llevada a cabo correctamente desde el DAO. Por ejemplo, la siguiente secuencia es utilizada en la x21a:
+
+```sql
+CREATE SEQUENCE "X21B"."USUARIO_SEQ" MINVALUE 1 MAXVALUE 999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER NOCYCLE NOPARTITION;
+```
+
+Un ejemplo de la inserción de identificadores a partir de una secuencia usada en la x21a:
+
+```java
+public Usuario add(Usuario usuario) {
+	// Obtenemos el identificador de la entidad mediante una secuencia
+	final String nextId = jdbcTemplate.queryForObject("SELECT USUARIO_SEQ.NEXTVAL FROM DUAL", String.class);
+	usuario.setId(nextId);
+
+	String query = "INSERT INTO USUARIO (ID, NOMBRE, APELLIDO1, APELLIDO2, EJIE, FECHA_ALTA, FECHA_BAJA, ROL, FECHA_MODIF) VALUES (?,?,?,?,?,?,?,?,sysdate)";
+	this.jdbcTemplate.update(query, usuario.getId(), usuario.getNombre(), usuario.getApellido1(), usuario.getApellido2(), usuario.getEjie(), usuario.getFechaAlta(), usuario.getFechaBaja(), usuario.getRol());
+	return usuario;
+}
+```
+
+# 9 Dashboard de la aplicación
 
 Cuando se despliega una aplicación que hace uso de la librería Hdiv, también se despliega un dashboard dónde poder ver cómo de securizada está la aplicación, sus entidades etc.
 
@@ -511,6 +692,6 @@ Una vez ingresados ambos usuarios, se mostrará el dashboard:
 
 ![Hdiv Dashboard](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard.png "Hdiv Dashboard")
 
-# 8 Aspectos a tener en cuenta
+# 10 Aspectos a tener en cuenta
 
-Por el momento al menos, no se pueden usar los combos mixtos en las aplicaciones que tengan Hdiv activado. El motivo es simple, Hdiv funciona con identificadores cifrados y al utilizar combos mixtos, van a existir identificadores sin cifrar, dando lugar a un bloqueo por parte de Hdiv por ser un problema de seguridad.
+No es posible usar los combos mixtos en las aplicaciones que tengan Hdiv activado salvo que se creen exclusiones o validaciones personalizadas de parámetros generados en el cliente. El motivo es simple, Hdiv funciona con identificadores cifrados y al utilizar combos mixtos, van a existir identificadores sin cifrar, dando lugar a un bloqueo por parte de Hdiv por ser un problema de seguridad.
