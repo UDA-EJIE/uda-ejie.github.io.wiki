@@ -56,27 +56,27 @@ Con el objeto de dividir la complejidad de la arquitectura en módulos más mane
 
 | **Tecnología** | **Versión** | **Función** | **Capa** |
 |:---------------|:------------|:------------|:---------|
-|Bootstrap       |4.4.1        |Vista RWD    |Presentación|
-|jQuery          |3.4.1        |Vista y Ajax |Presentación|
-|jQueryUI        |1.12.1       |Vista y Ajax |Presentación|
-|Handlebars      |4.5.3        |Plantillado  |Presentación|
+|Bootstrap       |4.5.1        |Vista RWD    |Presentación|
+|jQuery          |3.6.0        |Vista y Ajax |Presentación|
+|jQueryUI        |1.13.1       |Vista y Ajax |Presentación|
+|Handlebars      |4.7.7        |Plantillado  |Presentación|
 |Jasmine         |3.5.0        |Testing      |Presentación|
 |Karma           |4.4.1        |Testing      |Presentación|
 |Tiles           |3.0.8        |Plantillado  |Presentación|
-|Jackson         |2.7.9        |Serialización|Presentación|
+|Jackson         |2.7.9.5      |Serialización|Presentación|
 |Spring MVC      |4.3.22       |Control      |Presentación|
 |Spring Framework|4.3.22       |Servicio     |Servicio  |
 |Spring Framework|4.3.22       |Modelo de datos|Modelo    |
 |Spring Security |4.2.11       |Seguridad    |Todas     |
-|Logback         |1.2.3        |Trazas       |Todas     |
+|Logback         |1.2.11       |Trazas       |Todas     |
 |Slf4j           |1.7.30       |Trazas       |Todas     |
-|Hibernate Validator|5.4.3          |Validación   |Servicio|
+|Hibernate Validator|5.4.3.Final          |Validación   |Servicio|
 |JTA             |1.1          |Transaccionalidad|Acceso a datos|
 |Spring JDBC     |4.3.22       |Persistencia JDBC|Acceso a datos|
 |EclipseLink     |2.3.0        |Persistencia JPA2.0|Acceso a datos|
 |Enterprise Java Beans|3.0          |Remoting     |Remoting  |
-|Weblogic        |10.3.6       |Servidor de aplicaciones|Contenedor JEE|
-|Java Development Kit|6            |Maquina Virtual Java|JVM       |
+|Weblogic        |12.2.1.4       |Servidor de aplicaciones|Contenedor JEE|
+|Java Development Kit|1.8            |Maquina Virtual Java|JVM       |
 
 <h3>Documentación</h3>
 <ul>
