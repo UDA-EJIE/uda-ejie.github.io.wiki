@@ -10,7 +10,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
   - Configurar su integración con XLNetS (sistema de seguridad estándar de EJIE-GV)
 - [Apache Maven](https://archive.apache.org/dist/maven/maven-3/3.2.5/binaries/apache-maven-3.2.5-bin.zip) (versión 3.2.5)
   - Configurar las variables de entorno `M2_HOME`, `M2_REPO` y el fichero `settings.xml`
-- Librerías de infraestructura, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero [usr.rar](https://drive.google.com/file/d/0B2jWuJHnBpz_V2NuX0FtY3ItRUk) en la unidad de disco seleccionada
+- Librerías de infraestructura, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero [usr.v1.1.0](https://drive.google.com/file/d/0B2jWuJHnBpz_V2NuX0FtY3ItRUk) en la unidad de disco seleccionada
 
 Una vez instalados todos estos elementos se deberá descomprimir el fichero [Eclipse 2020-03 (con plugin v5.0.3)](https://drive.google.com/file/d/15pa8BtCmIzf6i3DDSgiZXf65mxhAhmRU/view?usp=sharing), ejecutarlo, y seguir los siguientes pasos:
 
