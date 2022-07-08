@@ -8,7 +8,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
   - Instalar el servidor de aplicaciones
   - Crear un dominio de desarrollo
   - Configurar su integración con XLNetS (sistema de seguridad estándar de EJIE-GV)
-- [Apache Maven](https://maven.apache.org) (versión 3.2.5)
+- [Apache Maven](https://archive.apache.org/dist/maven/maven-3/3.2.5/binaries/apache-maven-3.2.5-bin.zip) (versión 3.2.5)
   - Configurar las variables de entorno `M2_HOME`, `M2_REPO` y el fichero `settings.xml`
 - Librerías de infraestructura, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero [usr.rar](https://drive.google.com/file/d/0B2jWuJHnBpz_V2NuX0FtY3ItRUk) en la unidad de disco seleccionada
 
