@@ -45,6 +45,6 @@ En el caso de que solo quiera instalar el [plugin UDA](https://github.com/UDA-EJ
 3. **Actualizar las [plantillas de generación de código](https://github.com/UDA-EJIE/udaTemplates/releases/tag/v5.0.3)** descargándolas y almacenándolas en el directorio templates bajo **"ECLIPSE_HOME"**.
   NOTA: Se recomienda borrar la carpeta **"ECLIPSE_HOME\templates\"** para garantizar la  correcta eliminación de las plantillas anteriores.
 
-Además, recuerde que si no utiliza el entorno de desarrollo Eclipse UDA suministrado, deberá instalar las [extensiones de Hibernate Tools](https://drive.google.com/drive/folders/1GVDxDsi8dkbxrfP35XC5BHJYk_QMFsrJ) para el correcto funcionamiento del plugin de UDA.
+Además, recuerde que si no utiliza el entorno de desarrollo Eclipse UDA suministrado, deberá instalar las extensiones de **Hibernate Tools (5.4.7.v20200224-1552)** para el correcto funcionamiento del plugin de UDA.
 
 Si se va a utilizar ![UDA](https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png "UDA") en un entorno distinto al de EJIE-GV se recomienda adaptar las plantillas suministradas a su contenedor de aplicaciones.
