@@ -10,5 +10,3 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 ***
 ### 5.0.0 (30-junio-2021)
 ***
-
-
