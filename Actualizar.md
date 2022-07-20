@@ -30,7 +30,7 @@ Para generar código correspondiente a la versión v5.0.3 de UDA mediante el plu
 
 #### Actualizar la versión de x38
 
-Para actualizar la ~~librería~~ habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.0.3) y seguir los siguientes pasos:
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.0.3) y seguir los siguientes pasos:
 
 * Actualizar fichero ```xxxEar\pom.xml```
 ```xml
