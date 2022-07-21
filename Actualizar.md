@@ -8,13 +8,103 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
 
 **IMPORTANTE:** 
 * Desde la integración con HDIV las versiones de la librería de utilidades (x38) deben ser compatibles con la versión del agente instalado en los dominios de despliegue de las aplicaciones. En base a esto, indicar: 
-    * La versión 5.0.3 es compatible con la versión 2.8.27 del agente HDIV
+    * La versión 5.0.3 y 5.0.4 son compatibles con la versión 2.8.27 del agente HDIV
     * Las versiones 5.0.1 y 5.0.2 son compatibles con la versión 2.6.8 del agente HDIV
 * Existe la posibilidad de que el validador de JavaScript de Eclipse IDE, arroje falsos positivos con operadores de ES2020 cuando analice la carpeta de estáticos de UDA, a fin de evitar este inconveniente, hay que suspender los validadores de JavaScript sobre la carpeta problemática:
     * Para ello, se debe acceder a las propiedades del proyecto de estáticos, después entrar a la sección de validación y una vez situados en la fila que hace referencia a las validaciones de JavaScript, pulsar sobre el botón que hay en la columna de ajustes (tercera columna) y se abrirá una nueva ventana.
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 ***
+
+### v5.0.4 (20-julio-2022)
+
+Para actualizar una aplicación UDA a la versión v5.0.4 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.0.4/rup-v5.0.4.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v5.0.4 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.0.4/udaPlugin_5.0.4_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.0.4/templates-v5.0.4.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes de Eclipse IDE a versiones no compatibles con la JDK 1.8.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.0.4) y seguir los siguientes pasos:
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>5.0.4-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+En esta versión, hay varios cambios a llevar a cabo:
+
+- Sustituir la clase **com.ejie.x38.util.UdaMultipartResolver** del bean `multipartResolver` que está en ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml``` por **org.hdiv.web.multipart.HdivCommonsMultipartResolver**.
+
+- Por sugerencia de [esta norma de Hdiv](https://hdivsecurity.com/docs/features/static/default_html_escape_invalid.html), hay que activar el escapamiento por defecto de HTML. Para ello, se deben de incluir las siguientes líneas en el fichero de configuración de Spring ```xxxAppWar\WebContent\WEB-INF\web.xml```:
+
+    ```xml
+    <context-param>
+		<param-name>defaultHtmlEscape</param-name>
+		<param-value>true</param-value>
+	</context-param>
+    ```
+
+- También hay que incluir estas propiedades en el archivo properties de la aplicación que está ubicado en ```xxxConfig\xxx.properties```:
+
+    ```properties
+    isEjie=true
+    
+    #Cookie
+    cookie.rootPath=true
+    cookie.secure=false
+    ```
+    
+    Los valores de las propiedades arriba expuestos suelen ser los más comunes, pero es importante ajustarlos al caso de uso de cada aplicación:
+    
+    - **isEjie**: indica si la aplicación es para un entorno de EJIE. La inmensa mayoría de veces este campo tendrá un valor `true`.
+    - **cookie.rootPath**: permite definir `/` como el path de la cookie de idioma. Hasta ahora, ese ha sido el valor usado y por el momento, `true` se considerará el valor habitual, aunque para todos aquellos casos en los que se quiera que el path de la cookie solo sirva para el contexto de la aplicación, será necesario definir el valor de la propiedad a `false`.
+    - **cookie.secure**: define si la cookie solo será enviada bajo conexiones seguras. Para entornos locales e intranet el valor común suele ser `false` y `true` para aplicaciones expuestas en internet.
+
+- Es necesario sustituir la definición del bean que genera la cookie del idioma (**localeResolver**) en el fichero ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml``` por una clase llamada `MvcConfig` en ```xxxAppWar\src\com\ejie\config``` que contenga el siguiente código:
+
+    ```java
+    package com.ejie.xxx.config;
+    
+    import org.springframework.context.annotation.Bean;
+    import org.springframework.context.annotation.Configuration;
+    import org.springframework.web.context.WebApplicationContext;
+    import org.springframework.web.servlet.i18n.CookieLocaleResolver;
+    
+    import com.ejie.x38.util.StaticsContainer;
+    
+    @Configuration
+    public class MvcConfig {
+    
+    	/** 
+		 * Gestiona la locale (idioma) mediante una cookie.
+		 * 
+		 * @param webApplicationContext Contexto de la aplicación Web.
+		 * @return La cookie de idioma.
+		 */
+		@Bean
+		public CookieLocaleResolver localeResolver(WebApplicationContext webApplicationContext) {
+			final CookieLocaleResolver cookieLocaleResolver = new CookieLocaleResolver();
+			cookieLocaleResolver.setCookieName("language");
+			cookieLocaleResolver.setCookieHttpOnly(false);
+			cookieLocaleResolver.setCookieSecure(StaticsContainer.isCookieSecure());
+			cookieLocaleResolver.setCookiePath(
+					(StaticsContainer.isCookiePathRoot() ? "/" : webApplicationContext.getServletContext().getContextPath())
+							+ "; SameSite=Lax;");
+			return cookieLocaleResolver;
+		}
+    
+    }
+    ```
 
 ### v5.0.3 (3-mayo-2022)
 
