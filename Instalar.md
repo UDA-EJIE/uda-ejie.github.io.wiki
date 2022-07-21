@@ -1,4 +1,4 @@
-La forma más sencilla y rápida para empezar a trabajar y crear aplicaciones rápidamente con ![UDA](https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png "UDA") es instalar la última versión del [entorno de desarrollo Eclipse UDA](https://drive.google.com/file/d/15pa8BtCmIzf6i3DDSgiZXf65mxhAhmRU/view?usp=sharing) suministrado, el cual ya contiene todos los plugins necesarios, así como las plantillas de generación de código, además, **siempre actualizados**.
+La forma más sencilla y rápida para empezar a trabajar y crear aplicaciones rápidamente con ![UDA](https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png "UDA") es instalar la última versión del [entorno de desarrollo Eclipse UDA](https://drive.google.com/file/d/1e4VZM3qlH8KKClGpTL8jX16ur6ROqOg7/view) suministrado, el cual ya contiene todos los plugins necesarios, así como las plantillas de generación de código, además, **siempre actualizados**.
 
 Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar previamente:
 
@@ -12,7 +12,7 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
   - Configurar las variables de entorno `M2_HOME`, `M2_REPO` y el fichero `settings.xml`
 - Librerías de infraestructura, necesarias para el correcto funcionamiento de Eclipse. Es suficiente con descomprimir el fichero [usr.v1.1.0](https://drive.google.com/file/d/0B2jWuJHnBpz_V2NuX0FtY3ItRUk) en la unidad de disco seleccionada
 
-Una vez instalados todos estos elementos se deberá descomprimir el fichero [Eclipse 2020-03 (con plugin v5.0.3)](https://drive.google.com/file/d/15pa8BtCmIzf6i3DDSgiZXf65mxhAhmRU/view?usp=sharing), ejecutarlo, y seguir los siguientes pasos:
+Una vez instalados todos estos elementos se deberá descomprimir el fichero [Eclipse 2020-03 (con plugin v5.0.4)](https://drive.google.com/file/d/1e4VZM3qlH8KKClGpTL8jX16ur6ROqOg7/view), ejecutarlo, y seguir los siguientes pasos:
 
 - Activando la perspectiva **"JavaEE"**, dar de alta un nuevo servidor de aplicaciones. En la pestaña **"Servers"**, con botón derecho, activar *"New > Server"*, configurando el **"Oracle Weblogic Server 12c"** instalado previamente.
 - En la ventana *"Window > Preferences"*:
@@ -28,21 +28,21 @@ Una vez instalados todos estos elementos se deberá descomprimir el fichero [Ecl
 
 También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento [**"Instalacion\_PC\_local\_WLS11\_proveedores.pdf"**](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS11_proveedores.v1.4.5.pdf).
 
-En el caso de que solo quiera instalar el [plugin UDA](https://github.com/UDA-EJIE/udaPlugin/releases/tag/v5.0.3) en Eclipse, deberá realizar los siguientes pasos:
+En el caso de que solo quiera instalar el [plugin UDA](https://github.com/UDA-EJIE/udaPlugin/releases/tag/v5.0.4) en Eclipse, deberá realizar los siguientes pasos:
 
 1. **Desinstalar la versión previa del plugin** realizando las siguientes acciones:
 
    En Eclipse *"Help > About Eclipse Platform > Installation Details"* y en la pestaña **"Installed Software"** seleccionar **com.ejie.uda.feature (provider EJIE)**, y desinstalar. Eclipse solicitará reiniciarse para eliminar todos los ficheros.
 
-   Eliminar manualmente los ficheros del `plugin` y la `feature` de las rutas:
+   Eliminar manualmente los ficheros del `plugin` y la `feature` (es posible que Eclipse lo haya eliminado al desinstalar el plugin) de las rutas:
    - ECLIPSE_HOME\features\com.ejie.uda.feature_XXX
    - ECLIPSE_HOME\plugins\com.ejie.uda_XXX.jar
 
-2. **Instalar la nueva versión del [plugin UDA](https://github.com/UDA-EJIE/udaPlugin/releases/tag/v5.0.3)**.
+2. **Instalar la nueva versión del [plugin UDA](https://github.com/UDA-EJIE/udaPlugin/releases/tag/v5.0.4)**.
 
    En *"Eclipse > Window > Preferences > Available Software Site"*, crear un site que referencie la ubicación temporal e instalarlo desde *"Eclipse > Help > Install New Software"*, seleccionándolo. Eclipse solicitará reiniciarse para crear correctamente todos los ficheros.
 
-3. **Actualizar las [plantillas de generación de código](https://github.com/UDA-EJIE/udaTemplates/releases/tag/v5.0.3)** descargándolas y almacenándolas en el directorio templates bajo **"ECLIPSE_HOME"**.
+3. **Actualizar las [plantillas de generación de código](https://github.com/UDA-EJIE/udaTemplates/releases/tag/v5.0.4)** descargándolas y almacenándolas en el directorio templates bajo **"ECLIPSE_HOME"**.
   NOTA: Se recomienda borrar la carpeta **"ECLIPSE_HOME\templates\"** para garantizar la  correcta eliminación de las plantillas anteriores.
 
 Además, recuerde que si no utiliza el entorno de desarrollo Eclipse UDA suministrado, deberá instalar las extensiones de **Hibernate Tools (5.4.7.v20200224-1552)** para el correcto funcionamiento del plugin de UDA.
