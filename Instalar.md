@@ -43,7 +43,7 @@ En el caso de que solo quiera instalar el [plugin UDA](https://github.com/UDA-EJ
    En *"Eclipse > Window > Preferences > Available Software Site"*, crear un site que referencie la ubicación temporal e instalarlo desde *"Eclipse > Help > Install New Software"*, seleccionándolo. Eclipse solicitará reiniciarse para crear correctamente todos los ficheros.
 
 3. **Actualizar las [plantillas de generación de código](https://github.com/UDA-EJIE/udaTemplates/releases/tag/v5.0.4)** descargándolas y almacenándolas en el directorio templates bajo **"ECLIPSE_HOME"**.
-  NOTA: Se recomienda borrar la carpeta **"ECLIPSE_HOME\templates\"** para garantizar la  correcta eliminación de las plantillas anteriores.
+  NOTA: Se recomienda borrar la carpeta **"ECLIPSE_HOME\templates\"** para garantizar la correcta eliminación de las plantillas anteriores.
 
 Además, recuerde que si no utiliza el entorno de desarrollo Eclipse UDA suministrado, deberá instalar las extensiones de **Hibernate Tools (5.4.7.v20200224-1552)** para el correcto funcionamiento del plugin de UDA.
 

@@ -2,19 +2,19 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 
 ### 4.3.3 (22-julio-2022)
 ***
-### 4.3.2 (10-Mayo-2022)
+### 4.3.2 (10-mayo-2022)
 ***
-### 4.3.1 (4-Febrero-2022)
+### 4.3.1 (4-febrero-2022)
 ***
-### 4.3.0 (23-Julio-2021)
+### 4.3.0 (23-julio-2021)
 ***
-### 4.2.2 (19-Noviembre-2020)
+### 4.2.2 (19-noviembre-2020)
 ***
-### 4.2.1 (29-Mayo-2020)
+### 4.2.1 (29-mayo-2020)
 ***
-### 4.2.0 (24-Abril-2020)
+### 4.2.0 (24-abril-2020)
 ***
-### 4.1.0 (12-Noviembre-2019)
+### 4.1.0 (12-noviembre-2019)
 ***
-### 4.0.0 (28-Junio-2019)
+### 4.0.0 (28-junio-2019)
 ***
