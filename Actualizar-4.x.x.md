@@ -10,6 +10,37 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
   
 ***
 
+### v4.3.3 (22-julio-2022)
+
+Para actualizar una aplicación UDA a la versión v4.3.3 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.3.3/rup-v4.3.3.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v4.3.3 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.3/templates-v4.3.3.zip) con las que corresponden a la versión.
+
+#### Aplicación
+
+En esta versión, hay varios cambios a llevar a cabo:
+
+- Por sugerencia de [esta norma de Hdiv](https://hdivsecurity.com/docs/features/static/default_html_escape_invalid.html), hay que activar el escapamiento por defecto de HTML. Para ello, se deben de incluir las siguientes líneas en el fichero de configuración de Spring ```xxxAppWar\WebContent\WEB-INF\web.xml```:
+
+    ```xml
+    <context-param>
+		<param-name>defaultHtmlEscape</param-name>
+		<param-value>true</param-value>
+	</context-param>
+    ```
+
+- También hay que incluir la propiedad **isEjie** en el archivo properties de la aplicación que está ubicado en ```xxxConfig\xxx.properties```. Esta propiedad indicará si la aplicación es para un entorno de EJIE y la inmensa mayoría de veces tendrá un valor `true`:
+
+    ```properties
+    isEjie=true
+    ```
+
 ### v4.3.2 (10-mayo-2022)
 
 Para actualizar una aplicación UDA a la versión v4.3.2 se deben realizar las siguientes modificaciones.
