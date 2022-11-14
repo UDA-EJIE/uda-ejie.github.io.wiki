@@ -51,7 +51,7 @@ En esta versión, es necesario llevar a cabo los siguientes cambios de configura
 
 - Añadir la propiedad `locale.allowInheritance` que sirve para definir la herencia en **LocaleContextHolder**. Realizar el cambio en el archivo properties de la aplicación que está ubicado en ```xxxConfig\xxx.properties```:
 
-	```jsp
+	```properties
 	#Locale
 	locale.allowInheritance=false
 	```
