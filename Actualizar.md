@@ -8,13 +8,57 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
 
 **IMPORTANTE:** 
 * Desde la integración con HDIV las versiones de la librería de utilidades (x38) deben ser compatibles con la versión del agente instalado en los dominios de despliegue de las aplicaciones. En base a esto, indicar: 
-    * La versión 5.0.3 y 5.0.4 son compatibles con la versión 2.8.27 del agente HDIV
+    * Las versiones 5.0.3, 5.0.4 y 5.1.0 son compatibles con la versión 2.8.27 del agente HDIV
     * Las versiones 5.0.1 y 5.0.2 son compatibles con la versión 2.6.8 del agente HDIV
 * Existe la posibilidad de que el validador de JavaScript de Eclipse IDE, arroje falsos positivos con operadores de ES2020 cuando analice la carpeta de estáticos de UDA, a fin de evitar este inconveniente, hay que suspender los validadores de JavaScript sobre la carpeta problemática:
     * Para ello, se debe acceder a las propiedades del proyecto de estáticos, después entrar a la sección de validación y una vez situados en la fila que hace referencia a las validaciones de JavaScript, pulsar sobre el botón que hay en la columna de ajustes (tercera columna) y se abrirá una nueva ventana.
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 ***
+
+### v5.1.0 (14-noviembre-2022)
+
+Para actualizar una aplicación UDA a la versión v5.1.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.1.0/rup-v5.1.0.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v5.1.0 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.1.0/udaPlugin_5.1.0_generic.zip) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.1.0/templates-v5.1.0.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes de Eclipse IDE a versiones no compatibles con la JDK 1.8.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.1.0) y seguir los siguientes pasos:
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>5.1.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+En esta versión, es necesario llevar a cabo los siguientes cambios de configuración:
+
+- Incluir la propiedad `DEFAULT_LANG` en el archivo **base-includes** de la aplicación que está ubicado en ```xxxAppWar\WebContent\WEB-INF\layouts\base-includes.jsp```:
+
+	```jsp
+	DEFAULT_LANG = "${mvcInterceptor.defaultLanguage}"
+	```
+
+- Añadir la propiedad `locale.allowInheritance` que sirve para definir la herencia en **LocaleContextHolder**. Realizar el cambio en el archivo properties de la aplicación que está ubicado en ```xxxConfig\xxx.properties```:
+
+	```jsp
+	#Locale
+	locale.allowInheritance=false
+	```
+
+Esta versión incluye una gran actualización del componente **rup_tree** en la que se ha actualizado el componente subyacente (jsTree v3.3.12) y se ha eliminado código innecesario u obsoleto, por lo que en caso de usarlo, es necesario revisar la documentación de [rup_tree](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/api/rup.tree.md) y [jsTree](https://www.jstree.com/api/) para poder realizar los cambios pertinentes.
+
+También ha sido incluido un nuevo componente llamado **rup_select** que viene a sustituir a los actuales **rup_autocomplete** y **rup_combo**, por este motivo, a partir de ahora quedan deprecados y serán eliminados en UDA 6.0.0. Los métodos que expone el nuevo componente son similares a los existentes, lo que facilita enormemente su adopción. Puede encontrarse [más información en la documentación del componente](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/api/rup.select.md).
 
 ### v5.0.4 (20-julio-2022)
 
