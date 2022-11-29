@@ -26,7 +26,7 @@ Una vez instalados todos estos elementos se deberá descomprimir el fichero [Ecl
   - Acceder a *"Java > Build path > User Libraries"* e importar el fichero [**UDAWLS12Classpath.userlibraries**](https://drive.google.com/file/d/1rY3AeZxN8jT0K42P12E3GH68QfFrGFwX/view?usp=sharing) suministrado
   - Acceder a *"UDA"* para configurar el path que contiene las plantillas, **"ECLIPSE_HOME\templates"**, y marcar la casilla **"Desarrollo para EJIE"**
 
-También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento [**"Instalacion\_PC\_local\_WLS11\_proveedores.pdf"**](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS11_proveedores.v1.4.5.pdf).
+También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento [**"Instalacion\_PC\_local\_WLS12\_proveedores.pdf"**](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS12_proveedores.v1.0.0.pdf).
 
 En el caso de que solo quiera instalar el [plugin UDA](https://github.com/UDA-EJIE/udaPlugin/releases/tag/v5.1.0) en Eclipse, deberá realizar los siguientes pasos:
 
