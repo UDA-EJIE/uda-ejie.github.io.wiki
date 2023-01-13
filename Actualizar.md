@@ -114,7 +114,7 @@ En esta versión, hay varios cambios a llevar a cabo:
     - **cookie.rootPath**: permite definir `/` como el path de la cookie de idioma. Hasta ahora, ese ha sido el valor usado y por el momento, `true` se considerará el valor habitual, aunque para todos aquellos casos en los que se quiera que el path de la cookie solo sirva para el contexto de la aplicación, será necesario definir el valor de la propiedad a `false`.
     - **cookie.secure**: define si la cookie solo será enviada bajo conexiones seguras. Para entornos locales e intranet el valor común suele ser `false` y `true` para aplicaciones expuestas en internet.
 
-- Es necesario sustituir la definición del bean que genera la cookie del idioma (**localeResolver**) en el fichero ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml``` por una clase llamada `MvcConfig` en ```xxxAppWar\src\com\ejie\config``` que contenga el siguiente código:
+- Es necesario eliminar la definición del bean **localeResolver** (genera la cookie del idioma) en el fichero ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml``` y crearla de nuevo en una clase llamada `MvcConfig` en ```xxxAppWar\src\com\ejie\config``` con el siguiente código:
 
     ```java
     package com.ejie.xxx.config;
