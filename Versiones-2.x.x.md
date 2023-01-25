@@ -1,5 +1,11 @@
 En esta sección mantendremos el historial de versiones liberadas.
-<br>
+### 2.5.0 (23-enero-2023)
+***
+
+#### Librería de utilidades x38
+Permite la persistencia de los parámetros enviados por cualquier método que no sea GET (este ya funcionaba) cuando es necesario autenticarse en el sistema de seguridad para acceder a la URL de destino.
+
+
 ### 2.4.12 (7-Mayo-2018)
 ***
 
