@@ -1,5 +1,13 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 3.0.0. En caso necesario, también se puede acceder al [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+### 3.8.0 (23-enero-2023)
+***
+
+#### LIB
+Permite la persistencia de los parámetros enviados por cualquier método que no sea GET (este ya funcionaba) cuando es necesario autenticarse en el sistema de seguridad para acceder a la URL de destino.
+
+
+
 ### 3.7.3 (17-Julio-2019)
 ***
 
