@@ -358,7 +358,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	return IdentifiableModelWrapperFactory.getInstance(departamentos, "code");
     ```
 
-- Cuando se usa la edición en línea, ya no se envía el parámetro `tableID` porque ahora los formularios no pueden ser genéricos como lo habían podido ser hasta la versión 5.1.0. En caso de seguir necesitando su envío, existe la posibilidad y se encuentra explicado en la [documentación](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.inlineEdit.md#propiedades-de-configuraci%C3%B3n).
+- Cuando se usa la edición en línea, ya no se envía el parámetro `tableID` porque ahora los formularios deben declarar los campos a enviar, esto provoca que ningún formulario pueda ser genérico como lo había podido ser hasta la versión 5.1.0. En caso de seguir necesitando el envío del parámetro, existe la posibilidad y se encuentra explicado en la [documentación](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.inlineEdit.md#propiedades-de-configuraci%C3%B3n).
 
 - Los **rup_combo**, **rup_autocomplete** o **rup_select** enlazados necesitan incluir una configuración nueva en el método `customConfigureEditableValidation` de la clase `UDA4HdivConfig`. Esto permite conocer los parámetros aptos para la modificación del enlazado o enlazados. A continuación, un ejemplo de estas configuraciones:
 	```java
