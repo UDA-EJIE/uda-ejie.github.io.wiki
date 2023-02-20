@@ -308,7 +308,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 
 - En los formularios de edición de la tabla, tanto los usados por la edición en formulario como los que sean en línea, hay que incluir un campo que referencie a la clave primaria de la entidad, de tal forma que, al editar una fila de la tabla, Hdiv permita modificar los campos asociados a esa clave. La condición hay que incluirla dentro del `<form:form>`:
 	```jsp
-	<c:if test="${!actionType.equals('POST')}">
+	<c:if test="${not empty pkValue}">
 		<form:hidden path="id" value="${pkValue.id}" id="id_detail_table" />
 	</c:if>
     ```
