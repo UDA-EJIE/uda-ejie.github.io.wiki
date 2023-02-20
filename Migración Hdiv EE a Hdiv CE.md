@@ -271,14 +271,8 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 				
 			((EjieEditableValidationConfigurer) validationConfigurer
 				.addValidation(".*/multiFilter/getAll")
-				.forParameters("filterSelector", "user", "q")
+				.forParameters("filterSelector", "user")
 				.rules("text"))
-				.setAsClientParameter(true);
-				
-			((EjieEditableValidationConfigurer) validationConfigurer
-				.addValidation(".*/multiFilter/getAll")
-				.forParameters("c")
-				.rules("boolean"))
 				.setAsClientParameter(true);
 		}
 	}
