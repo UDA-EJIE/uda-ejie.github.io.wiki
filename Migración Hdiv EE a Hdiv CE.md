@@ -175,15 +175,6 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	</dependency>
 	```
 	
-	* Actualizar javassist (ha cambiado el `groupId` y la versión):
-	```xml
-	<dependency>
-		<groupId>org.javassist</groupId>
-		<artifactId>javassist</artifactId>
-		<version>3.29.2-GA</version>
-	</dependency>
-	```
-	
 	* Añadir `spring-hateoas` como dependencia:
 	```xml
 	<dependency>
