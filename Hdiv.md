@@ -41,10 +41,8 @@ La carga de la librería se realiza mediante la configuración en el fichero de 
 ```xml
 <properties>
 	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	<com.ejie.x38.version>5.1.0-RELEASE</com.ejie.x38.version>
-	<hdivsecurity.version>2.6.6</hdivsecurity.version>
-	<org.hdiv.version>2.8.27</org.hdiv.version>
-	<org.hdiv.ee.version>3.5.2</org.hdiv.ee.version>
+	<com.ejie.x38.version>5.2.0-RELEASE</com.ejie.x38.version>
+	<org.hdiv.ce.version>3.5.2</org.hdiv.ce.version>
 	<org.springframework.version>4.3.22.RELEASE</org.springframework.version>
 	<org.springframework.security.version>4.2.11.RELEASE</org.springframework.security.version>
 	<org.logback.version>1.2.11</org.logback.version>
@@ -55,11 +53,29 @@ La carga de la librería se realiza mediante la configuración en el fichero de 
 <dependencies>
 	<!-- Hdiv -->
 	<dependency>
-		<groupId>com.hdivsecurity</groupId> <artifactId>hdiv-for-services</artifactId>
-		<version>${hdivsecurity.version}</version>
-		<exclusions>
-		...
-		</exclusions>
+		<groupId>org.hdiv</groupId>
+		<artifactId>hdiv-config</artifactId>
+		<version>${org.hdiv.ce.version}</version>
+	</dependency>
+	<dependency>
+		<groupId>org.hdiv</groupId>
+		<artifactId>hdiv-core</artifactId>
+		<version>${org.hdiv.ce.version}</version>
+	</dependency>
+	<dependency>
+		<groupId>org.hdiv</groupId>
+		<artifactId>hdiv-services</artifactId>
+		<version>${org.hdiv.ce.version}</version>
+	</dependency>
+	<dependency>
+		<groupId>org.hdiv</groupId>
+		<artifactId>hdiv-spring-mvc</artifactId>
+		<version>${org.hdiv.ce.version}</version>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.hateoas</groupId>
+		<artifactId>spring-hateoas</artifactId>
+		<version>0.23.0.RELEASE</version>
 	</dependency>
 	...
 ```
@@ -76,7 +92,7 @@ Añadir el listener y el filtro de Hdiv en el `web.xml`. El filtro debe ser el p
 <!-- Hdiv Validator Filter -->
 <filter>
 	<filter-name>ValidatorFilter</filter-name>
-	<filter-class>org.hdiv.filter.ValidatorFilter</filter-class>
+	<filter-class>com.ejie.x38.hdiv.filter.EjieValidatorFilter</filter-class>
 </filter>
 <filter-mapping>
 	<filter-name>ValidatorFilter</filter-name>
@@ -96,27 +112,35 @@ Activado el filtro y el listener de Hdiv, será necesario añadir una clase de c
 
 ```java
 @Configuration
+@EnableAspectJAutoProxy
+@ComponentScan("com.ejie.x38.hdiv.aspect")
 public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
 	@Override
 	protected String getHomePage() {
 		return "/";
 	}
+
 	@Override
 	protected String getLoginPage() {
-		return "/loginPage";
+		return "/mockLoginPage";
 	}
-	protected String getDashboardUser() {
-		return "dashboard-admin";
+	
+	@Override
+	protected String getErrorPage() {
+		return "/error";
 	}
-	protected String getDashboardPass() {
-		return "password";
+
+	@Override
+	public void addCustomExclusions(final ExclusionRegistry registry) {
 	}
+
 	@Override
-	public void addCustomExclusions(final ExclusionRegistry registry) {}
+	public void addCustomRules(final RuleRegistry registry) {
+	}
+
 	@Override
-	public void addCustomRules(final RuleRegistry registry) {}
-	@Override
-	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {}
+	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {
+	}
 }
 ```
 
@@ -125,10 +149,6 @@ Más adelante en el punto [Configuración](#5-configuración) se explicará con 
 En el método *getHomePage* se establecerá la URL por la que se accede a la aplicación.
 
 En *getLoginPage* se especifica la URL de la página de login.
-
-En *getDashboardUser* y *getDashboardPass* se especifica el usuario y contraseña de acceso al dashboard de Hdiv. En este dashboard se muestra la información de seguridad relativa a la aplicación.
-
-Para acceder a esta vista de información: `{appContextPath}/hdiv-services/dashboard`
 
 Para añadir exclusiones de validación se hará uso del método *addCustomExclusions*.
 
@@ -145,11 +165,11 @@ Para asignar las reglas existentes a URLs o parámetros se hará uso de `customC
 Un ejemplo de asignación de la regla de valores booleanos sería el siguiente:
 
 ```java
-validationConfigurer
-	.addValidation("/.*")
-	.forParameters("parameter.name")
-	.rules("boolean")
-	.target(ValidationTargetType.CLIENT_PARAMETERS);
+((EjieEditableValidationConfigurer) validationConfigurer
+	.addValidation(".*/multiFilter/getAll")
+	.forParameters("filterSelector", "user")
+	.rules("text"))
+	.setAsClientParameter(true);
 ```
 El atributo `CLIENT_PARAMETERS` se refiere a parámetros creados directamente en el cliente sin ser enviados desde el servidor (JavaScript).
 
@@ -369,7 +389,7 @@ Al enviar las entidades a cliente, se harán en forma de `Resource`.
 
 ```java
 new Resource<Entidad>(entidad);
-public @ResponseBody Resource<Entidad> get(@PathVariable String id)
+public @ResponseBody Resource<Entidad> get(@PathVariable @TrustAssertion(idFor = Entidad.class) String id)
 public @ResponseBody TableResourceResponseDto<Entidad> filter()
 ```
 
@@ -388,7 +408,7 @@ Si una entidad tiene subentidades y queremos que todas las claves vayan cifradas
 	@UDALinkAllower(name = "filter")
 })
 @GetMapping(value = "/{id}")
-public @ResponseBody Resource<X21aAlumno> get(@PathVariable BigDecimal id) {
+public @ResponseBody Resource<X21aAlumno> get(@PathVariable @TrustAssertion(idFor = Entidad.class) BigDecimal id) {
 	X21aAlumno x21aAlumno = new X21aAlumno();
 	x21aAlumno.setId(id);
 	x21aAlumno = this.x21aAlumnoService.find(x21aAlumno);
@@ -433,8 +453,14 @@ Las URLs de peticiones que hagan uso de path variables deberán cumplir con el s
 - La última variable corresponderá al identificador de la entidad.
 - Las variables en la URL que correspondan a la entidad y no estén modificados deberán tener el mismo nombre que el atributo de la propiedad.
 - Se recomienda que las variables estáticas de la URL sean una enumeración para controlar el valor de los mismos. Por ejemplo una variable con nombre `estado` cuyos valores se esperan entre *activo* e *inactivo*, se recomienda que sea un enumerado al menos en el path.
+- Es necesario anotar también con `@TrustAssertion(idFor = Entidad.class)`.
 
-En caso de que el valor de una variable no quiera ser validado por integridad, se marcará en el controlador de la siguiente manera:
+Por ejemplo:
+```java
+@PathVariable @TrustAssertion(idFor = Entidad.class) String id
+```
+
+En caso de que el valor de una variable no quiera ser validado por integridad, se definirá un `idFor = NoEntity.class` en la anotación `@TrustAssertion` del path variable:
 
 ```java
 @PathVariable @TrustAssertion(idFor = NoEntity.class) Integer value
@@ -494,13 +520,16 @@ Patrón de valores aceptados en el parámetro que se compone de expresiones regu
 public final void addRules(final RuleRegistry registry) {
 	registry.addRule("numeric").acceptedPattern("^[0-9]+$");
 	registry.addRule("text").acceptedPattern("[a-zA-Z0-9@.\\-_~]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
-	registry.addRule("fulltext").acceptedPattern("[a-zA-Z0-9@.\\-_\\:~]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
+	registry.addRule("textWhitespaces").acceptedPattern("[a-zA-Z0-9@.\\-_~ ]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
+	registry.addRule("fulltext").acceptedPattern("[a-zA-Z0-9@.,\\-_\\:~\\$]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
+	registry.addRule("fulltextWhitespaces").acceptedPattern("[a-zA-Z0-9@.,\\-_\\:~ ]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
 	registry.addRule("valueList").acceptedPattern("\\[([^()])*\\]");
 	registry.addRule("url").acceptedPattern("^(https?|ftp|file)://[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]");
 	registry.addRule("partialUrl").acceptedPattern("[a-zA-Z0-9@.\\-_\\/]*$").rejectedPattern("(\\s|\\S)*(--)(\\s|\\S)*");
 	registry.addRule("boolean").acceptedPattern("(\\W|^)(true|false)(\\W|$)");
-	registry.addRule("order").acceptedPattern("(\\W|^)(asc|desc)(\\W|$)");
+	registry.addRule("order").acceptedPattern("(\\W|^)(asc|desc| ,asc| ,desc)*(\\W|$)");
 	registry.addRule("locale").acceptedPattern("(\\W|^)(es|eu|en|fr)(\\W|$)");
+	registry.addRule("method").acceptedPattern("(\\W|^)(GET|HEAD|POST|PUT|DELETE|CONNECT|OPTIONS|TRACE|PATCH)(\\W|$)");
 
 	addCustomRules(registry);
 }
@@ -548,9 +577,10 @@ Esta configuración se hará de las siguientes maneras:
 	```java
 	@Override
 	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
-		validationConfigurer.addValidation("/.*")
-			.forParameters("paramName")
-			.target(ValidationTargetType.CLIENT_PARAMETERS;
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation("/.*")
+			.forParameters("paramName"))
+			.setAsClientParameter(true);
 	}
 	```
 
@@ -559,10 +589,12 @@ Esta configuración se hará de las siguientes maneras:
 	```java
 	@Override
 	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
-		validationConfigurer.addValidation("/.*")
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation("/.*")
 			.forParameters("paramName")
-			.rules("customValidation")
-			.target(ValidationTargetType.CLIENT_PARAMETERS).disableDefaults();
+			.rules("customValidation"))
+			.setAsClientParameter(true);
+			.disableDefaults();
 	}
 	```
 
@@ -676,22 +708,6 @@ public Usuario add(Usuario usuario) {
 }
 ```
 
-# 9 Dashboard de la aplicación
-
-Cuando se despliega una aplicación que hace uso de la librería Hdiv, también se despliega un dashboard dónde poder ver cómo de securizada está la aplicación, sus entidades etc.
-
-Para poder acceder hay que añadir `/hdiv-services/dashboard` a la URL tras el nombre de la aplicación. Antes de poder acceder, nos aparecerá un formulario para ingresar el nombre de usuario y su contraseña, ambos están definidos en la clase `UDA4HdivConfig`. El formulario es el siguiente:
-
-![Hdiv Dashboard Login 1](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard_login1.png "Hdiv Dashboard Login 1")
-
-A continuación, volverá a aparecer el mismo formulario, pero esta vez habrá que ingresar el nombre de usuario y contraseña usados para acceder al panel de gestión de WebLogic. A continuación, una captura que muestra el formulario:
-
-![Hdiv Dashboard Login 2](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard_login2.png "Hdiv Dashboard Login 2")
-
-Una vez ingresados ambos usuarios, se mostrará el dashboard:
-
-![Hdiv Dashboard](https://raw.githubusercontent.com/UDA-EJIE/udaRUP/develop/doc/guides/img/hdiv/hdiv_dashboard.png "Hdiv Dashboard")
-
-# 10 Aspectos a tener en cuenta
+# 9 Aspectos a tener en cuenta
 
 No es posible usar los combos mixtos en las aplicaciones que tengan Hdiv activado salvo que se creen exclusiones o validaciones personalizadas de parámetros generados en el cliente. El motivo es simple, Hdiv funciona con identificadores cifrados y al utilizar combos mixtos, van a existir identificadores sin cifrar, dando lugar a un bloqueo por parte de Hdiv por ser un problema de seguridad.
