@@ -375,7 +375,7 @@ Cuando se trate de uno múltiple, al igual que sucede con el simple, es necesari
 ```
 
 A continuación, un ejemplo de estas configuraciones:
-	```java
+```java
 	// Autocomplete y select
 	((EjieEditableValidationConfigurer) validationConfigurer
 			.addValidation(".*/autocomplete/remote")
@@ -442,6 +442,6 @@ A continuación, un ejemplo de estas configuraciones:
 			.addValidation(".*/patrones/.*")
 			.rules(Constants.MODIFY_RULE_NAME))
 			.setModifyParameter("codeProvincia");
-    ```
+```
 
 - Añadir en los WAR un [nuevo TLD](https://github.com/UDA-EJIE/udaLib/blob/feature/hdiv_opensource/x38ShLibClasses/resources/tld/x38-form.tld) a `/WebContent/WEB-INF/tld/` y **sustituir la URI del taglib form** en todos las JSP e INC que lo usen. Antes las URI tenían el valor `/WEB-INF/tld/spring-form.tld` y ahora deberían contener `/WEB-INF/tld/x38-form.tld`.
