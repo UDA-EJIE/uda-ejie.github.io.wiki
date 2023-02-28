@@ -349,99 +349,29 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 
 Cuando se trate de uno simple, bastará con indicar el name o path del campo para el que se hará la petición, por ejemplo:
 ```java
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/comboSimple/provincia")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("code");
+((EjieEditableValidationConfigurer) validationConfigurer
+		.addValidation(".*/patrones/comboSimple/provincia")
+		.rules(Constants.MODIFY_RULE_NAME))
+		.setModifyParameter("code");
 ```
 
 Cuando se trate de uno múltiple, al igual que sucede con el simple, es necesario indicar el name o path de los campos para los que se harán peticiones, pero en estos casos, el campo dependiente también necesita indicar mediante el método `forParameters` el name o path de los campos maestros, por ejemplo:
 ```java
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/combo/departamento")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeDepartamento");
-	
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/combo/provincia")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeProvincia");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/combo/departamentoProvincia")
-			.forParameters("codeDepartamento", "codeProvincia")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeDepartamentoProvincia");
-```
+((EjieEditableValidationConfigurer) validationConfigurer
+		.addValidation(".*/patrones/combo/departamento")
+		.rules(Constants.MODIFY_RULE_NAME))
+		.setModifyParameter("codeDepartamento");
 
-A continuación, un ejemplo de estas configuraciones:
-```java
-	// Autocomplete y select
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/autocomplete/remote")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("code");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/autocomplete/remoteEnlazadoProvincia")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("code");
-	
-	// Combos y select simples
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/comboSimple/.*")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("code");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/tableComarca/provincia")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("provincia.code");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/tableComarca/comarca")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("comarcaId");
-	
-	// Combos y select enlazados simples
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/.*")
-			.forParameters("codeProvincia", "codeComarca")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeLocalidad");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/.*")
-			.forParameters("codeProvincia")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeComarcaLocalidad");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/.*")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeProvincia");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/.*")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeComarca");
-	
-	// Combos y select enlazados múltiples
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/.*")
-			.forParameters("codeDepartamento", "codeProvincia")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeDepartamentoProvincia");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/.*")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeDepartamento");
-			
-	((EjieEditableValidationConfigurer) validationConfigurer
-			.addValidation(".*/patrones/.*")
-			.rules(Constants.MODIFY_RULE_NAME))
-			.setModifyParameter("codeProvincia");
+((EjieEditableValidationConfigurer) validationConfigurer
+		.addValidation(".*/patrones/combo/provincia")
+		.rules(Constants.MODIFY_RULE_NAME))
+		.setModifyParameter("codeProvincia");
+		
+((EjieEditableValidationConfigurer) validationConfigurer
+		.addValidation(".*/patrones/combo/departamentoProvincia")
+		.forParameters("codeDepartamento", "codeProvincia")
+		.rules(Constants.MODIFY_RULE_NAME))
+		.setModifyParameter("codeDepartamentoProvincia");
 ```
 
 - Añadir en los WAR un [nuevo TLD](https://github.com/UDA-EJIE/udaLib/blob/feature/hdiv_opensource/x38ShLibClasses/resources/tld/x38-form.tld) a `/WebContent/WEB-INF/tld/` y **sustituir la URI del taglib form** en todos las JSP e INC que lo usen. Antes las URI tenían el valor `/WEB-INF/tld/spring-form.tld` y ahora deberían contener `/WEB-INF/tld/x38-form.tld`.
