@@ -707,7 +707,3 @@ public Usuario add(Usuario usuario) {
 	return usuario;
 }
 ```
-
-# 9 Aspectos a tener en cuenta
-
-No es posible usar los combos mixtos en las aplicaciones que tengan Hdiv activado salvo que se creen exclusiones o validaciones personalizadas de parámetros generados en el cliente. El motivo es simple, Hdiv funciona con identificadores cifrados y al utilizar combos mixtos, van a existir identificadores sin cifrar, dando lugar a un bloqueo por parte de Hdiv por ser un problema de seguridad.
