@@ -289,7 +289,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 			@UDALinkAllower(name = "remove2" ),
 			@UDALinkAllower(name = "filter2") })
 	@GetMapping(value = "/{bis}/{id}")
-	public @ResponseBody Resource<Usuario2> get2(
+	public @ResponseBody Resource<Usuario2> getUsuario2(
 			@PathVariable @TrustAssertion(idFor = NoEntity.class) String bis, 
 			@PathVariable @TrustAssertion(idFor = Usuario2.class) String id) {
         TableUsuarioController.logger.info("[GET - findBy_PK] : Obtener Usuario2 por CP");
@@ -343,7 +343,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	return IdentifiableModelWrapperFactory.getInstance(departamentos, "code");
     ```
 
-- Cuando se usa la edición en línea, ya no se envía el parámetro `tableID` porque ahora los formularios deben declarar los campos a enviar, esto provoca que ningún formulario pueda ser genérico como lo había podido ser hasta la versión 5.1.0. En caso de seguir necesitando el envío del parámetro, existe la posibilidad y se encuentra explicado en la [documentación](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.inlineEdit.md#propiedades-de-configuraci%C3%B3n).
+- Cuando se usa la edición en línea, ya no se envía el parámetro `tableID` porque ahora los formularios deben declarar los campos a enviar, esto provoca que ningún formulario pueda ser genérico como lo había podido ser hasta la versión 5.1.0. En caso de seguir necesitando el envío del parámetro, existe la posibilidad y se encuentra explicado en la [documentación del componente](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.inlineEdit.md#propiedades-de-configuraci%C3%B3n).
 
 - Los **rup_combo**, **rup_autocomplete** o **rup_select** enlazados necesitan incluir una configuración nueva en el método `customConfigureEditableValidation` de la clase `UDA4HdivConfig`. Esto permite conocer los parámetros modificables para una URL, aunque dependiendo de si es enlazado simple o múltiple, varía. 
 
@@ -375,3 +375,49 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	```
 
 - Añadir en los WAR un [nuevo TLD](https://github.com/UDA-EJIE/udaLib/blob/feature/hdiv_opensource/x38ShLibClasses/resources/tld/x38-form.tld) a `/WebContent/WEB-INF/tld/` y **sustituir la URI del taglib form** en todos las JSP e INC que lo usen. Antes las URI tenían el valor `/WEB-INF/tld/spring-form.tld` y ahora deberían contener `/WEB-INF/tld/x38-form.tld`.
+
+- Es necesario realizar un par de cambios para el correcto mostrado de los errores en las peticiones:
+
+	Se debe añadir un nuevo controlador llamado `MvcController`:
+	```java
+	@Controller
+	public class MvcController {
+		private static final Logger logger = LoggerFactory.getLogger(MvcController.class);
+
+		@UDALink(name = "getErrorView")
+		@RequestMapping(value = "/error")
+		public String getErrorView(Model model, HttpServletRequest request) {
+			logger.error("Ha ocurrido un error...");
+			return "error";
+		}
+	}
+	```
+	
+	También hay que eliminar de `mvc-config` la siguiente declaración:
+	```xml
+	<mvc:view-controller path="/error" view-name="error" />
+	```
+	
+- Añadir en el método `getAllIds` de los controladores la anotación **@UDALinkAllower(name = "filter")** para que permita las llamadas al filtro:
+	```java
+	@UDALink(name = "getAllIds", linkTo = { 
+		@UDALinkAllower(name = "filter") 
+	})
+	```
+
+- Sustituir el mapeo del método `getClipboardReport` para que use el mismo que el filtro e incluirle el parámetro **clipboardReport** para que pueda distinguirlo de la petición de filtrado:
+	```java
+	@PostMapping(value = "/filter", params = "clipboardReport")
+	```
+
+- Eliminar todos los **@UDALinkAllower** de los métodos de exportación autogenerados porque son innecesarios. Por ejemplo, el de la exportación al portapapeles debería quedar de la siguiente forma:
+	```java
+	@UDALink(name = "clipboardReport")
+	```
+
+- Eliminar en `logback.xml` el logger **com.hdivsecurity** porque ya no es necesario:
+	```xml
+	<logger name="com.hdivsecurity" level="${log.level.udaTrazas}">
+		<appender-ref ref="salidaHdivAppender"/>
+	</logger>
+	```
