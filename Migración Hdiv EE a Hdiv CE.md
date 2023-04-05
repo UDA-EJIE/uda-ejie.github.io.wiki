@@ -374,7 +374,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 			.setModifyParameter("codeDepartamentoProvincia");
 	```
 
-- Añadir en los WAR un [nuevo TLD](https://github.com/UDA-EJIE/udaLib/blob/feature/hdiv_opensource/x38ShLibClasses/resources/tld/x38-form.tld) a `/WebContent/WEB-INF/tld/` y **sustituir la URI del taglib form** en todos las JSP e INC que lo usen. Antes las URI tenían el valor `/WEB-INF/tld/spring-form.tld` y ahora deberían contener `/WEB-INF/tld/x38-form.tld`.
+- Añadir en los WAR un [nuevo TLD](https://github.com/UDA-EJIE/udaLib/blob/master/x38ShLibClasses/resources/tld/x38-form.tld) a `/WebContent/WEB-INF/tld/` y **sustituir la URI del taglib form** en todos las JSP e INC que lo usen. Antes las URI tenían el valor `/WEB-INF/tld/spring-form.tld` y ahora deberían contener `/WEB-INF/tld/x38-form.tld`.
 
 - Es necesario realizar un par de cambios para el correcto mostrado de los errores en las peticiones:
 
