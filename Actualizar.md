@@ -16,6 +16,33 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 ***
 
+### v5.2.0 (5-abril-2023)
+
+Para actualizar una aplicación UDA a la versión v5.2.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.2.0/rup-v5.2.0.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v5.2.0 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.2.0/udaPlugin_5.2.0_generic.zip) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.2.0/templates-v5.2.0.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes de Eclipse IDE a versiones no compatibles con la JDK 1.8.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.2.0) y seguir los siguientes pasos:
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>5.2.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+En esta versión, es necesario llevar a cabo los siguientes cambios indicados en el documento [migración Hdiv EE a Hdiv CE](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Migraci%C3%B3n-Hdiv-EE-a-Hdiv-CE).
+
 ### v5.1.0 (14-noviembre-2022)
 
 Para actualizar una aplicación UDA a la versión v5.1.0 se deben realizar las siguientes modificaciones.
