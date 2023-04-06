@@ -14,7 +14,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	
 	* Añadir una propiedad nueva con la versión de Hdiv CE:
 	```xml
-	<com.ejie.hdiv.version>4.0.0</com.ejie.hdiv.version>
+	<com.ejie.hdiv.ce.version>4.0.0</com.ejie.hdiv.ce.version>
 	```
 	
 	* Eliminar las antiguas dependencias de Hdiv EE:
@@ -156,22 +156,22 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	<dependency>
 		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-config</artifactId>
-		<version>${com.ejie.hdiv.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
 		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-core</artifactId>
-		<version>${com.ejie.hdiv.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
 		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-services</artifactId>
-		<version>${com.ejie.hdiv.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
 		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-spring-mvc</artifactId>
-		<version>${com.ejie.hdiv.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	```
 	
