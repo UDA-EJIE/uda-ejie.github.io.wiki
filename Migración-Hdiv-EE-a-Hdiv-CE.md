@@ -14,7 +14,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	
 	* Añadir una propiedad nueva con la versión de Hdiv CE:
 	```xml
-	<org.hdiv.ce.version>3.5.2</org.hdiv.ce.version>
+	<com.ejie.hdiv.version>4.0.0</com.ejie.hdiv.version>
 	```
 	
 	* Eliminar las antiguas dependencias de Hdiv EE:
@@ -154,24 +154,24 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	* Añadir las nuevas dependencias de Hdiv CE:
 	```xml
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-config</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.version}</version>
 	</dependency>
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-core</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.version}</version>
 	</dependency>
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-services</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.version}</version>
 	</dependency>
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-spring-mvc</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.version}</version>
 	</dependency>
 	```
 	
@@ -343,7 +343,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	return IdentifiableModelWrapperFactory.getInstance(departamentos, "code");
     ```
 
-- Cuando se usa la edición en línea, ya no se envía el parámetro `tableID` porque ahora los formularios deben declarar los campos a enviar, esto provoca que ningún formulario pueda ser genérico como lo había podido ser hasta la versión 5.1.0. En caso de seguir necesitando el envío del parámetro, existe la posibilidad y se encuentra explicado en la [documentación del componente](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.inlineEdit.md#propiedades-de-configuraci%C3%B3n).
+- Cuando se usa la edición en línea, ya no se envía el parámetro `tableID` porque ahora los formularios deben declarar los campos a enviar, esto provoca que **ningún formulario pueda ser genérico** como lo había podido ser hasta la versión 5.1.0. En caso de seguir necesitando el envío del parámetro, existe la posibilidad y se encuentra explicado en la [documentación del componente](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.inlineEdit.md#propiedades-de-configuraci%C3%B3n).
 
 - Los **rup_combo**, **rup_autocomplete** o **rup_select** enlazados necesitan incluir una configuración nueva en el método `customConfigureEditableValidation` de la clase `UDA4HdivConfig`. Esto permite conocer los parámetros modificables para una URL, aunque dependiendo de si es enlazado simple o múltiple, varía. 
 
@@ -376,7 +376,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 
 - Añadir en los WAR un [nuevo TLD](https://github.com/UDA-EJIE/udaLib/blob/master/x38ShLibClasses/resources/tld/x38-form.tld) a `/WebContent/WEB-INF/tld/` y **sustituir la URI del taglib form** en todos las JSP e INC que lo usen. Antes las URI tenían el valor `/WEB-INF/tld/spring-form.tld` y ahora deberían contener `/WEB-INF/tld/x38-form.tld`.
 
-- Es necesario realizar un par de cambios para el correcto mostrado de los errores en las peticiones:
+- Para la correcta visualización de los errores en las peticiones:
 
 	Se debe añadir un nuevo controlador llamado `MvcController`:
 	```java
@@ -393,7 +393,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	}
 	```
 	
-	También hay que eliminar de `mvc-config` la siguiente declaración:
+	Y también hay que eliminar de `mvc-config` la siguiente declaración:
 	```xml
 	<mvc:view-controller path="/error" view-name="error" />
 	```
@@ -405,7 +405,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 	})
 	```
 
-- Sustituir el mapeo del método `getClipboardReport` para que use el mismo que el filtro e incluirle el parámetro **clipboardReport** para que pueda distinguirlo de la petición de filtrado:
+- Sustituir el mapeo del método `getClipboardReport` para que use el mismo que el formulario de filtrado configurando el parámetro **clipboardReport** para que pueda distinguirlo de la petición de filtrado:
 	```java
 	@PostMapping(value = "/filter", params = "clipboardReport")
 	```
