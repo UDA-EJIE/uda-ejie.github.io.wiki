@@ -6,8 +6,6 @@ UDA, como conjunto de utilidades para el desarrollo de aplicaciones de Gobierno 
 
 La integración de UDA y Hdiv a través de una librería parametriza el comportamiento de Hdiv y posibilita el uso de mecanismos durante el desarrollo de software. En los siguientes apartados se describen los pasos necesarios para la instalación y la descripción de cómo adoptar esos mecanismos.
 
-Además de este documento se puede encontrar más información en la [documentación oficial de Hdiv](https://hdivsecurity.com/docs/supported/overview/).
-
 # 2 Validaciones
 
 La librería de Hdiv realiza tres tipos de validaciones:
@@ -42,7 +40,7 @@ La carga de la librería se realiza mediante la configuración en el fichero de 
 <properties>
 	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	<com.ejie.x38.version>5.2.0-RELEASE</com.ejie.x38.version>
-	<org.hdiv.ce.version>3.5.2</org.hdiv.ce.version>
+	<com.ejie.hdiv.ce.version>4.0.0</com.ejie.hdiv.ce.version>
 	<org.springframework.version>4.3.22.RELEASE</org.springframework.version>
 	<org.springframework.security.version>4.2.11.RELEASE</org.springframework.security.version>
 	<org.logback.version>1.2.11</org.logback.version>
@@ -55,22 +53,22 @@ La carga de la librería se realiza mediante la configuración en el fichero de 
 	<dependency>
 		<groupId>org.hdiv</groupId>
 		<artifactId>hdiv-config</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
 		<groupId>org.hdiv</groupId>
 		<artifactId>hdiv-core</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
 		<groupId>org.hdiv</groupId>
 		<artifactId>hdiv-services</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
 		<groupId>org.hdiv</groupId>
 		<artifactId>hdiv-spring-mvc</artifactId>
-		<version>${org.hdiv.ce.version}</version>
+		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
 		<groupId>org.springframework.hateoas</groupId>
@@ -115,6 +113,7 @@ Activado el filtro y el listener de Hdiv, será necesario añadir una clase de c
 @EnableAspectJAutoProxy
 @ComponentScan("com.ejie.x38.hdiv.aspect")
 public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
+
 	@Override
 	protected String getHomePage() {
 		return "/";
@@ -140,6 +139,49 @@ public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
 
 	@Override
 	public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer) {
+		// Upload PIF
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation(".*/upload/pifForm")
+			.forParameters("base_url", "hadoop_folder_path")
+			.rules("partialUrl"))
+			.setAsClientParameter(true);
+		
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation(".*/upload/pifForm")
+			.forParameters("securityToken")
+			.rules("text"))
+			.setAsClientParameter(true);
+		
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation(".*/upload/pifForm")
+			.forParameters("hadoop_preserve_name")
+			.rules("boolean"))
+			.setAsClientParameter(true);
+		
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation(".*/upload/pifForm")
+			.forParameters("y31_ttl")
+			.rules("numeric"))
+			.setAsClientParameter(true);
+		
+		// Multifiltro
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation(".*/multiFilter")
+			.forParameters("mapping", "tableID", "containerClass", "labelClass", "defaultContainerClass", "defaultCheckboxClass")
+			.rules("text"))
+			.setAsClientParameter(true);
+			
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation(".*/multiFilter/getDefault")
+			.forParameters("filterSelector", "user")
+			.rules("text"))
+			.setAsClientParameter(true);
+			
+		((EjieEditableValidationConfigurer) validationConfigurer
+			.addValidation(".*/multiFilter/getAll")
+			.forParameters("filterSelector", "user")
+			.rules("text"))
+			.setAsClientParameter(true);
 	}
 }
 ```
@@ -181,7 +223,7 @@ A continuación, se detallan los mecanismos de protección que habilita la libre
 
 ## 4.1 Habilitar acceso
 
-Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de Spring spring:url o permitidas desde el controlador. 
+Para permitir el acceso a URLs será necesario que estas estén creadas mediante el tag de Spring `spring:url` o permitidas desde el controlador. 
 El método aconsejado es mediante el tag de Spring, siendo la habilitación desde el controlador el método utilizado para URLs creadas en cliente (JavaScript).
 
 - Ejemplo caso 1 (recomendado):
@@ -309,10 +351,10 @@ Los formularios deben hacer uso de los tags de Spring y definir el campo action:
 <form:form id="form_id" action="${url}">
 ```
 
-Es importante incluir el taglib de **spring-form**:
+Es importante incluir el taglib de **x38-form**:
 
 ```jsp
-<%@ taglib prefix="form" uri="/WEB-INF/tld/spring-form.tld"%>
+<%@ taglib prefix="form" uri="/WEB-INF/tld/x38-form.tld"%>
 ```
 
 Los datos estáticos de los formularios como combos, radios, checkbox, etc., se deberán cargar en tiempo de renderizado. Lo más común es emplear el modelo para añadir estos datos como atributos:
@@ -425,18 +467,20 @@ Las claves primarias de una clave con Hdiv pueden ir cifradas desde el controlad
 ```java
 //caso1
 model.addAttribute("bandeja", bandeja);
+
 //caso2
 model.addAttribute("bandejaCifrada", new IdentifiableModelWrapperImpl<Bandeja>(bandejaCifrada, "codBandeja"));
 ```
 
 En el primer caso se mandan los datos como siempre, solo que la entidad no va cifrada, en el segundo caso la entidad iría cifrada, para ello la definición es la siguiente, el nombre de la variable, el WrapperImpl con el tipo de tu propia clase, la variable y por último el nombre del campo clave de tu clase. A la hora de mostrarlo en la JSP quedaría así:
 
-```java
-//caso1
+```jsp
+<!-- caso 1 -->
 <form:form modelAttribute="bandeja" id="bandeja_filter_form" action="${url}" method="POST">
 	<form:hidden path="codBandeja" id="codBandeja">
 </form:form>
-//caso2
+
+<!-- caso 2 -->
 <form:form modelAttribute="bandejaCifrada" id="bandejaCifrada_filter_form" action="${url}" method="POST">
 	<form:hidden path="codBandeja" id="codBandejaCifrada" value="${bandejaCifrada.entity.codBandeja}">
 </form:form>
@@ -444,7 +488,7 @@ En el primer caso se mandan los datos como siempre, solo que la entidad no va ci
 
 En el caso 1, haremos el populate de todos los los datos de forma convencional, por ejemplo, informando al modelAtribute.
 
-En el caso 2, para poder usar la clave primaria, para mostrar o para luego reutilizarla, invocaremos a la variable `${bandejaCifrada.entity.codBandeja}`.
+En el caso 2, para poder usar la clave primaria, para mostrar o para luego reutilizarla, invocaremos a la variable `${bandejaCifrada.entity.codBandeja}` o `${bandejaCifrada.id}`.
 
 ## 4.3 Path variables
 
@@ -531,6 +575,9 @@ public final void addRules(final RuleRegistry registry) {
 	registry.addRule("locale").acceptedPattern("(\\W|^)(es|eu|en|fr)(\\W|$)");
 	registry.addRule("method").acceptedPattern("(\\W|^)(GET|HEAD|POST|PUT|DELETE|CONNECT|OPTIONS|TRACE|PATCH)(\\W|$)");
 
+	//Custom rule to be used in 'modify' requests
+	registry.addRule(Constants.MODIFY_RULE_NAME).rejectedPattern("-");
+
 	addCustomRules(registry);
 }
 ```
@@ -549,7 +596,11 @@ public void addCustomRules(final RuleRegistry registry)
 
 @Override
 public void customConfigureEditableValidation(final ValidationConfigurer validationConfigurer){
-	validationConfigurer.addValidation(".*").rules("customValidation");
+	((EjieEditableValidationConfigurer) validationConfigurer
+		.addValidation("/tableLocalidad/editForm")
+		.forParameters("pkValueIdPadre")
+		.rules("fulltext"))
+		.setAsClientParameter(true);
 }
 ```
 
