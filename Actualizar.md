@@ -28,15 +28,23 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 Para generar código correspondiente a la versión v5.2.0 de UDA mediante el [plugin de generación de código](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.2.0/udaPlugin_5.2.0_generic.zip), [se deberá actualizar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.2.0/templates-v5.2.0.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes de Eclipse IDE a versiones no compatibles con la JDK 1.8.
 
-#### Actualizar la versión de x38
+#### Actualizar la versión de x38 y añadir nueva dependencia para PIF
 
-Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.2.0) y seguir los siguientes pasos:
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.2.0) además de incluir una nueva dependencia:
 
 * Actualizar fichero ```xxxEar\pom.xml```
 ```xml
 <properties>
 	<com.ejie.x38.version>5.2.0-RELEASE</com.ejie.x38.version>
 </properties>
+```
+
+```xml
+<dependency>
+	<groupId>commons-configuration</groupId>
+	<artifactId>commons-configuration</artifactId>
+	<version>1.6</version>
+</dependency>
 ```
 
 #### Aplicación
