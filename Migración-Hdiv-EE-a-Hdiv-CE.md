@@ -421,3 +421,7 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 		<appender-ref ref="salidaHdivAppender"/>
 	</logger>
 	```
+
+# 3 A tener en cuenta
+
+Tras el cambio a la nueva versión CE, la licencia, el dashboard y la toolbar de Hdiv desaparecen, por lo tanto, se ha de eliminar la invocación del script de carga de la licencia en el script `startWebLogic` del dominio.
