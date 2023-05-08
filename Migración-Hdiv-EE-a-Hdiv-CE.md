@@ -4,6 +4,9 @@ El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha s
 
 # 2 Cambios
 
+De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.2.0/rup-v5.2.0.zip).
+
+
 - En el `pom.xml` hay varios cambios que llevar a cabo:
 	* Eliminar las antiguas propiedades con las versiones a usar de Hdiv EE:
 	```xml
