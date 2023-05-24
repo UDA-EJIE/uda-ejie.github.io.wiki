@@ -7,9 +7,6 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar) o por el contrario, si lo que quieres es actualizar una aplicación con UDA 4.x.x, debes de consultar la wiki [Actualizar 4.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-4.x.x).
 
 **IMPORTANTE:** 
-* Desde la integración con HDIV las versiones de la librería de utilidades (x38) deben ser compatibles con la versión del agente instalado en los dominios de despliegue de las aplicaciones. En base a esto, indicar: 
-    * Las versiones 5.0.3, 5.0.4 y 5.1.0 son compatibles con la versión 2.8.27 del agente HDIV
-    * Las versiones 5.0.1 y 5.0.2 son compatibles con la versión 2.6.8 del agente HDIV
 * Existe la posibilidad de que el validador de JavaScript de Eclipse IDE, arroje falsos positivos con operadores de ES2020 cuando analice la carpeta de estáticos de UDA, a fin de evitar este inconveniente, hay que suspender los validadores de JavaScript sobre la carpeta problemática:
     * Para ello, se debe acceder a las propiedades del proyecto de estáticos, después entrar a la sección de validación y una vez situados en la fila que hace referencia a las validaciones de JavaScript, pulsar sobre el botón que hay en la columna de ajustes (tercera columna) y se abrirá una nueva ventana.
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
