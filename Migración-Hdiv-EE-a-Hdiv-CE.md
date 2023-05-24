@@ -2,10 +2,9 @@
 
 El código de Hdiv EE (Enterprise Edition - con licencia) utilizado por UDA ha sido incluido en la propia librería x38 de UDA (udaLib), por lo que es necesario llevar a cabo ciertos cambios para migrar a la nueva solución llamada Hdiv CE (Community Edition - sin licencia).
 
+También es importante destacar que además de los cambios aquí mencionados, es estrictamente necesario realizar los correspondientes de la versión a actualizar indicados en el documento [Actualizar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar).
+
 # 2 Cambios
-
-De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.2.0/rup-v5.2.0.zip).
-
 
 - En el `pom.xml` hay varios cambios que llevar a cabo:
 	* Eliminar las antiguas propiedades con las versiones a usar de Hdiv EE:
@@ -17,7 +16,7 @@ De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup p
 	
 	* Añadir una propiedad nueva con la versión de Hdiv CE:
 	```xml
-	<com.ejie.hdiv.ce.version>4.0.0</com.ejie.hdiv.ce.version>
+	<com.ejie.hdiv.ce.version>5.0.0-RELEASE</com.ejie.hdiv.ce.version>
 	```
 	
 	* Eliminar las antiguas dependencias de Hdiv EE:
@@ -186,6 +185,15 @@ De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup p
 		<version>0.23.0.RELEASE</version>
 	</dependency>
 	```
+	
+	* Cuando la aplicación sea desplegada en un WebLogic 11g, es necesario incluir `javassist` como dependencia:
+	```xml
+	<dependency>
+		<groupId>javassist</groupId>
+		<artifactId>javassist</artifactId>
+		<version>3.6.0.GA</version>
+	</dependency>
+	```
 
 - Adaptar la clase de configuración `Uda4HdivConfig`:
 	* Eliminar anotación **@EnableHdiv4ServicesSecurityConfiguration**.
@@ -285,6 +293,8 @@ De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup p
 	</filter>
     ```
 
+- Reemplazar la paquetería `org.hdiv` por `com.ejie.hdiv` en todos los archivos que la usen (.java, .xml, etc.).
+
 - En los path variable, añadir la anotación `@TrustAssertion` con la entidad a la que pertecen los parámetors. Si no tiene entidad, usar `NoEntity`:
 	```java
 	@UDALink(name = "get2", linkTo = { 
@@ -307,7 +317,7 @@ De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup p
 	</c:if>
     ```
 
-	Esto también obliga a realizar algunos cambios en el controlador, como añadir un parámetro e incluirlo posteriormente al modelo en caso de no ser `null`, por ejemplo:
+	Esto también obliga a realizar algunos cambios en el controlador, como añadir un parámetro llamado `pkValue` (el tipo lo marca el campo que forme la clave primaria de la entidad) e incluirlo posteriormente al modelo en caso de no ser `null`, por ejemplo:
 	```java
 	@UDALink(name = "getTableEditForm", linkTo = {
 			@UDALinkAllower(name = "get"),
@@ -317,13 +327,30 @@ De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup p
 	@PostMapping(value = "/editForm")
 	public String getTableEditForm (
 			@RequestParam(required = true) String actionType,
+			@RequestParam(required = true) boolean isMultipart,
 			@RequestParam(required = false) String pkValue,
 			Model model) {
 		model.addAttribute("usuario", new Usuario());
 		model.addAttribute("actionType", actionType);
+		model.addAttribute("isMultipart", isMultipart);
+		model.addAttribute("enctype", isMultipart ? "multipart/form-data" : "application/x-www-form-urlencoded");
 		
 		if (pkValue != null) {
 			model.addAttribute("pkValue", IdentifiableModelWrapperFactory.getInstance(new Usuario(pkValue)));
+		}
+		
+		if (actionType.equals("POST")) {
+			if (isMultipart) {
+				model.addAttribute("endpoint", "addMultipart");
+			} else {
+				model.addAttribute("endpoint", "add");
+			}
+		} else {
+			if (isMultipart) {
+				model.addAttribute("endpoint", "editMultipart");
+			} else {
+				model.addAttribute("endpoint", "edit");
+			}
 		}
 		
 		return "tableEditForm";
@@ -406,6 +433,11 @@ De forma previa, se debe haber sustituido la carpeta xxxStatics\WebContent\rup p
 	@UDALink(name = "getAllIds", linkTo = { 
 		@UDALinkAllower(name = "filter") 
 	})
+	```
+
+- Sustituir el mapeo del método `deleteMultiple` para que use el mismo que el formulario de filtrado configurando el parámetro **deleteAll** para que pueda distinguirlo de la petición de filtrado:
+	```java
+	@PostMapping(value = "/filter", params = "deleteAll")
 	```
 
 - Sustituir el mapeo del método `getClipboardReport` para que use el mismo que el formulario de filtrado configurando el parámetro **clipboardReport** para que pueda distinguirlo de la petición de filtrado:
