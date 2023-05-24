@@ -248,7 +248,7 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 	<com.ejie.x38.version>5.0.3-RELEASE</com.ejie.x38.version>
 </properties>
 ```
-Además se deberán actualizar las dependencias de HDIV.
+Además se deberán actualizar las dependencias de Hdiv.
 
 * Eliminar en el fichero ```xxxEar\pom.xml```
 ```xml
@@ -314,7 +314,7 @@ Además se deberán actualizar las dependencias de HDIV.
 </dependencies>
 ```
 
-* Insertar las nuevas dependencias de HDIV:
+* Insertar las nuevas dependencias de Hdiv:
 ```xml
 <properties>
 	<hdivsecurity.version>2.6.6</hdivsecurity.version>
