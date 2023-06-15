@@ -294,6 +294,15 @@ También es importante destacar que además de los cambios aquí mencionados, es
     ```
 
 - Reemplazar la paquetería `org.hdiv` por `com.ejie.hdiv` en todos los archivos que la usen (.java, .xml, etc.).
+	Cambio en la paquetería de las librerías 
+	``` java
+	// Reemplazar la paquetería en todos los archivos que la usen (.java, .xml, etc.)).
+	// Anterior
+	package org.hdiv
+
+	// Nuevo
+	package com.ejie.hdiv
+	```
 
 - En los path variable, añadir la anotación `@TrustAssertion` con la entidad a la que pertecen los parámetors. Si no tiene entidad, usar `NoEntity`:
 	```java

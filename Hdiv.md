@@ -39,8 +39,8 @@ La carga de la librería se realiza mediante la configuración en el fichero de 
 ```xml
 <properties>
 	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	<com.ejie.x38.version>5.2.0-RELEASE</com.ejie.x38.version>
-	<com.ejie.hdiv.ce.version>4.0.0</com.ejie.hdiv.ce.version>
+	<com.ejie.x38.version>5.3.0-RELEASE</com.ejie.x38.version>
+	<com.ejie.hdiv.ce.version>5.0.0-RELEASE</com.ejie.hdiv.ce.version>
 	<org.springframework.version>4.3.22.RELEASE</org.springframework.version>
 	<org.springframework.security.version>4.2.11.RELEASE</org.springframework.security.version>
 	<org.logback.version>1.2.11</org.logback.version>
@@ -51,22 +51,22 @@ La carga de la librería se realiza mediante la configuración en el fichero de 
 <dependencies>
 	<!-- Hdiv -->
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-config</artifactId>
 		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-core</artifactId>
 		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-services</artifactId>
 		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
 	<dependency>
-		<groupId>org.hdiv</groupId>
+		<groupId>com.ejie.hdiv</groupId>
 		<artifactId>hdiv-spring-mvc</artifactId>
 		<version>${com.ejie.hdiv.ce.version}</version>
 	</dependency>
@@ -85,7 +85,7 @@ Añadir el listener y el filtro de Hdiv en el `web.xml`. El filtro debe ser el p
 ```xml
 <!-- Hdiv Init Listener -->
 <listener>
-	<listener-class>org.hdiv.listener.InitListener</listener-class>
+	<listener-class>com.ejie.hdiv.listener.InitListener</listener-class>
 </listener>
 <!-- Hdiv Validator Filter -->
 <filter>
@@ -670,7 +670,7 @@ Para la subida de ficheros, hay que definir en el `mvc-config.xml` el siguiente 
 
 ```xml
 <!-- Permite la subida de ficheros -->
-<bean id="multipartResolver" class="org.hdiv.web.multipart.HdivCommonsMultipartResolver" />
+<bean id="multipartResolver" class="com.ejie.hdiv.web.multipart.HdivCommonsMultipartResolver" />
 ```
 
 # 6 Modificación de respuesta

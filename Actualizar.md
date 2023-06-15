@@ -51,8 +51,17 @@ StringBuilder sbRemoveMultipleSQL = sbSQL.append(TableManager.getSelectMultipleQ
 ```
 
 ##### Cambios de Hdiv
+Comprobar que los cambios descritos en el documento de [migración Hdiv EE a Hdiv CE](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Migraci%C3%B3n-Hdiv-EE-a-Hdiv-CE) están aplicados
 
-A pesar de que la mayoría de cambios descritos en el documento de [migración Hdiv EE a Hdiv CE](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Migraci%C3%B3n-Hdiv-EE-a-Hdiv-CE) deberían de estar aplicados desde la versión 5.2.0, cabe mencionar que hay algunos nuevos, entre ellos el más importante es el del cambio en la paquetería de las librerías.
+Cambio en la paquetería de las librerías 
+``` java
+// Reemplazar la paquetería en todos los archivos que la usen (.java, .xml, etc.)).
+// Anterior
+package org.hdiv
+
+// Nuevo
+package com.ejie.hdiv
+```
 
 ### v5.2.0 (5-abril-2023)
 
