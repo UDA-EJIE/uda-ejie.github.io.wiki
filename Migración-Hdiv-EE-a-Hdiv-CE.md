@@ -177,7 +177,7 @@ También es importante destacar que además de los cambios aquí mencionados, es
 	</dependency>
 	```
 	
-	* Añadir `spring-hateoas` como dependencia:
+	* Añadir `spring-hateoas` como dependencia. Es muy importante que sea previamente a la declaración de las dependencias de `Spring Security` y como la última del grupo de `Spring Framework`:
 	```xml
 	<dependency>
 		<groupId>org.springframework.hateoas</groupId>
