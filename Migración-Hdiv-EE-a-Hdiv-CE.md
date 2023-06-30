@@ -459,7 +459,16 @@ También es importante destacar que además de los cambios aquí mencionados, es
 	@UDALink(name = "clipboardReport")
 	```
 
-- Eliminar en `logback.xml` el logger **com.hdivsecurity** porque ya no es necesario:
+- Para la correcta recopilación de las trazas, es necesario revisar en `logback.xml` un par de loggers:
+
+	Renombrar el logger **org.hdiv** a **com.ejie.hdiv** porque se ha realizado un cambio de paquetería:
+	```xml
+	<logger name="com.ejie.hdiv" level="${log.level.udaTrazas}">
+		<appender-ref ref="salidaHdivAppender"/>
+	</logger>
+	```
+
+	Eliminar el logger **com.hdivsecurity** porque ya no es necesario:
 	```xml
 	<logger name="com.hdivsecurity" level="${log.level.udaTrazas}">
 		<appender-ref ref="salidaHdivAppender"/>
