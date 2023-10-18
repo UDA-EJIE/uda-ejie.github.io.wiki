@@ -60,8 +60,8 @@ Con el objeto de dividir la complejidad de la arquitectura en módulos más mane
 |jQuery          |3.6.0        |Vista y Ajax |Presentación|
 |jQueryUI        |1.13.1       |Vista y Ajax |Presentación|
 |Handlebars      |4.7.7        |Plantillado  |Presentación|
-|Jasmine         |3.5.0        |Testing      |Presentación|
-|Karma           |4.4.1        |Testing      |Presentación|
+|Jasmine         |5.1.0        |Testing      |Presentación|
+|Karma           |6.4.2        |Testing      |Presentación|
 |Tiles           |3.0.8        |Plantillado  |Presentación|
 |Jackson         |2.7.9.5      |Serialización|Presentación|
 |Spring MVC      |4.3.22       |Control      |Presentación|
