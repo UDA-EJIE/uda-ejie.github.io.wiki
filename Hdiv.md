@@ -39,8 +39,8 @@ La carga de la librería se realiza mediante la configuración en el fichero de 
 ```xml
 <properties>
 	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	<com.ejie.x38.version>5.3.0-RELEASE</com.ejie.x38.version>
-	<com.ejie.hdiv.ce.version>5.0.0-RELEASE</com.ejie.hdiv.ce.version>
+	<com.ejie.x38.version>5.4.0-RELEASE</com.ejie.x38.version>
+	<com.ejie.hdiv.ce.version>5.1.0-RELEASE</com.ejie.hdiv.ce.version>
 	<org.springframework.version>4.3.22.RELEASE</org.springframework.version>
 	<org.springframework.security.version>4.2.11.RELEASE</org.springframework.security.version>
 	<org.logback.version>1.2.11</org.logback.version>
@@ -128,6 +128,10 @@ public class UDA4HdivConfig extends UDA4HdivConfigurerAdapter {
 	protected String getErrorPage() {
 		return "/error";
 	}
+	
+	@Override
+	public void customConfigure(final SecurityConfigBuilder builder) {
+	}
 
 	@Override
 	public void addCustomExclusions(final ExclusionRegistry registry) {
@@ -191,6 +195,8 @@ Más adelante en el punto [Configuración](#5-configuración) se explicará con 
 En el método *getHomePage* se establecerá la URL por la que se accede a la aplicación.
 
 En *getLoginPage* se especifica la URL de la página de login.
+
+Cuando sea necesario ajustar la configuración interna puede hacerse mediante *customConfigure*.
 
 Para añadir exclusiones de validación se hará uso del método *addCustomExclusions*.
 
@@ -758,3 +764,25 @@ public Usuario add(Usuario usuario) {
 	return usuario;
 }
 ```
+
+# 9 Desactivación
+
+Es posible desactivar la protección de la librería, para ello, es necesario realizar los siguientes cambios:
+
+- Eliminar la clase de configuración **Uda4HdivConfig**.
+- Eliminar `Hdiv Init Listener` y `Hdiv Validator Filter` del **web.xml**.
+- Sustituir bean `com.ejie.x38.hdiv.config.WebConfig` por `com.ejie.x38.control.exception.MvcExceptionResolverConfig` en el **mvc-config.xml**.
+- Sustituir clase del bean *customSerializer* por `com.ejie.x38.serialization.CustomNidSerializer`.
+- Sustituir clase del bean *secureSerializerModule* por `com.ejie.x38.hdiv.serialization.EjieNidModule`.
+- En **jackson-config.xml** añadir dentro del bean *udaMappingJackson2HttpMessageConverter* la propiedad *extraModules* con una lista que contenga la referencia al bean *secureSerializerModule*:
+    ```xml
+    <bean id="udaMappingJackson2HttpMessageConverter" class="com.ejie.x38.serialization.UdaMappingJackson2HttpMessageConverter">
+    	<property name="supportedMediaTypes" ref="jacksonSupportedMediaTypes" />
+    	<property name="udaModule" ref="udaModule" />
+    	<property name="extraModules" >
+    		<list>
+    			<ref bean="secureSerializerModule" />
+    		</list>
+    	</property>
+    </bean>
+    ```

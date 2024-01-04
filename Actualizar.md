@@ -13,6 +13,103 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 ***
 
+### v5.4.0 (04-enero-2024)
+
+Para actualizar una aplicación UDA a la versión v5.4.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.4.0/rup-v5.4.0.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v5.4.0 de UDA mediante el [plugin de generación de código](https://github.com/UDA-EJIE/udaPlugin/releases/download/v5.4.0/udaPlugin_5.4.0_generic.zip), [se deberá actualizar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.4.0/templates-v5.4.0.zip) que correspondan a la versión. Es importante no marcar la casilla que dice "Contact all update sites during install to find required software" porque actualizará paquetes de Eclipse IDE a versiones no compatibles con la JDK 1.8.
+
+#### Actualizar la versión de x38 y Hdiv
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.4.0) además de la de [Hdiv](https://github.com/UDA-EJIE/udaHdiv/releases/tag/v5.1.0):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>5.4.0-RELEASE</com.ejie.x38.version>
+	<com.ejie.hdiv.ce.version>5.1.0-RELEASE</com.ejie.hdiv.ce.version>
+</properties>
+```
+
+#### Aplicación
+
+##### Cambiar paquetería del bean secureSerializerModule
+
+En la configuración de jackson, concretamente en `jackson-config.xml` se debe sustituir la paquetería del bean indicado por la siguiente:
+
+```xml
+<!-- Serializador utilizado por Hdiv  -->
+<bean id="secureSerializerModule" class="com.ejie.x38.hdiv.serialization.EjieSecureModule" />
+```
+
+##### Implementar un método nuevo en la clase de configuración UDA4HdivConfig
+
+El método permite ajustar configuraciones internas de Hdiv:
+
+```java
+@Override
+public void customConfigure(final SecurityConfigBuilder builder) {
+}
+```
+
+##### Cambios en el mock de XLNetS
+
+Ha dejado de usarse el componente rup_combo en favor de rup_select, y como para ello ha sido necesario ajustar las claves de los valores que devuelve el mock, ahora solo es compatible con rup_select.
+
+El cambio mínimo a realizar es sencillo, se trata de sustituir el siguiente pedazo de código:
+```js
+//Se Crea el combo de seleccion
+$('#userCombo').rup_combo({
+	source : USERNAMES,
+	width: 250,
+	selected: 'udaAnonymousUser',
+	select: function(event, object){
+		$('#selectedUserName').html(object.value);	
+	}
+});
+```
+
+Por este otro:
+```js
+// Crea el select de seleccion.
+$('#userCombo').rup_select({
+	data: USERNAMES,
+	allowClear: false,
+	selected: 'udaAnonymousUser'
+});
+```
+
+Aunque en realidad la mejor forma de poner al día la pantalla del mock es realizando todos los cambios del commit [Poner al día el mock](https://github.com/UDA-EJIE/udaDemoApp/commit/607d8c7939b67199b8b836cd4f0dae85e225be77).
+
+##### Incluir un formulario para el seeker
+
+El seeker de la tabla (buscador) fallaba porque necesitaba disponer de un formulario, por ese motivo, es necesario incluirlo en la JSP que contenga la tabla siempre y cuando se use este módulo de la tabla. Por ejemplo:
+
+```jsp
+<!-- Formulario necesario para garantizar el correcto funcionamiento del seeker con Hdiv -->
+<spring:url value="/table/search" var="seekerURL"/>
+<form:form modelAttribute="usuario" id="example_seeker_form" class="d-none" action="${seekerURL}" method="POST">
+	<form:input path="nombre" id="nombre_example_seeker_form" />
+	<form:input path="apellido1" id="apellido1_example_seeker_form" />
+	<form:input path="apellido2" id="apellido2_example_seeker_form" />
+	<form:input path="fechaAlta" id="fechaAlta_example_seeker_form" />
+	<form:input path="fechaBaja" id="fechaBaja_example_seeker_form" />
+	<form:radiobutton path="ejie" value="0"/>
+	<form:radiobutton path="ejie" value="1"/>
+	<form:select path="rol" id="rol_example_seeker_form" />
+</form:form>
+```
+
+##### Cambios de Hdiv
+
+Ahora existe la posibilidad de desactivar Hdiv sin que esto conlleve problemas en la aplicación. El documento [Hdiv](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Hdiv#9-desactivación) menciona los pasos a seguir para su desactivación.
+
 ### v5.3.0 (24-mayo-2023)
 
 Para actualizar una aplicación UDA a la versión v5.3.0 se deben realizar las siguientes modificaciones.
