@@ -10,7 +10,7 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
 ***
 ### v4.5.1 (28-febrero-2024)
 
-Para actualizar una aplicación UDA a la versión v4.5.0 se deben realizar las siguientes modificaciones.
+Para actualizar una aplicación UDA a la versión v4.5.1 se deben realizar las siguientes modificaciones.
 
 #### Actualizar la versión de x38
 
