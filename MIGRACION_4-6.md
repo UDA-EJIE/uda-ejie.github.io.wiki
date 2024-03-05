@@ -542,3 +542,17 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	Es importante mencionar que el componente únicamente puede ser inicializado sobre un elemento ```<select>```.
 	
 	Para el resto de dudas, consultar tanto la [guía de uso](https://github.com/UDA-EJIE/udaRUP/blob/feat-6.0.0/doc/guides/rup.select.md) como la [API](https://github.com/UDA-EJIE/udaRUP/blob/feat-6.0.0/doc/api/rup.select.md) del componente.
+
+## Información importante sobre la migración a WebLogic 14
+
+Existe otra forma de llevar a cabo la migración de servidor sin tener que actualizar necesariamente a UDA 6, ahora bien, no es posible garantizar que todo funcione correctamente porque por ejemplo, Spring 4, **no es compatible con la JDK 11**. 
+
+De optar por este camino, es necesario llevar a cabo los siguientes cambios:
+- cambiar la anotación ```@Resource``` por ```@Autowired``` en el método ```setDataSource``` de todos los *DAOImpl*.
+- incluir el descriptor ```cdi-descriptor``` que es necesario por WLS 12 y 14 en *weblogic-application.xml* (**solo en caso de venir de WLS 11**):
+	```xml
+	<wls:cdi-descriptor>
+		<wls:implicit-bean-discovery-enabled>false</wls:implicit-bean-discovery-enabled>
+		<wls:policy>Disabled</wls:policy>
+	</wls:cdi-descriptor>
+	```

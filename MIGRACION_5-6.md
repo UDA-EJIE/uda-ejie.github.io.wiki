@@ -659,3 +659,17 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	
 39. #### Resto de cambios por eliminación de Hdiv
 	En su momento, se publicó la guía llamada [Hdiv](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Hdiv) con todos los cambios que suponía Hdiv, por lo tanto, la mejor forma de revertirlos es siguiendo la guía a la inversa.
+
+## Información importante sobre la migración a WebLogic 14
+
+Existe otra forma de llevar a cabo la migración de servidor sin tener que actualizar necesariamente a UDA 6, ahora bien, no es posible garantizar que todo funcione correctamente porque por ejemplo, Spring 4, **no es compatible con la JDK 11**. 
+
+De optar por este camino, es necesario llevar a cabo los siguientes cambios:
+- cambiar la anotación ```@Resource``` por ```@Autowired``` en el método ```setDataSource``` de todos los *DAOImpl*.
+- incluir el descriptor ```cdi-descriptor``` que es necesario por WLS 12 y 14 en *weblogic-application.xml* (**solo en caso de venir de WLS 11**):
+	```xml
+	<wls:cdi-descriptor>
+		<wls:implicit-bean-discovery-enabled>false</wls:implicit-bean-discovery-enabled>
+		<wls:policy>Disabled</wls:policy>
+	</wls:cdi-descriptor>
+	```
