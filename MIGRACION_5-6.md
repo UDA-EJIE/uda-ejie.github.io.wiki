@@ -360,14 +360,13 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	}
 	```
 	
-12. #### Eliminar Pagination y Jerarquía
+12. #### Migrar Pagination y Jerarquía
 	En caso de hacer uso de estas clases, deben de ser migradas tal y como se listan a continuación:
-	- *Pagination*                 -> *TableRequestDto*
-	- *PaginationManager*          -> *TableManager*
-	- *PaginationManagerJerarquia* -> *TableManagerJerarquia*
-	- *JerarquiaDto*               -> *TableJerarquiaDto*
-	
-	Por último, mencionar que la clase ```PaginationManagerJerarquiaGrid``` también ha sido eliminada.
+	- *Pagination*                     -> *TableRequestDto*
+	- *PaginationManager*              -> *TableManager*
+	- *PaginationManagerJerarquia*     -> *TableManagerJerarquia*
+	- *PaginationManagerJerarquiaGrid* -> *TableManagerJerarquiaGrid*
+	- *JerarquiaDto*                   -> *TableJerarquiaDto*
 	
 13. #### Cambios en modelos genéricos	
 	Las siguientes clases han sido eliminadas y en su lugar debería usarse ```SelectGeneric```:

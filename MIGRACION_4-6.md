@@ -322,14 +322,13 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	- *JQGridDto*         -> *TableDto*
 	- *JQGridManager*     -> *TableManager*
 	
-13. #### Eliminar Pagination y Jerarquía
+13. #### Migrar Pagination y Jerarquía
 	En caso de hacer uso de estas clases, deben de ser migradas tal y como se listan a continuación:
-	- *Pagination*                 -> *TableRequestDto*
-	- *PaginationManager*          -> *TableManager*
-	- *PaginationManagerJerarquia* -> *TableManagerJerarquia*
-	- *JerarquiaDto*               -> *TableJerarquiaDto*
-	
-	Por último, mencionar que la clase ```PaginationManagerJerarquiaGrid``` también ha sido eliminada.
+	- *Pagination*                     -> *TableRequestDto*
+	- *PaginationManager*              -> *TableManager*
+	- *PaginationManagerJerarquia*     -> *TableManagerJerarquia*
+	- *PaginationManagerJerarquiaGrid* -> *TableManagerJerarquiaGrid*
+	- *JerarquiaDto*                   -> *TableJerarquiaDto*
 	
 14. #### Cambios en SelectGenericPOJO
 	La entidad ha sido renombrada y ahora se llama ```SelectGeneric```. También se ha cambiado su paquetería de ```com.ejie.x38.dto``` a ```com.ejie.x38.generic.model```.
