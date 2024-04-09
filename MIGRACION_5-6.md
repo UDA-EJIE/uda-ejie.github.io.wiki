@@ -269,7 +269,7 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	
 	Finalmente, eliminar la propiedad de Hdiv:
 	```xml
-	<com.ejie.hdiv.ce.version>5.4.0-RELEASE</com.ejie.hdiv.ce.version>
+	<com.ejie.hdiv.ce.version>5.1.0-RELEASE</com.ejie.hdiv.ce.version>
 	```
 	
 4. #### Ajustar facets
