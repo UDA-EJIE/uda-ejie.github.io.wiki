@@ -13,6 +13,29 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 ***
 
+### v5.4.1 (09-abril-2024)
+
+Para actualizar una aplicación UDA a la versión v5.4.1 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.4.1/rup-v5.4.1.zip).
+
+#### Templates
+
+Para generar código correspondiente a la versión v5.4.1 de UDA bastará con actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.4.1/templates-v5.4.1.zip) puesto que el plugin no ha recibido cambios.
+
+#### Actualizar la versión de x38
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.4.1):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>5.4.1-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
 ### v5.4.0 (04-enero-2024)
 
 Para actualizar una aplicación UDA a la versión v5.4.0 se deben realizar las siguientes modificaciones.
