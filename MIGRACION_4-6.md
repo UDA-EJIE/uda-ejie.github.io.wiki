@@ -311,16 +311,18 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	}
 	```
 	
-12. #### Eliminar jqGrid
+12. #### Sustituir jqGrid por table
 	Realizar una búsqueda global y eliminar toda referencia a ```jqGrid``` que se encuentre porque en esta versión de UDA ha sido eliminado por completo.
 	
 	En su lugar se debe utilizar el componente [rup_table](https://github.com/UDA-EJIE/udaRUP/blob/feat-6.0.0/doc/guides/rup.table.md) que está basado en [DataTables](https://datatables.net/).
 	
 	A continuación, la lista de clases a migrar:
-	- *JQGridRequestDto*  -> *TableRequestDto*
-	- *JQGridResponseDto* -> *TableResponseDto*
-	- *JQGridDto*         -> *TableDto*
-	- *JQGridManager*     -> *TableManager*
+	- *JQGridDto*                  -> *TableDto*
+	- *JQGridManager*              -> *TableManager*
+	- *JQGridManagerJerarquia*     -> *TableManagerJerarquia*
+	- *JQGridManagerJerarquiaGrid* -> *TableManagerJerarquiaGrid*
+	- *JQGridRequestDto*           -> *TableRequestDto*
+	- *JQGridResponseDto*          -> *TableResponseDto*
 	
 13. #### Migrar Pagination y Jerarquía
 	En caso de hacer uso de estas clases, deben de ser migradas tal y como se listan a continuación:
