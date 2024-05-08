@@ -581,22 +581,36 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	
 	Para el resto de dudas, consultar tanto la [guía de uso](https://github.com/UDA-EJIE/udaRUP/blob/feat-6.0.0/doc/guides/rup.select.md) como la [API](https://github.com/UDA-EJIE/udaRUP/blob/feat-6.0.0/doc/api/rup.select.md) del componente.
 	
-23. #### Eliminar clase de configuración UDA4HdivConfig
+23. #### Adaptar el uso del multi filtro en rup_list y rup_table
+	Hasta ahora usaba el componente rup_autocomplete, pero como ha sido eliminado, en su lugar se usará el rup_select.
+	
+	Por ese motivo, en la JSP que contiene el formulario del multi filtro, el input sobre el que se inicializa el componente hay que sustituirlo por un select, de lo contrario, el componente fallará al inicializarse.
+	
+	Además de esto, se han renombrado los campos de la entidad ```Filter``` en x38 para alinearse con la nomenclatura que usa el componente rup_select, por lo tanto, es necesario renombrar los siguientes campos:
+	- *filterId*       -> *id*
+	- *filterName*     -> *text*
+	- *filterDefault*  -> *active*
+	- *filterSelector* -> *selector*
+	- *filterUser*     -> *user*
+	- *filterValue*    -> *data*
+	- *filterFeedback* -> *feedback*
+	
+24. #### Eliminar clase de configuración UDA4HdivConfig
 	Al dejar de usar Hdiv, su clase de configuración es innecesaria.
 	
-24. #### Eliminar init listener y validator filter
+25. #### Eliminar init listener y validator filter
 	Ya no son necesarios y deben de ser eliminados de ```web.xml``` ubicado en ```xxxAppWar\WebContent\WEB-INF\web.xml```.
 	
-25. #### Eliminar secureSerializerModule
+26. #### Eliminar secureSerializerModule
 	Es innecesario y debe ser eliminado de ```jackson-config.xml``` ubicado en ```xxxAppWar\WebContent\WEB-INF\spring\jackson-config.xml```.
 	
-26. #### Cambiar bean que gestiona las excepciones propagadas en los controladores
+27. #### Cambiar bean que gestiona las excepciones propagadas en los controladores
 	En ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml``` sustituir el bean ```com.ejie.x38.hdiv.config.WebConfig``` por ```com.ejie.x38.control.exception.MvcExceptionResolverConfig```.
 	
-27. #### Cambiar bean que gestiona la subida de ficheros
+28. #### Cambiar bean que gestiona la subida de ficheros
 	En ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml``` sustituir el bean con identificador **multipartResolver** con clase ```com.ejie.hdiv.web.multipart.HdivCommonsMultipartResolver``` por ```com.ejie.x38.util.UdaMultipartResolver```.
 	
-28. #### Cambiar TLD de formularios
+29. #### Cambiar TLD de formularios
 	En las versiones 5, UDA necesitó un TLD de formularios de Spring propio, pero en UDA 6, como no hay Hdiv, no es necesario y debe volver a usarse el que provee Spring.
 	
 	Para ello, en todas las JSPs que contengan el siguiente taglib:
@@ -611,7 +625,7 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	
 	Además de esto, se debe eliminar **x38-form.tld** que está ubicado en ```xxxAppWar\WebContent\WEB-INF\tld\x38-form.tld``` y en esa misma ruta incluir [**spring-form.tld**](https://github.com/UDA-EJIE/udaTemplates/blob/master/templates/war/WebContent/WEB-INF/tld/spring-form.tld).
 	
-29. #### Ajustar valor de campos hidden en formularios
+30. #### Ajustar valor de campos hidden en formularios
 	Con Hdiv, un caso muy habitual a la hora de definir el valor de un campo de tipo ```hidden``` era haciéndolo de la siguiente forma:
 	```jsp
 	<form:hidden path="code" value="${pkValue.id}" id="code_detailForm_tableComarca" />
@@ -622,7 +636,7 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	<form:hidden path="code" value="${pkValue}" id="code_detailForm_tableComarca" />
 	```
 	
-30. #### Formularios dinámicos
+31. #### Formularios dinámicos
 	Tras la marcha de Hdiv, ya no es necesario usar siempre los formularios de forma dinámica, es decir, en base a lo que se vaya a hacer, realizar una petición al servidor para obtener el formulario.
 	
 	Por este mismo motivo, el valor por defecto de la propiedad ```enableDynamicForms``` del componente rup_table pasa a ser ```false```. Esto significa que si se desea seguir usando esta funcionalidad, ha de ser activada en las propiedades de la tabla a inicializar:
@@ -632,31 +646,31 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	});
 	```
 	
-31. #### La propiedad NID de las entidades deja de existir
+32. #### La propiedad NID de las entidades deja de existir
 	Al ser específico de Hdiv y no teniendo ya identificadores cifrados, no es necesario mantener esta propiedad llamada **natural identifier** puesto que el identificador a usar ya lo va a ser.
 	
-32. #### Dejar de serializar la entidad SelectGeneric de x38
+33. #### Dejar de serializar la entidad SelectGeneric de x38
 	Para que los rup_select funcionen correctamente, se debe eliminar el ```entry``` del mapa dentro del bean ```udaModule``` que se encuentra en ```jackson-config.xml```.
 	
-33. #### Dejar de implementar SecureIdContainer y SecureIdentifiable en las entidades
+34. #### Dejar de implementar SecureIdContainer y SecureIdentifiable en las entidades
 	Eran interfaces necesarias por Hdiv para poder conocer los identificadores de las entidades y así poder cifrarlos.
 	
-34. #### Dejar de usar Resource y ResourceUtils
+35. #### Dejar de usar Resource y ResourceUtils
 	Hdiv requería crear Resources de entidades, pero al no estar presente Hdiv, ya no es necesario seguir haciéndolo.
 	
-35. #### Reemplazar TableResourceResponseDto
+36. #### Reemplazar TableResourceResponseDto
 	Como ya no se necesitan usar Resources, se debe de usar en su lugar la clase ```TableResponseDto```.
 	
-36. #### Dejar de usar IdentifiableModelWrapper
+37. #### Dejar de usar IdentifiableModelWrapper
 	Sería innecesario seguir usándolo porque los identificadores ya no van a estar cifrados.
 	
-37. #### Eliminar anotaciones @UDALink, @UDALinkAllower y @TrustAssertion
+38. #### Eliminar anotaciones @UDALink, @UDALinkAllower y @TrustAssertion
 	Una vez más, algo específico de Hdiv que ya no es necesario.
 	
-38. #### Eliminar anotación @Override de los métodos getId()
+39. #### Eliminar anotación @Override de los métodos getId()
 	En las entidades que implementaban SecureIdentifiable era necesario utilizar la anotación, pero al dejar de implementarlo, ya no es necesario.
 	
-39. #### Resto de cambios por eliminación de Hdiv
+40. #### Resto de cambios por eliminación de Hdiv
 	En su momento, se publicó la guía llamada [Hdiv](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Hdiv) con todos los cambios que suponía Hdiv, por lo tanto, la mejor forma de revertirlos es siguiendo la guía a la inversa.
 
 ## Información importante sobre la migración a WebLogic 14

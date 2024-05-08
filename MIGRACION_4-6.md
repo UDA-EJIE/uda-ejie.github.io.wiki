@@ -543,6 +543,20 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	Es importante mencionar que el componente únicamente puede ser inicializado sobre un elemento ```<select>```.
 	
 	Para el resto de dudas, consultar tanto la [guía de uso](https://github.com/UDA-EJIE/udaRUP/blob/feat-6.0.0/doc/guides/rup.select.md) como la [API](https://github.com/UDA-EJIE/udaRUP/blob/feat-6.0.0/doc/api/rup.select.md) del componente.
+	
+24. #### Adaptar el uso del multi filtro en rup_list y rup_table
+	Hasta ahora usaba el componente rup_autocomplete, pero como ha sido eliminado, en su lugar se usará el rup_select.
+	
+	Por ese motivo, en la JSP que contiene el formulario del multi filtro, el input sobre el que se inicializa el componente hay que sustituirlo por un select, de lo contrario, el componente fallará al inicializarse.
+	
+	Además de esto, se han renombrado los campos de la entidad ```Filter``` en x38 para alinearse con la nomenclatura que usa el componente rup_select, por lo tanto, es necesario renombrar los siguientes campos:
+	- *filterId*       -> *id*
+	- *filterName*     -> *text*
+	- *filterDefault*  -> *active*
+	- *filterSelector* -> *selector*
+	- *filterUser*     -> *user*
+	- *filterValue*    -> *data*
+	- *filterFeedback* -> *feedback*
 
 ## Información importante sobre la migración a WebLogic 14
 
