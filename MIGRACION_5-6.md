@@ -545,6 +545,7 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 	- Long(long)
 	- Float(float)
 	- Double(double)
+	- Integer(integer)
 	
 	En su lugar, se debe usar ```valueOf```. Un ejemplo del antes y del después:
 	```java
