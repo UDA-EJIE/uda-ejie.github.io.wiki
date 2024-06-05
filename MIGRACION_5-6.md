@@ -88,6 +88,14 @@ En el presente documento se van a detallar los pasos a seguir para realizar la a
 			</exclusion>
 		</exclusions>
 	</dependency>
+
+	<!-- JSTL -->
+	<dependency>
+		<groupId>org.apache.taglibs</groupId>
+		<artifactId>taglibs-standard-impl</artifactId>
+		<version>1.2.5</version>
+		<scope>runtime</scope>
+	</dependency>
 	```
 	
 	Se deben eliminar algunas de las dependencias:
