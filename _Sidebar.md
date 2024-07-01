@@ -9,10 +9,10 @@
 </ul>
 </li>
 
-<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-5.x.x">Versiones</a>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-6.x.x">Versiones</a>
 <ul>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar">Instalar</a></li>
-<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-5.x.x">Actualizar</a></li>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-6.x.x">Actualizar</a></li>
 </ul>
 </li>
 
