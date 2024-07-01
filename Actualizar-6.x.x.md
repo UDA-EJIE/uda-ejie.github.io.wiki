@@ -8,7 +8,7 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
 
 ### v6.0.0 (01-julio-2024)
 
-La actualización de una aplicación UDA desde una versión 4.x.x a la nueva versión v6.0.0 se recoge de forma más detallada en el siguiente [documento](https://github.com/UDA-EJIE/udaRUP/blob/develop/doc/MIGRACION_4-5.md) y desde una versión 5.x.x en este otro [documento](https://github.com/UDA-EJIE/udaRUP/blob/develop/doc/MIGRACION_5-6.md).
+La actualización de una aplicación UDA desde una versión 4.x.x a la nueva versión v6.0.0 se recoge de forma más detallada en el siguiente [documento](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/MIGRACION_4-5.md) y desde una versión 5.x.x en este otro [documento](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/MIGRACION_5-6.md).
 
 Siempre es recomendable actualizar lo siguiente:
 * el entorno de desarrollo.
