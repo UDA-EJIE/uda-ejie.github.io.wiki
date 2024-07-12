@@ -22,7 +22,7 @@ Una vez instalados todos estos elementos se deberá descomprimir el fichero [Ecl
   - Acceder a *"Web > JSP Files"* y seleccionar el encoding **"ISO 10646/Unicode(UTF-8)"**
   - Acceder a *"XML > XML Files"* y seleccionar el encoding **"ISO 10646/Unicode(UTF-8)"**
   - Acceder a *"General > Editors > File Associations"* y activar como editores por defecto (pulsando el botón **"Default"**) para los ficheros **".jsp > JSP Editor"**
-  - Acceder a *"Java > Build path > User Libraries"* e importar el fichero [**UDAWLS14Classpath.userlibraries**](https://drive.google.com/file/d/1rY3AeZxN8jT0K42P12E3GH68QfFrGFwX/view?usp=sharing) suministrado
+  - Acceder a *"Java > Build path > User Libraries"* e importar el fichero [**UDAWLS14Classpath.userlibraries**](https://drive.google.com/file/d/10_SSPKTRC_9_A2WRa--XQy3l3GaPziVd/view) suministrado
 
 También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento [**"Instalacion\_PC\_local\_WLS14\_proveedores.pdf"**](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS14_proveedores.v1.1.1.pdf).
 
