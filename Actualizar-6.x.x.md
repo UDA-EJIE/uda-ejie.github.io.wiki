@@ -8,6 +8,15 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
 
 ### v6.0.0 (01-julio-2024)
 
+Esta versión trae consigo varias mejoras y cambios que han visto ser necesarios durante las últimas versiones:
+* Spring y Spring Security han sido actualizados a la versión 5, volviendo a contar con soporte de forma oficial
+* Soporte para WebLogic 14
+* Compatibilidad con Tomcat 9
+* Soporte de JDK 11
+* Soporte de aplicaciones mavenizadas
+* Nuevo plugin
+* Posibilidad de usar cualquier IDE que soporte WebLogic 14, aunque oficialmente el soporte y las guías son para Eclipse
+
 La actualización de una aplicación UDA desde una versión 4.x.x a la nueva versión v6.0.0 se recoge de forma más detallada en el siguiente [documento](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/MIGRACION_4-6) y desde una versión 5.x.x en este otro [documento](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/MIGRACION_5-6).
 
 Siempre es recomendable actualizar lo siguiente:
