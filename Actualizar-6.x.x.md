@@ -14,7 +14,7 @@ Esta versión trae consigo varias mejoras y cambios que han visto ser necesarios
 * Compatibilidad con Tomcat 9
 * Soporte de JDK 11
 * Soporte de aplicaciones mavenizadas
-* Nuevo plugin
+* [Nuevo plugin](https://github.com/UDA-EJIE/udaPlugin/blob/develop-6.x/doc/Gu%C3%ADa%20del%20asistente%20de%20generaci%C3%B3n%20de%20c%C3%B3digo%20de%20UDA.pdf)
 * Posibilidad de usar cualquier IDE que soporte WebLogic 14, aunque oficialmente el soporte y las guías son para Eclipse
 
 La actualización de una aplicación UDA desde una versión 4.x.x a la nueva versión v6.0.0 se recoge de forma más detallada en el siguiente [documento](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/MIGRACION_4-6) y desde una versión 5.x.x en este otro [documento](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/MIGRACION_5-6).
