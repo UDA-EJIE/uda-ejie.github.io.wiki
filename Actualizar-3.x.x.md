@@ -34,7 +34,7 @@ También se podrá definir a dónde redireccionar mediante `xhr.unauthorizedPage
    - Definido a *referer*, redireccionará al origen desde el que se realizó la petición que falló.
    - Definido a una URL, redireccionará siempre a esa URL.
 
-Para que se puedan detectar los errores de autenticación y así redireccionar, es necesario añadir el siguiente evento en el `_layoutLoader.js`:
+Para que se puedan detectar los errores de autenticación y así redireccionar, es necesario añadir el siguiente controlador del evento `ajaxError` en el `_layoutLoader.js`:
 
 ```js
 $(document).ajaxError(function(event, jqXHR, ajaxSettings, thrownError) {
