@@ -7,8 +7,44 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 Si lo que buscas es información sobre como mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar).
   
 ***
-### v3.8.0 (23-Enero-2023)
 
+### v3.9.0 (12-noviembre-2024)
+
+Para actualizar una aplicación UDA a la versión v3.9.0 se deben realizar las siguientes modificaciones.
+
+#### Actualizar la versión de x38
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v3.9.0):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>3.9.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+##### Redirección configurable en error de autenticación
+
+Permite configurar en las propiedades de la aplicación si se desea redireccionar cuando una petición XHR falla por no disponer de credenciales válidas. La propiedad necesaria para definirlo es `xhr.redirectOnError` y admite valores booleanos.
+
+También se podrá definir a dónde redireccionar mediante `xhr.unauthorizedPage`, habiendo tres opciones de configuración disponibles:
+   - Si no se define, redireccionará al endpoint que está securizado.
+   - Definido a *referer*, redireccionará al origen desde el que se realizó la petición que falló.
+   - Definido a una URL, redireccionará siempre a esa URL.
+
+Para que se puedan detectar los errores de autenticación y así redireccionar, es necesario añadir el siguiente evento en el `_layoutLoader.js`:
+
+```js
+$(document).ajaxError(function(event, jqXHR, ajaxSettings, thrownError) {
+	if (jqXHR.status === 401 || jqXHR.status === 403) {
+		window.location.href = jqXHR.getResponseHeader("LOCATION");
+	}
+});
+```
+
+### v3.8.0 (23-Enero-2023)
 
 #### Actualizar la versión de x38:
 

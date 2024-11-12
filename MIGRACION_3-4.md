@@ -4,7 +4,7 @@
 
 En el presente documento se van a detallar los pasos a seguir para realizar la actualización de una aplicación UDA a la versión v4.0.0.
 > 
-**Antes de aplicar los pasos del documento se debe de actualizar la aplicación a la última de la rama v3.7.x.**
+**Antes de aplicar los pasos del documento se debe de actualizar la aplicación a la última de la rama v3.9.x.**
 
 1. #### Componentes RUP
     Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup-v4.0.0.zip](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.0.0/rup-v4.0.0.zip).
