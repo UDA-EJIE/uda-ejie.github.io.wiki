@@ -31,7 +31,7 @@ Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE
 
 #### Aplicación
 
-#### Actualizar las versiones de Spring y Spring Security
+##### Actualizar las versiones de Spring y Spring Security
 
 * Actualizar fichero ```xxxEar\pom.xml```
 ```xml
@@ -41,7 +41,7 @@ Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE
 </properties>
 ```
 
-#### Eliminar el envío de trazas y métricas a BIG-DATA
+##### Eliminar el envío de trazas y métricas a BIG-DATA
 
 * Eliminar del fichero ```xxxEar\pom.xml```
 ```xml
