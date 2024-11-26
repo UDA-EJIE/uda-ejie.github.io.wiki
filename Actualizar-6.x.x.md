@@ -41,7 +41,25 @@ Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE
 </properties>
 ```
 
+##### Corregir funcionamiento de exportación a ODS en la tabla
+
+Cuando la aplicación se despliega en WebLogic 12 o 14, pueden ocurrir errores a la hora de exportar datos de la tabla a un archivo ODS. Para solucionarlo, es necesario incluir en el classpath del servidor las librerías **xalan** y **xercesImpl**.
+
+Para ello, se debe incluir la siguiente asignación en el script de arranque ```startWebLogic``` presente en el dominio (las rutas son un mero ejemplo):
+* Windows:
+```cmd
+@REM ######### export values (PRE_CLASSPATH) #########
+set EXT_PRE_CLASSPATH=C:\aplic\n38\lib\xalan\xalan-j_2_7_2\xalan.jar;C:\aplic\n38\lib\xalan\xalan-j_2_7_2\xercesImpl.jar
+```
+* Linux:
+```sh
+# ######### export values (PRE_CLASSPATH) #########
+EXT_PRE_CLASSPATH="/aplic/n38/lib/xalan/xalan-j_2_7_2/xalan.jar;/aplic/n38/lib/xalan/xalan-j_2_7_2/xercesImpl.jar"
+```
+
 ##### Eliminar el envío de trazas y métricas a BIG-DATA
+
+En aquellas aplicaciones en las que el envío de trazas y métricas esté activo, es necesario llevar a cabo los siguientes pasos para eliminar el envío puesto que el servicio de métricas, pronto va a ser dado de baja por parte de EJIE y el envío de trazas a BIG-DATA tampoco tiene un futuro a largo plazo:
 
 * Eliminar del fichero ```xxxEar\pom.xml```
 ```xml
