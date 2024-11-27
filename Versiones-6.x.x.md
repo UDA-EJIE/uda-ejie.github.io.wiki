@@ -44,10 +44,10 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Actualizar documentación de los componentes
 
 ### Changelogs completos:
-**udaRup**: https://github.com/UDA-EJIE/udaRUP/compare/v6.0.0...v6.1.0
-**udaLib**: https://github.com/UDA-EJIE/udaLib/compare/v6.0.0...v6.1.0
-**udaPlugin**: https://github.com/UDA-EJIE/udaPlugin/compare/v6.0.0...v6.1.0
-**udaTemplates**: https://github.com/UDA-EJIE/udaTemplates/compare/v6.0.0...v6.1.0
+* **udaRup**: https://github.com/UDA-EJIE/udaRUP/compare/v6.0.0...v6.1.0
+* **udaLib**: https://github.com/UDA-EJIE/udaLib/compare/v6.0.0...v6.1.0
+* **udaPlugin**: https://github.com/UDA-EJIE/udaPlugin/compare/v6.0.0...v6.1.0
+* **udaTemplates**: https://github.com/UDA-EJIE/udaTemplates/compare/v6.0.0...v6.1.0
 
 # 6.0.0 (01-julio-2024)
 ***
