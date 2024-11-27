@@ -20,7 +20,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Revisar la gestión de los criterios de filtrado en la tabla
 * Revisar la propiedad ```blank``` de los rup_select
 
-## 🐛 Bug fixes
+## 🐛 Correcciones
 * Ajustes en el selector de opciones del mock
 * Corregir resolución de i18n en las migas de pan
 * Solución al uso de tablas sin filtro
