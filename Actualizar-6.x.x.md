@@ -31,6 +31,15 @@ Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE
 
 #### Aplicación
 
+##### Actualizar facet Dynamic Web Module
+
+La diferencia entre ```Dynamic Web Module``` **2.x** y **3.1** es significativa en términos de características, funcionalidades y facilidad de uso en el desarrollo de aplicaciones web Java. Estas mejoras responden a la evolución de las especificaciones de Java EE, con la versión **3.0** introduciendo varios cambios importantes que hacen el desarrollo de aplicaciones web más ágil y menos dependiente de configuraciones XML. La versión **3.1** se centra en la funcionalidad y eficiencia de las aplicaciones web.
+
+* Actualizar ficheros ```xxxAppWar\.settings\org.eclipse.wst.common.project.facet.core.xml``` y ```xxxStatics\.settings\org.eclipse.wst.common.project.facet.core.xml```
+```xml
+<installed facet="jst.web" version="3.1"/>
+```
+
 ##### Actualizar las versiones de Spring y Spring Security
 
 * Actualizar fichero ```xxxEar\pom.xml```
