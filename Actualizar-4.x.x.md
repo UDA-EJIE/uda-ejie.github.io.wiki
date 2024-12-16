@@ -8,9 +8,107 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
 
 **IMPORTANTE:** a partir de la versión 4.1.0 de UDA es necesario hacer uso de la función **initRupI18nPromise()** para cargar los recursos idiomáticos, se puede encontrar más información dentro de este documento en el [apartado de la versión 4.1.0](#v410-12-noviembre-2019).
 ***
+### v4.5.2 (16-diciembre-2024)
+
+Para actualizar una aplicación UDA a la versión v4.5.2 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.5.2/rup-v4.5.2.zip).
+
+#### Templates
+
+Para generar código correspondiente a la versión v4.5.2 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.2/templates-v4.5.2.zip) con las que corresponden a la versión.
+
+#### Actualizar la versión de x38
+
+Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v4.5.2) y seguir los siguientes pasos:
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>4.5.2-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+* Abre el build.xml del proyecto xxxEAR con el editor ant (botón derecho sobre el fichero, Open With>Ant Editor)
+
+* Ejecuta la tarea mavenRunDependencies (botón derecho sobre la tarea, Run As>Ant Build) actualizando las nuevas librerías xxxEAR\APP_INF\lib
+
+* Sobre el proyecto xxxEAR pulsa F5 (Refresh)
+
+* Borra versión o versiones anteriores, en caso de que permanezca alguna.
+
+#### Aplicación
+
+##### Corregir funcionamiento de exportación a ODS en la tabla
+
+Cuando la aplicación se despliega en WebLogic 12 o 14, pueden ocurrir errores a la hora de exportar datos de la tabla a un archivo ODS. Para solucionarlo, es necesario incluir en el classpath del servidor las librerías **xalan** y **xercesImpl**.
+
+Para ello, se debe incluir la siguiente asignación en el script de arranque ```startWebLogic``` presente en el dominio (las rutas son un mero ejemplo):
+* Windows:
+```cmd
+@REM ######### export values (PRE_CLASSPATH) #########
+set EXT_PRE_CLASSPATH=C:\aplic\n38\lib\xalan\xalan-j_2_7_2\xalan.jar;C:\aplic\n38\lib\xalan\xalan-j_2_7_2\xercesImpl.jar
+```
+* Linux:
+```sh
+# ######### export values (PRE_CLASSPATH) #########
+EXT_PRE_CLASSPATH="/aplic/n38/lib/xalan/xalan-j_2_7_2/xalan.jar;/aplic/n38/lib/xalan/xalan-j_2_7_2/xercesImpl.jar"
+```
+
+##### Eliminar el envío de trazas y métricas a BIG-DATA
+
+En aquellas aplicaciones en las que el envío de trazas y métricas esté activo, es necesario llevar a cabo los siguientes pasos para eliminar el envío puesto que el servicio de métricas, pronto va a ser dado de baja por parte de EJIE y el envío de trazas a BIG-DATA tampoco tiene un futuro a largo plazo:
+
+* Eliminar del fichero ```xxxEar\pom.xml```
+```xml
+<dependency>
+	<groupId>com.ejie</groupId>
+	<artifactId>w43ta</artifactId>
+	<version>2.4</version>
+</dependency>
+```
+
+* Eliminar del fichero ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml```
+```xml
+<!-- Audit  -->
+<bean id="auditController" class="com.ejie.x38.audit.AuditController" />
+```
+
+* Eliminar del fichero ```xxxConfig\xxx.properties``` todas las propiedades que contengan el prefijo ```momo```.
+
+##### Redirección configurable en error de autenticación
+
+Permite configurar en las propiedades de la aplicación si se desea redireccionar cuando una petición XHR falla por no disponer de credenciales válidas. La propiedad necesaria para definirlo es `xhr.redirectOnError` y admite valores booleanos.
+
+También se podrá definir a dónde redireccionar mediante `xhr.unauthorizedPage`, habiendo tres opciones de configuración disponibles:
+   - Si no se define, redireccionará al endpoint que está securizado.
+   - Definido a *referer*, redireccionará al origen desde el que se realizó la petición que falló.
+   - Definido a una URL, redireccionará siempre a esa URL.
+
+Para que se puedan detectar los errores de autenticación y así redireccionar, es necesario añadir el siguiente controlador del evento `ajaxError` en el `_layoutLoader.js`:
+
+```js
+$(document).on("ajaxError", function(event, jqXHR, ajaxSettings, thrownError) {
+	if (jqXHR.status === 401 || jqXHR.status === 403) {
+		window.location.href = jqXHR.getResponseHeader("LOCATION");
+	}
+});
+```
+
+***
 ### v4.5.1 (28-febrero-2024)
 
 Para actualizar una aplicación UDA a la versión v4.5.1 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.5.1/rup-v4.5.1.zip).
+
+#### Templates
+
+Para generar código correspondiente a la versión v4.5.1 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.1/templates-v4.5.1.zip) con las que corresponden a la versión.
 
 #### Actualizar la versión de x38
 
@@ -36,6 +134,14 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 
 Para actualizar una aplicación UDA a la versión v4.5.0 se deben realizar las siguientes modificaciones.
 
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.5.0/rup-v4.5.0.zip).
+
+#### Plugin y Templates
+
+Para generar código correspondiente a la versión v4.5.0 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.5.0/udaPlugin_v4.5.0_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.0/templates-v4.5.0.zip) que correspondan a la versión.
+
 #### Actualizar la versión de x38
 
 Para actualizar la librería habrá que descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v4.5.0) y seguir los siguientes pasos:
@@ -59,6 +165,10 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 ### v4.4.0 (23-enero-2023)
 
 Para actualizar una aplicación UDA a la versión v4.4.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.4.0/rup-v4.4.0.zip).
 
 #### Actualizar la versión de x38
 
@@ -89,7 +199,7 @@ Para actualizar una aplicación UDA a la versión v4.3.3 se deben realizar las s
 
 Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.3.3/rup-v4.3.3.zip).
 
-#### Plugin y Templates
+#### Templates
 
 Para generar código correspondiente a la versión v4.3.3 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.3/templates-v4.3.3.zip) con las que corresponden a la versión.
 
@@ -120,7 +230,7 @@ Para actualizar una aplicación UDA a la versión v4.3.2 se deben realizar las s
 
 Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.3.2/rup-v4.3.2.zip).
 
-#### Plugin y Templates
+#### Templates
 
 Para generar código correspondiente a la versión v4.3.2 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.2/templates-v4.3.2.zip) con las que corresponden a la versión.
 
