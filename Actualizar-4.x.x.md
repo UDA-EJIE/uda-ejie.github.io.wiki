@@ -7,7 +7,7 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar) o por el contrario, si lo que quieres es actualizar una aplicación con UDA 3.x.x, debes de consultar la wiki [Actualizar 3.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-3.x.x).
 
 **IMPORTANTE:** a partir de la versión 4.1.0 de UDA es necesario hacer uso de la función **initRupI18nPromise()** para cargar los recursos idiomáticos, se puede encontrar más información dentro de este documento en el [apartado de la versión 4.1.0](#v410-12-noviembre-2019).
-***
+
 ### v4.5.2 (16-diciembre-2024)
 
 Para actualizar una aplicación UDA a la versión v4.5.2 se deben realizar las siguientes modificaciones.
@@ -97,7 +97,6 @@ $(document).on("ajaxError", function(event, jqXHR, ajaxSettings, thrownError) {
 });
 ```
 
-***
 ### v4.5.1 (28-febrero-2024)
 
 Para actualizar una aplicación UDA a la versión v4.5.1 se deben realizar las siguientes modificaciones.
@@ -128,8 +127,7 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 * Sobre el proyecto xxxEAR pulsa F5 (Refresh)
 
 * Borra versión o versiones anteriores, en caso de que permanezca alguna.
- 
-***
+
 ### v4.5.0 (18-octubre-2023)
 
 Para actualizar una aplicación UDA a la versión v4.5.0 se deben realizar las siguientes modificaciones.
@@ -160,8 +158,7 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 * Sobre el proyecto xxxEAR pulsa F5 (Refresh)
 
 * Borra versión o versiones anteriores, en caso de que permanezca alguna.
- 
-***
+
 ### v4.4.0 (23-enero-2023)
 
 Para actualizar una aplicación UDA a la versión v4.4.0 se deben realizar las siguientes modificaciones.
@@ -188,8 +185,6 @@ Para actualizar la librería habrá que descargar la [nueva versión de x38](htt
 * Sobre el proyecto xxxEAR pulsa F5 (Refresh)
 
 * Borra versión o versiones anteriores, en caso de que permanezca alguna.
-
-
 
 ### v4.3.3 (22-julio-2022)
 
