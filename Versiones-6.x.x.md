@@ -1,4 +1,25 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 6.0.0. En caso necesario, también se puede acceder al [histórico de la rama 5.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-5.x.x), [histórico de la rama 4.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-4.x.x), [histórico de la rama 3.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-3.x.x) e [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
+# 6.1.1 (07-enero-2025)
+***
+## 🚀 Novedades
+* La configuración de jackson pasa de XML a JAVA
+
+## 🌟 Mejoras
+* Posibilidad de debuggear el fichero JacksonConfig
+
+## 🐛 Correcciones
+* Se elimina el archivo jackson-config.xml
+* Se añade la configuración de jackson en el fichero JacksonConfig.java
+
+## 🔃 Actualizaciones
+* No aplica
+
+## 📚 Documentation
+* No aplica
+
+### Changelogs completos:
+* **udaPlugin**: https://github.com/UDA-EJIE/udaPlugin/compare/v6.1.0...v6.1.1
+* **udaTemplates**: https://github.com/UDA-EJIE/udaTemplates/compare/v6.1.0...v6.1.1
 
 # 6.1.0 (25-noviembre-2024)
 ***
