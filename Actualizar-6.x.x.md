@@ -6,6 +6,165 @@ En esta sección iremos indicando como mantenerse actualizado con las últimas v
 
 Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo actualizado, debes consultar la sección [Instalar](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Instalar) o por el contrario, si lo que quieres es actualizar una aplicación con UDA 4.x.x o 5.x.x, debes de consultar la wiki [Actualizar 4.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-4.x.x) o [Actualizar 5.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-5.x.x) respectivamente.
 
+### v6.1.1 (07-enero-2025)
+
+Para actualizar una aplicación UDA a la versión v6.1.1 se deben realizar las siguientes modificaciones.
+
+#### Generador de código
+
+Para generar código correspondiente a la versión v6.1.1 de UDA, es necesario hacerlo mediante el [plugin de generación de código](https://github.com/UDA-EJIE/udaPlugin/releases/download/v6.1.1/udaPlugin_6.1.1.zip) que corresponde a la versión.
+
+#### Aplicación
+
+##### Migrar configuración de Jackson de XML a Java
+
+De cara a evitar problemas con los despliegues en los entornos WLS 14 con JDK 11 de EJIE, se debe migrar la configuración a Java. Este cambio también permitirá depurar la configuración en caso necesario.
+
+* Eliminar el fichero de configuración de Jackson ```xxxAppWar\WebContent\WEB-INF\spring\jackson-config.xml```
+
+* Eliminar la importación del XML de configuración de Jackson en el fichero ```xxxAppWar\WebContent\WEB-INF\spring\app-config.xml```
+```xml
+<import resource="jackson-config.xml" />
+```
+
+* Ajustar la ruta de component-scan en el fichero ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml```
+```xml
+<!-- Crea un bean por cada clase anotada con @Component en el paquete 'com.ejie.xxx' -->
+<context:component-scan base-package="com.ejie.xxx" />
+```
+
+* Crear el archivo de configuración ```JacksonConfig.java``` en la ruta ```xxxAppWar\src\com\ejie\xxx\config\```
+```java
+package com.ejie.xxx.config;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.MediaType;
+import org.springframework.http.converter.HttpMessageConverter;
+import org.springframework.web.method.support.HandlerMethodArgumentResolver;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import com.ejie.x38.control.method.annotation.RequestJsonBodyMethodArgumentResolver;
+import com.ejie.x38.serialization.CustomSerializer;
+import com.ejie.x38.serialization.UdaMappingJackson2HttpMessageConverter;
+import com.ejie.x38.serialization.UdaModule;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonSerializer;
+import com.fasterxml.jackson.databind.SerializationFeature;
+
+/**
+ * Configuración de Jackson.
+ */
+@ComponentScan("com.ejie.xxx")
+@Configuration
+@EnableWebMvc
+public class JacksonConfig implements WebMvcConfigurer {
+
+	/**
+	 * Serializador utilizado por UDA para serializar unicamente las entidades
+	 * deseadas.
+	 * 
+	 * @return Devuelve el serializador.
+	 */
+	@Bean
+	public CustomSerializer customSerializer() {
+		return new CustomSerializer();
+	}
+
+	/**
+	 * HttpMessageConverter de UDA.
+	 * 
+	 * @return Devuelve el HttpMessageConverter.
+	 */
+	@Bean
+	public UdaMappingJackson2HttpMessageConverter udaMappingJackson2HttpMessageConverter() {
+		UdaMappingJackson2HttpMessageConverter httpMessageConverter = new UdaMappingJackson2HttpMessageConverter();
+
+		List<MediaType> supportedMediaTypes = new ArrayList<>(httpMessageConverter.getSupportedMediaTypes());
+		supportedMediaTypes.add(MediaType.valueOf(MediaType.TEXT_PLAIN_VALUE));
+		supportedMediaTypes.add(MediaType.valueOf(MediaType.APPLICATION_JSON_VALUE));
+
+		httpMessageConverter.setSupportedMediaTypes(supportedMediaTypes);
+		httpMessageConverter.setUdaModule(udaModule());
+
+		return httpMessageConverter;
+	}
+
+	/**
+	 * Modulo de UDA para Jackson.
+	 * 
+	 * @return Devuelve el módulo.
+	 */
+	@Bean
+	public UdaModule udaModule() {
+		UdaModule udaModule = new UdaModule();
+
+		Map<Class<? extends Object>, JsonSerializer<Object>> serializers = new HashMap<Class<? extends Object>, JsonSerializer<Object>>();
+		
+		udaModule.setSerializers(serializers);
+		udaModule.setSerializationFeature(serializationFeature());
+		udaModule.setDeserializationFeature(deserializationFeature());
+
+		return udaModule;
+	}
+
+	@Override
+	public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
+		converters.add(udaMappingJackson2HttpMessageConverter());
+	}
+
+	@Override
+	public void addArgumentResolvers(List<HandlerMethodArgumentResolver> argumentResolvers) {
+		argumentResolvers.add(new RequestJsonBodyMethodArgumentResolver());
+	}
+
+	/**
+	 * Inclusiones de serializacion.
+	 * 
+	 * @return Inclusiones a usar.
+	 */
+	private List<JsonInclude.Include> serializationInclusions() {
+		return Arrays.asList(JsonInclude.Include.NON_NULL);
+	}
+
+	/**
+	 * Features de configuracion de la serialización.
+	 * 
+	 * @return Features de configuración.
+	 */
+	private Map<SerializationFeature, Boolean> serializationFeature() {
+		return new HashMap<SerializationFeature, Boolean>() {
+			{
+				put(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS, true);
+			}
+		};
+	}
+
+	/**
+	 * Features de configuracion de la deserializacion.
+	 * 
+	 * @return Features de configuración.
+	 */
+	private Map<DeserializationFeature, Boolean> deserializationFeature() {
+		return new HashMap<DeserializationFeature, Boolean>() {
+			{
+				put(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+			}
+		};
+	}
+
+}
+```
+
 ### v6.1.0 (25-noviembre-2024)
 
 Para actualizar una aplicación UDA a la versión v6.1.0 se deben realizar las siguientes modificaciones.
