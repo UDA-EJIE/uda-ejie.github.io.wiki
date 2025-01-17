@@ -3,7 +3,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 # 6.1.1 (07-enero-2025)
 
 ## 🚀 Novedades
-* La configuración de jackson ha sido migrada de XML a JAVA
+* La configuración de Jackson ha sido migrada de XML a JAVA
 
 ## 🌟 Mejoras
 * Posibilidad de depurar la configuración de Jackson
