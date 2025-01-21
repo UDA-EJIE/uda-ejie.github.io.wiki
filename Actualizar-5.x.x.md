@@ -11,7 +11,86 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * Para ello, se debe acceder a las propiedades del proyecto de estáticos, después entrar a la sección de validación y una vez situados en la fila que hace referencia a las validaciones de JavaScript, pulsar sobre el botón que hay en la columna de ajustes (tercera columna) y se abrirá una nueva ventana.
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
-***
+
+### v5.4.2 (21-enero-2025)
+
+Para actualizar una aplicación UDA a la versión v5.4.2 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v5.4.2/rup-v5.4.2.zip).
+
+#### Templates
+
+Para generar código correspondiente a la versión v5.4.2 de UDA bastará con actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v5.4.2/templates-v5.4.2.zip) puesto que el plugin no ha recibido cambios.
+
+#### Actualizar la versión de x38 y Hdiv
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v5.4.2) además de la de [Hdiv](https://github.com/UDA-EJIE/udaHdiv/releases/tag/v5.2.0):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>5.4.2-RELEASE</com.ejie.x38.version>
+	<com.ejie.hdiv.ce.version>5.2.0-RELEASE</com.ejie.hdiv.ce.version>
+</properties>
+```
+
+#### Aplicación
+
+##### El método del controlador que recibe la petición de eliminar un filtro en una lista necesita ser de tipo DELETE
+
+Es necesario ajustar el método en el controlador para que las peticiones que hace el componente rup_list sean correctamente validadas por Hdiv. El cambio a realizar es sencillo, simplemente se debe reemplazar la anotación ```@PostMapping``` por ```@DeleteMapping```. Por ejemplo:
+
+```java
+// Elimina un filtro
+@UDALink(name = "multifilterDelete")
+@DeleteMapping(value = "/multiFilter/delete")
+public @ResponseBody Resource<Filter> filterDelete(@RequestBody Filter filtro) {
+	TableUsuarioController.logger.info("[DELETE - table] : delete filter");
+	return new Resource<Filter>(filterService.delete(filtro));
+}
+```
+
+##### Eliminar el envío de trazas y métricas a BIG-DATA
+
+En aquellas aplicaciones en las que el envío de trazas y métricas esté activo, es necesario llevar a cabo los siguientes pasos para eliminar el envío puesto que el servicio de métricas, pronto va a ser dado de baja por parte de EJIE y el envío de trazas a BIG-DATA tampoco tiene un futuro a largo plazo:
+
+* Eliminar del fichero ```xxxEar\pom.xml```
+```xml
+<dependency>
+	<groupId>com.ejie</groupId>
+	<artifactId>w43ta</artifactId>
+	<version>2.4</version>
+</dependency>
+```
+
+* Eliminar del fichero ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml```
+```xml
+<!-- Audit  -->
+<bean id="auditController" class="com.ejie.x38.audit.AuditController" />
+```
+
+* Eliminar del fichero ```xxxConfig\xxx.properties``` todas las propiedades que contengan el prefijo ```momo```.
+
+##### Redirección configurable en error de autenticación
+
+Permite configurar en las propiedades de la aplicación si se desea redireccionar cuando una petición XHR falla por no disponer de credenciales válidas. La propiedad necesaria para definirlo es `xhr.redirectOnError` y admite valores booleanos.
+
+También se podrá definir a dónde redireccionar mediante `xhr.unauthorizedPage`, habiendo tres opciones de configuración disponibles:
+   - Si no se define, redireccionará al endpoint que está securizado.
+   - Definido a *referer*, redireccionará al origen desde el que se realizó la petición que falló.
+   - Definido a una URL, redireccionará siempre a esa URL.
+
+Para que se puedan detectar los errores de autenticación y así redireccionar, es necesario añadir el siguiente controlador del evento `ajaxError` en el `_layoutLoader.js`:
+
+```js
+$(document).on("ajaxError", function(event, jqXHR, ajaxSettings, thrownError) {
+	if (jqXHR.status === 401 || jqXHR.status === 403) {
+		window.location.href = jqXHR.getResponseHeader("LOCATION");
+	}
+});
+```
 
 ### v5.4.1 (09-abril-2024)
 
