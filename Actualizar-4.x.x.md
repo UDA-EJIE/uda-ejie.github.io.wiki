@@ -76,7 +76,7 @@ En aquellas aplicaciones en las que el envío de trazas y métricas esté activo
 <bean id="auditController" class="com.ejie.x38.audit.AuditController" />
 ```
 
-* Eliminar del fichero ```xxxConfig\xxx.properties``` todas las propiedades que contengan el prefijo ```momo```.
+* Eliminar de los ficheros ```xxxConfig\xxx.properties``` y ```xxxConfig\logback.xml``` todas las propiedades o referencias que contengan el prefijo ```momo``` o ```w43ta```.
 
 ##### Redirección configurable en error de autenticación
 
