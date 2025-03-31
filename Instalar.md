@@ -26,4 +26,6 @@ Una vez instalados todos estos elementos se deberá descomprimir el fichero [Ecl
 
 También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento [**"Instalacion\_PC\_local\_WLS14\_proveedores.pdf"**](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS14_proveedores.v1.1.1.pdf).
 
+En este documento de instalación , se explica también como configurar la librería de weblogic system libraries.
+
 Si se va a utilizar ![UDA](https://uda-ejie.github.io/images/imgwikis/uda-mini-micro2.png "UDA") en un entorno distinto al de EJIE-GV se recomienda adaptar las plantillas suministradas a su contenedor de aplicaciones.
