@@ -12,6 +12,128 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 
+### v6.2.0 (31-marzo-2025)
+
+Para actualizar una aplicación UDA a la versión v6.2.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v6.2.0/rup-v6.2.0.zip).
+
+#### Generador de código
+
+Para generar código correspondiente a la versión v6.2.0 de UDA, es necesario hacerlo mediante el [plugin de generación de código](https://github.com/UDA-EJIE/udaPlugin/releases/download/v6.2.0/udaPlugin_6.2.0.zip) que corresponde a la versión.
+
+#### Actualizar la versión de x38
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v6.2.0):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>6.2.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+##### Cambios en la pantalla de error
+
+Por motivos de seguridad, por defecto la aplicación no mostrará información sensible en la pantalla de error. En caso de necesitar activar la muestra de mensajes de error y trazas de la pila, se debe usar la siguiente propiedad:
+
+* Actualizar fichero ```xxxConfig\xxx.properties```
+```properties
+# Show detailed errors on failure
+error.detailed=true
+```
+
+Además, es recomendable editar la JSP ```xxxAppWar\WebContent\WEB-INF\views\error.jsp``` para añadirle este bloque de código con el objetivo de que únicamente muestre el aviso de limitación de traza en los momentos en los que sea necesario:
+
+```jsp
+<c:if test="${param.query_string_limit}">
+	<p>
+		<spring:message code="error.note" />
+	</p>
+</c:if>
+```
+
+**NOTA: por seguridad, se recomienda encarecidamente mantener desactivada la propiedad en los entornos productivos.**
+
+##### Cambios en la validación de campos de tipo numérico
+
+Con la finalidad de evitar problemas a la hora de validar campos numéricos, únicamente se permitirá hacerlo a través de campos de tipo texto. Ha sido necesario tomar esta decisión porque los navegadores no ofrecen de forma fiable un formato acorde al idioma en uso ni tampoco JavaScipt lo permite.
+
+##### Reemplazar método deprecado getParameterSession de la clase XlnetCore
+
+* La lógica de este método estaba duplicada. Usar *getN38ItemSesion* en su lugar
+```java
+XlnetCore.getN38ItemSesion(N38API n38api, String parametro);
+```
+
+##### Reemplazar método deprecado escapeId de rup_utils
+
+* Sustituir por el método *escapeSelector* de jQuery
+```javascript
+$.escapeSelector('escape.me');
+```
+
+##### Reemplazar método deprecado flattenJSON de rup_utils
+
+La función *flattenJSON* ha sido deprecada en favor de *flattenObject*. El cambio ha sido realizado para utilizar el módulo [flat](https://github.com/hughsk/flat), aumentando las posibilidades de procesado y fiabilidad respecto a la función deprecada. Además, el nombre de la función era incorrecto porque no generaba JSON, sino un objeto de JavaScript.
+
+* Sustituir por el método *flattenObject*
+```javascript
+$.fn.flattenObject(originalObj, options);
+```
+
+También se ha creado un nuevo método llamado *unflattenObject* para complementar a *flattenObject* realizando la lógica inversa.
+
+##### Reemplazar método deprecado queryStringToJson de rup_utils
+
+La función *queryStringToJson* ha sido deprecada en favor de *queryStringToObject*. El cambio ha sido realizado porque la función deprecada no era capaz de generar objetos correctamente cuando había más de un nivel de anidamiento. La nueva función mejora la fiabilidad y utiliza el módulo [query-string](https://github.com/sindresorhus/query-string). Además, el nombre de la función era incorrecto porque no generaba JSON, sino un objeto de JavaScript.
+
+El nuevo método no contempla el uso de un separador personalizado mediante la propiedad ```serializerSplitter``` puesto que los query string siempre separan los parámetros con el caracter "&". Además, también ha desaparecido la propiedad ```allowAllCharacters``` porque el método *queryStringToObject* escapa todos los caracteres necesarios, por lo tanto, siempre serán permitidos todos los caracteres que un query string acepte.
+
+Finalmente, el nuevo método llama internamente al módulo [query-string](https://github.com/sindresorhus/query-string) y admite las siguientes [configuraciones](https://github.com/sindresorhus/query-string?tab=readme-ov-file#options).
+
+* Sustituir por el método *queryStringToObject* de rup_utils
+```javascript
+$.rup_utils.queryStringToObject(row, queryStringToObjectOptions);
+```
+
+##### Reemplazar método deprecado editFormSerialize de rup_utils
+
+La función *formDataToQueryString* sustituye a *editFormSerialize* y ofrece el mismo resultado, aunque como mejora respecto a su predecesora, escapa los caracteres especiales.
+
+También permite simplificar el mantenimiento de la función además de ofrecer todas las configuraciones del módulo [query-string](https://github.com/sindresorhus/query-string?tab=readme-ov-file#stringifyobject-options).
+
+* Sustituir por el método *formDataToQueryString* de rup_utils
+```javascript
+$.rup_utils.formDataToQueryString(idForm, formDataToQueryStringOptions);
+```
+
+##### Solventar gestión de header y footer en portal
+
+Si la aplicación está portalizada, tal cuál estaba programada la acción tras detectar la portalización, provocaba tanto la eliminación de la cabecera y pie del portal como de la aplicación, cuando lo único que debería hacer es eliminar los correspondientes a la aplicación. Para que la nueva gestión de UDA funcione correctamente, es necesario incluir dos nuevos atributos personalizados y usarlos como selectores en la selección de los elementos a eliminar:
+
+* Incluir en el elemento *header* de ```xxxAppWar\WebContent\WEB-INF\layouts\header.jsp``` y el elemento *footer* de ```xxxAppWar\WebContent\WEB-INF\layouts\footer.jsp``` el atributo personalizado `data-belongs-to-portal="false"`
+```jsp
+<header data-belongs-to-portal="false">
+```
+
+```jsp
+<footer data-belongs-to-portal="false">
+```
+
+* Incluir en los selectores de eliminación de ```xxxStatics\WebContent\xxx\scripts\xxxApp\_layoutLoader.js``` el atributo personalizado `data-belongs-to-portal="false"`
+```javascript
+// Evitar CABECERA y PIE en PORTAL
+if (jQuery.rup_utils.aplicatioInPortal()) {
+	jQuery("header[data-belongs-to-portal='false']").remove();
+	jQuery("footer[data-belongs-to-portal='false']").remove();
+}
+```
+
 ### v6.1.1 (07-enero-2025)
 
 Para actualizar una aplicación UDA a la versión v6.1.1 se deben realizar las siguientes modificaciones.
