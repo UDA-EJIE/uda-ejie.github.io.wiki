@@ -56,7 +56,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Rebajado el límite máximo de caracteres a mostrar en la pila de la pantalla de error para evitar un error cuando se obtiene a partir del query string
 * Corrección de [#55](https://github.com/UDA-EJIE/udaLib/issues/55)
 
-## 📚 Documentation
+## 📚 Documentación
 * Actualizar documentación de los componentes
 
 ### Changelogs completos:
@@ -117,7 +117,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Actualizar a jQuery **3.7.1**
 * Actualizar múltiples dependencias necesarias por los componentes
 
-## 📚 Documentation
+## 📚 Documentación
 * Actualizar documentación de los componentes
 
 ### Changelogs completos:

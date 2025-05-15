@@ -33,7 +33,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Corregir selección, método clear y varios problemas visuales en rup_select
 * Corregir definición de parámetros en eventos
 
-## 📚 Documentation
+## 📚 Documentación
 * Actualizar documentación de los componentes
 
 ### Changelogs completos:
