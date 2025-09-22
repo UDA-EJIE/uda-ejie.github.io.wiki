@@ -10,6 +10,8 @@ Si se van a realizar desarrollos para el entorno de EJIE-GV se deberá instalar 
   - Configurar su integración con XLNetS (sistema de seguridad estándar de EJIE-GV)
 - [Apache Maven](https://maven.apache.org/download.cgi)
   - Configurar las variables de entorno `M2_HOME`, `M2_REPO` y el fichero `settings.xml`
+- [Asistente de Generación de Código](https://github.com/UDA-EJIE/udaPlugin/releases)
+  - Utilizar el ejecutable que contiene el ZIP adjuntado en la release de la versión a usar.
 
 Una vez instalados todos estos elementos se deberá descomprimir el fichero [Eclipse 2024-06](https://drive.google.com/file/d/1l5zNhnNiQqxthxCb_3MHtZsXLoPx9hif/view), ejecutarlo, y seguir los siguientes pasos:
 
@@ -25,6 +27,8 @@ Una vez instalados todos estos elementos se deberá descomprimir el fichero [Ecl
   - Acceder a *"Java > Build path > User Libraries"* e importar el fichero [**UDAWLS14Classpath.userlibraries**](https://drive.google.com/file/d/10_SSPKTRC_9_A2WRa--XQy3l3GaPziVd/view) suministrado
 
 También es posible que ya se tengan instalados previamente todos o parte de los componentes necesarios aquí indicados, pero en cualquier caso, se recomienda encarecidamente consultar como guía de instalación, el documento [**"Instalacion\_PC\_local\_WLS14\_proveedores.pdf"**](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Instalacion_PC_local_WLS14_proveedores.v1.1.1.pdf).
+
+Para la generación de aplicaciones y código, consultar la guía del nuevo [Asistente de Generación de Código](https://github.com/UDA-EJIE/udaPlugin/blob/master/doc/Gu%C3%ADa%20del%20asistente%20de%20generaci%C3%B3n%20de%20c%C3%B3digo%20de%20UDA.pdf).
 
 En este documento de instalación , se explica también como configurar la librería de weblogic system libraries.
 
