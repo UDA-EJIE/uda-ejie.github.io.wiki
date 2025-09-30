@@ -13,6 +13,55 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 
+### v4.5.4 (30-septiembre-2025)
+
+Para actualizar una aplicación UDA a la versión v4.5.4 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v4.5.4/rup-v4.5.4.zip).
+
+#### Generador de código
+
+Para generar código correspondiente a la versión v4.5.4 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.4/templates-v4.5.4.zip) con las que corresponden a la versión.
+
+#### Actualizar la versión de x38
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v4.5.4):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>4.5.4-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+##### Actualizar configuración de formEdit
+
+La propiedad `detailForm` hasta ahora contenía un identificador:
+
+```javascript
+formEdit: {
+	detailForm: '#example_detail_div'
+}
+```
+
+Actualmente, motivado por corregir un problema en la definición de las propiedades del `rup_dialog` que usa el formulario de edición, es necesario configurarlo de la siguiente forma:
+
+```javascript
+formEdit: {
+	detailForm: {
+		id: '#example_detail_div',
+		// Ejemplo de definición del ancho del diálogo.
+		customDialog: {
+			width: 1500
+		}
+	}
+}
+```
+
 ### v4.5.3 (16-mayo-2025)
 
 Para actualizar una aplicación UDA a la versión v4.5.3 se deben realizar las siguientes modificaciones.

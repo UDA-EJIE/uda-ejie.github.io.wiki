@@ -1,5 +1,35 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 4.0.0. En caso necesario, también se puede acceder al [histórico de la rama 3.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-3.x.x) e [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+### 4.5.4 (30-septiembre-2025)
+
+## 🚀 Novedades
+* Eliminar el envío de trazas y métricas a BIG-DATA
+* Nuevo evento tableEditFormAddEditAfterCloseForm. Se lanzará cuando se cierre el formulario de edición de la tabla
+* Permitir propiedades idiomáticas en la tabla
+* Alinear idioma de rup_select con la aplicación
+
+## 🌟 Mejoras
+* Mejorar comparativa entre campos de modelo y BBDD
+* Pulido el comportamiento de rup_select en diversos casos
+* Optimizaciones para la tabla
+* Controlar mejor los errores en la botonera de la tabla
+* Internacionalizado un mensaje de error de la botonera de la tabla
+* Evitar que los componentes asignen valores nulos a los campos
+* Compatibilizar las propiedades closeLink y delay de rup_feedback
+
+## 🐛 Correcciones
+* Usar índices en arrays de getReorderQuery
+* Uso de rup_feedback en el formulario de edición de la tabla
+* Sobrescritura de propiedades rup_dialog del formulario de edición de la tabla
+
+## 📚 Documentación
+* Actualizar documentación de los componentes
+
+### Changelogs completos:
+* **udaRup**: https://github.com/UDA-EJIE/udaRUP/compare/v4.5.3...v4.5.4
+* **udaLib**: https://github.com/UDA-EJIE/udaLib/compare/v4.5.3...v4.5.4
+* **udaTemplates**: https://github.com/UDA-EJIE/udaTemplates/compare/v4.5.3...v4.5.4
+
 ### 4.5.3 (16-mayo-2025)
 
 ## 🚀 Novedades
