@@ -23,7 +23,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Generador de código
 
-Para generar código correspondiente a la versión v4.5.3 de UDA, es necesario hacerlo mediante el [plugin de generación de código](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.5.3/udaPlugin_4.5.3.zip) que corresponde a la versión.
+Para generar código correspondiente a la versión v4.5.3 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.3/templates-v4.5.3.zip) con las que corresponden a la versión.
 
 #### Actualizar la versión de x38
 
