@@ -157,7 +157,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Templates
 
-Para generar código correspondiente a la versión v4.5.2 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.2/templates-v4.5.2.zip) con las que corresponden a la versión.
+Para generar código correspondiente a la versión v4.5.2 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.2/templates-v4.5.2.zip) con las que corresponden a la versión.
 
 #### Actualizar la versión de x38
 
@@ -246,7 +246,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Templates
 
-Para generar código correspondiente a la versión v4.5.1 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.1/templates-v4.5.1.zip) con las que corresponden a la versión.
+Para generar código correspondiente a la versión v4.5.1 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.5.0 pero sí que habrá que actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.1/templates-v4.5.1.zip) con las que corresponden a la versión.
 
 #### Actualizar la versión de x38
 
@@ -277,7 +277,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Plugin y Templates
 
-Para generar código correspondiente a la versión v4.5.0 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.5.0/udaPlugin_v4.5.0_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.0/templates-v4.5.0.zip) que correspondan a la versión.
+Para generar código correspondiente a la versión v4.5.0 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.5.0/udaPlugin_v4.5.0_generic.zip) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.5.0/templates-v4.5.0.zip) que correspondan a la versión.
 
 #### Actualizar la versión de x38
 
@@ -335,7 +335,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Templates
 
-Para generar código correspondiente a la versión v4.3.3 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.3/templates-v4.3.3.zip) con las que corresponden a la versión.
+Para generar código correspondiente a la versión v4.3.3 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.3/templates-v4.3.3.zip) con las que corresponden a la versión.
 
 #### Aplicación
 
@@ -366,7 +366,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Templates
 
-Para generar código correspondiente a la versión v4.3.2 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.2/templates-v4.3.2.zip) con las que corresponden a la versión.
+Para generar código correspondiente a la versión v4.3.2 de UDA mediante el plugin de generación de código, se deberá seguir usando el plugin de la versión v4.3.1 pero sí que habrá que actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.2/templates-v4.3.2.zip) con las que corresponden a la versión.
 
 #### Actualizar la versión de x38
 
@@ -389,7 +389,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Plugin y Templates
 
-Para generar código correspondiente a la versión v4.3.1 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.3.1/udaPlugin_4.3.1_generic.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.1/templates-v4.3.1.zip) que correspondan a la versión.
+Para generar código correspondiente a la versión v4.3.1 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.3.1/udaPlugin_4.3.1_generic.zip) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.1/templates-v4.3.1.zip) que correspondan a la versión.
 
 #### Actualizar la versión de x38
 
@@ -507,7 +507,7 @@ public @ResponseBody Usuario edit(@RequestJsonBody Usuario usuario) {
 
 #### Plugin y Templates
 
-Para generar código correspondiente a la versión v4.3.0 de UDA mediante el plugin de generación de código, podrá usarse el de la versión anterior ya que no ha sufrido cambios ([puede obtenerse aquí](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.2/udaPlugin_4.2.2_all.zip)). Lo que sí que es necesario actualizar son las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.0/templates-v4.3.0.zip) que correspondan a la versión.
+Para generar código correspondiente a la versión v4.3.0 de UDA mediante el plugin de generación de código, podrá usarse el de la versión anterior ya que no ha sufrido cambios ([puede obtenerse aquí](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.2/udaPlugin_4.2.2_all.zip)). Lo que sí que es necesario actualizar son las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.3.0/templates-v4.3.0.zip) que correspondan a la versión.
 
 #### Actualizar la versión de x38
 
@@ -550,7 +550,7 @@ Habrá que sustituirlo por el siguiente:
 
 #### Plugin y Templates
 
-Para generar código correspondiente a la versión v4.2.2 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.2/udaPlugin_4.2.2_all.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.2/templates-v4.2.2.zip) que correspondan a la versión.
+Para generar código correspondiente a la versión v4.2.2 de UDA mediante el plugin de generación de código, [se deberá actualizar](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.2/udaPlugin_4.2.2_all.zip) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.2/templates-v4.2.2.zip) que correspondan a la versión.
 
 ### v4.2.1 (29-Mayo-2020)
 
@@ -562,7 +562,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 
 #### Templates
 
-Para generar código correspondiente a la versión v4.2.1 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.1/templates-v4.2.1.zip).
+Para generar código correspondiente a la versión v4.2.1 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.1/templates-v4.2.1.zip).
 
 #### Plantillas de layouts
 
@@ -648,7 +648,7 @@ Debido a ciertas modificaciones en la generación de los recursos estáticos, se
 
 #### Plugin y Templates
 
-Para generar código correspondiente a la versión v4.2.0 de UDA mediante el plugin de generación de código, se deberá actualizar con el correspondiente al sistema operativo con el que se trabaje, siendo estos [windows](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_windows.zip) o [linux](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_linux.zip) y usar también las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.0/templates-v4.2.0.zip) que correspondan a la versión.
+Para generar código correspondiente a la versión v4.2.0 de UDA mediante el plugin de generación de código, se deberá actualizar con el correspondiente al sistema operativo con el que se trabaje, siendo estos [windows](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_windows.zip) o [linux](https://github.com/UDA-EJIE/udaPlugin/releases/download/v4.2.0/udaPlugin_4.2.0_linux.zip) y usar también las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.2.0/templates-v4.2.0.zip) que correspondan a la versión.
 
 #### Actualizar la versión de x38
 
@@ -708,7 +708,7 @@ window.initRupI18nPromise.then(function(){
 ```
 #### Templates
 
-Para generar código correspondiente a la versión v4.1.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [templates](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.1.0/templates-v4.1.0.zip).
+Para generar código correspondiente a la versión v4.1.0 de UDA mediante el plugin de generación de código de UDA se deberán actualizar las [plantillas](https://github.com/UDA-EJIE/udaTemplates/releases/download/v4.1.0/templates-v4.1.0.zip).
 
 ### v4.0.0 (28-Junio-2019)
 
