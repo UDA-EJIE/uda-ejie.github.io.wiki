@@ -4,7 +4,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 
 ## 🚀 Novedades
 * Eliminar el envío de trazas y métricas a BIG-DATA
-* Nuevo evento tableEditFormAddEditAfterCloseForm. Se lanzará cuando se cierre el formulario de edición de la tabla
+* Nuevo evento ```tableEditFormAddEditAfterCloseForm```. Se lanzará cuando se cierre el formulario de edición de la tabla
 * Permitir propiedades idiomáticas en la tabla
 * Alinear idioma de rup_select con la aplicación
 
@@ -15,7 +15,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Controlar mejor los errores en la botonera de la tabla
 * Internacionalizado un mensaje de error de la botonera de la tabla
 * Evitar que los componentes asignen valores nulos a los campos
-* Compatibilizar las propiedades closeLink y delay de rup_feedback
+* Compatibilizar las propiedades ```closeLink``` y ```delay``` de rup_feedback
 
 ## 🐛 Correcciones
 * Usar índices en arrays de getReorderQuery
