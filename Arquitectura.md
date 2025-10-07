@@ -56,27 +56,28 @@ Con el objeto de dividir la complejidad de la arquitectura en módulos más mane
 
 | **Tecnología** | **Versión** | **Función** | **Capa** |
 |:---------------|:------------|:------------|:---------|
-|Bootstrap       |4.5.1        |Vista RWD    |Presentación|
-|jQuery          |3.6.0        |Vista y Ajax |Presentación|
-|jQueryUI        |1.13.1       |Vista y Ajax |Presentación|
-|Handlebars      |4.7.7        |Plantillado  |Presentación|
-|Jasmine         |5.1.0        |Testing      |Presentación|
+|Bootstrap       |5.3.6        |Vista RWD    |Presentación|
+|jQuery          |3.7.1        |Vista y Ajax |Presentación|
+|jQueryUI        |1.14.1       |Vista y Ajax |Presentación|
+|Handlebars      |4.7.8        |Plantillado  |Presentación|
+|Jasmine         |5.7.1        |Testing      |Presentación|
 |Karma           |6.4.2        |Testing      |Presentación|
 |Tiles           |3.0.8        |Plantillado  |Presentación|
-|Jackson         |2.7.9.5      |Serialización|Presentación|
-|Spring MVC      |4.3.22       |Control      |Presentación|
-|Spring Framework|4.3.22       |Servicio     |Servicio  |
-|Spring Framework|4.3.22       |Modelo de datos|Modelo    |
-|Spring Security |4.2.11       |Seguridad    |Todas     |
-|Logback         |1.2.11       |Trazas       |Todas     |
-|Slf4j           |1.7.30       |Trazas       |Todas     |
-|Hibernate Validator|5.4.3.Final          |Validación   |Servicio|
-|JTA             |1.1          |Transaccionalidad|Acceso a datos|
-|Spring JDBC     |4.3.22       |Persistencia JDBC|Acceso a datos|
-|EclipseLink     |2.3.0        |Persistencia JPA2.0|Acceso a datos|
-|Enterprise Java Beans|3.0          |Remoting     |Remoting  |
-|Weblogic        |12.2.1.4       |Servidor de aplicaciones|Contenedor JEE|
-|Java Development Kit|1.8            |Maquina Virtual Java|JVM       |
+|Thymeleaf       |3.1.3.RELEASE|Plantillado  |Presentación|
+|Jackson         |2.12.7.1     |Serialización|Presentación|
+|Spring MVC      |5.3.39       |Control      |Presentación|
+|Spring Framework|5.3.39       |Servicio     |Servicio|
+|Spring Framework|5.3.39       |Modelo de datos|Modelo|
+|Spring Security |5.8.16       |Seguridad    |Todas|
+|Logback         |1.2.13       |Trazas       |Todas|
+|Slf4j           |1.7.30       |Trazas       |Todas|
+|Hibernate Validator|6.2.5.Final|Validación   |Servicio|
+|JTA             |1.2          |Transaccionalidad|Acceso a datos|
+|Spring JDBC     |5.3.39       |Persistencia JDBC|Acceso a datos|
+|EclipseLink     |2.4.2        |Persistencia JPA2.0|Acceso a datos|
+|Enterprise Java Beans|3.2     |Remoting     |Remoting|
+|Weblogic        |14.1.1.0     |Servidor de aplicaciones|Contenedor JEE|
+|Java Development Kit|11        |Maquina Virtual Java|JVM|
 
 <h3>Documentación</h3>
 <ul>
