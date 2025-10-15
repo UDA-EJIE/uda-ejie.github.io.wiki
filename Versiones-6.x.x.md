@@ -153,14 +153,14 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Nuevas propiedades llamadas ```noCheck``` y ```loadOnStartUp``` para rup_select. La primera opción permite ocultar los checkbox del listado de opciones y la segunda forzar la carga de los datos al inicializarlo
 * Lanzar evento change cuando se deselecciona una opción en rup_select
 * Permitir validación numérica solo sobre input text
-* Deprecar método getParameterSession de la clase XlnetCore
-* Deprecar el uso del método escapeId en favor de escapeSelector
-* Deprecar el método editFormSerialize en favor de formDataToQueryString
-* Deprecar la función queryStringToJson en favor de queryStringToObject
-* Deprecar la función flattenJSON en favor de flattenObject
-* Nueva función unflattenObject en rup_utils
-* Nueva función searchDomText en la clase XmlManager
-* Nueva función searchDomStringArray en la clase XmlManager
+* Deprecar método *getParameterSession* de la clase **XlnetCore**
+* Deprecar el uso del método *escapeId* en favor de *escapeSelector*
+* Deprecar el método *editFormSerialize* en favor de *formDataToQueryString*
+* Deprecar la función *queryStringToJson* en favor de *queryStringToObject*
+* Deprecar la función *flattenJSON* en favor de *flattenObject*
+* Nueva función *unflattenObject* en rup_utils
+* Nueva función *searchDomText* en la clase **XmlManager**
+* Nueva función *searchDomStringArray* en la clase **XmlManager**
 * Nueva propiedad ```error.detailed``` para indicarle a la aplicación si se deben o no mostrar mensajes detallados en la pantalla de error
 * Incluir soporte para Thymeleaf en el asistente de generación de código
 
@@ -169,10 +169,10 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Mejoras en la multiselección de rup_select
 * Mejorados varios eventos de rup_select
 * Escapar caracteres especiales en selectores
-* Sustituir keyCode por [estar deprecado](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode)
+* Sustituir *keyCode* por [estar deprecado](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode)
 * Enviar datos extras en la edición en línea
 * Cambios en el [procesado de objetos JavaScript](https://github.com/UDA-EJIE/udaRUP/commit/54cd86ff1ad217b6e6358f51607ba470d06b8b0e)
-* Cambiar tratamiento de una excepción en XmlManager
+* Cambiar tratamiento de una excepción en **XmlManager**
 * Cambios en la [obtención de items de la sesión](https://github.com/UDA-EJIE/udaLib/commit/3f51748fda5444b5333e86789651b4d342f892de)
 * Simplificar wrapper de N38
 * Codificar URI de pantalla de error para evitar problemas que pueden surgir con algunos caracteres
@@ -189,7 +189,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Corregir detección para lanzar el evento guardar en la edición en línea
 * Corrección para el serializador de la edición en línea
 * Corregir la exportación de la tabla en aplicaciones portalizadas
-* Corregir el método clear del rup_select múltiple
+* Corregir el método *clear* del rup_select múltiple
 * Corregir validación por patrón personalizado
 * Rebajado el límite máximo de caracteres a mostrar en la pila de la pantalla de error para evitar un error cuando se obtiene a partir del query string
 * Corrección de [#55](https://github.com/UDA-EJIE/udaLib/issues/55)
