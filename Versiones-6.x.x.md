@@ -1,5 +1,143 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 6.0.0. En caso necesario, también se puede acceder al [histórico de la rama 5.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-5.x.x), [histórico de la rama 4.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-4.x.x), [histórico de la rama 3.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-3.x.x) e [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+# 6.3.0 (15-octubre-2025)
+
+## 🚀 Novedades
+[udaRup]
+* Adaptado a la nueva gestión idiomática
+* Bloquear uso de rup_tree en inlineEdit y seeker
+* Dejar de usar la propiedad index del colModel
+* Propiedad hidden oculta el campo en el formulario
+* Crear nuevo evento para el filtro de la tabla llamado ```tableFilterBeforeSearch```
+* Renombrar el evento del filtro de la tabla ```tableFilterSearch``` a ```tableFilterAfterSearch```
+* Nueva propiedad de rup_select llamada ```closeOnSelect```. Permite configurar si se desea que el desplegable de los rup_combo múltiples se cierre cada vez que se escoge una opción. Por defecto se mantendrá desplegado (valor ```false```)
+* Añadida nueva propiedad para no refrescar la tabla al editar a través del formulario de edición. La propiedad se llama ```noRefreshAfterEdit``` y por defecto no está habilitada
+* Nuevo evento ```tableEditFormAddEditAfterCloseForm```. Se lanzará cuando se cierre el formulario de edición. Complementa el evento que se lanza en la apertura: ```tableEditFormAddEditBeforeShowForm```
+* Nueva propiedad ```dropdownParent``` en rup_select. Permite especificar dónde adjuntar el dropdown. Más información en la [documentación del componente](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/api/rup.select.md#rup_selectdefaults)
+* Permitir configurar los casos en los que se lanzarán las validaciones del filtro en una tabla.
+* Nueva propiedad de rup_table llamada ```noRefreshAfterEdit```.
+
+[udaLib]
+* Sustituir mecanismo de gestión idiomática. En vez de usar una cookie, se usará la sesión (SessionLocaleResolver)
+* Soporte para la cookie n38Idioma de XLNetS
+* Deprecar método *getParameterSession* de la clase **XlnetCore**
+* Cambios en la gestión de la muestra de errores. Configurable mediante ```error.detailed```. Permite indicarle a la aplicación si se deben o no mostrar mensajes detallados en la pantalla de error
+* Codificar URI de pantalla de error
+
+## 🌟 Mejoras
+[udaRup]
+* Admitir arrays al establecer el valor de un árbol
+* Mejorar condición de inicialización en rup_tree
+* Optimizaciones para rup_select remoto
+* Mejora rup_select multiselection
+* Mejorar los CSS de los reportes de la tabla
+* Flexibilizar posicionamiento del colModel de la tabla
+* Incluir textarea entre los elementos enfocables de un formulario de edición de la tabla
+* Mejora para los rup_select múltiple en la tabla
+* Usar la propiedad ```loadFromModel```. Estando la propiedad a true no se cargan los datos de la fila obtenida a partir de la tabla (se depende de lo cargado a través del modelo)
+* Simplificar lógica del botón limpiar en la tabla
+* Mejorar método clear del componente rup_select
+* Optimizar cacheo de datos en rup_select múltiple con autocompletado
+* Mejorada la gestión de las opciones seleccionadas en rup_select
+* Optimizados los estilos de los reportes de la tabla
+* Mejor control de errores en el módulo de botones de la 
+* Evitar la asignación de valores nulos
+* Admitir valores vacíos en la propiedad ```blank```
+* Mejorada la validación en el formulario de edición de la tabla
+
+[udaLib]
+* Cambios en la obtención de items de la sesión
+* Simplificar wrapper de N38
+* Mejoras en el DTO para multiselección
+* Mejorar comparativa entre campos de modelo y BBDD
+* Ampliar documentación de métodos
+
+## 🐛 Correcciones
+[udaRup]
+* Solucionar el uso de rup_tree en edición de la tabla
+* Corregir método getRupValue de rup_tree
+* Corregir posicionamiento del colModel
+* Solventar estilos en validación errónea rup_select
+* Reubicar el icono de rup_time en tabla
+* Corregir estilos de rup_time en diálogos
+* Corregir gestión de la propiedad rupType
+* Arreglar la llamada al método change en rup_select
+* Limpiar correctamente las validaciones del filtro de la tabla
+* Corregido un problema en el que la edición de la tabla no cargaba los valores en algunos rup_select
+* Ajustar el contador de registros disponibles en rup_select múltiple
+* Corregido el uso de claves compuestas en la tabla
+* Corregido un problema con el foco en rup_select múltiple con autocompletado
+* Evitar el scroll automático cuando se usa rup_select
+* Solventada la sobrescritura del adapter en rup_feedback
+* Arreglar el adapter ```UploadBootstrapAdapter``` para que muestre el nombre del fichero a subir
+
+[udaLib]
+* Corregir serialización en TableRequestDto
+* Ajustar límite de caracteres del query string de la pantalla de error
+* Corregir la generación de la consulta SQL de ordenación con múltiples campos
+
+## 🔃 Dependencias
+[udaRup]
+* Actualizar Node.js a **22.20.0**
+* Actualizar @mdi/font a **7.4.47**
+* Actualizar babel-loader a **9.2.1**
+* Actualizar bootstrap a **5.3.6**
+* Actualizar css-loader a **6.0.0**
+* Incluir copy-webpack-plugin **11.0.0**
+* Actualizar css-minimizer-webpack-plugin a **5.0.0**
+* Actualizar eslint a **8.57.0**
+* Incluir fs-extra **11.3.0**
+* Actualizar gulp a **5.0.0**
+* Incluir gulp-copy **5.0.0**
+* Actualizar gulp-modernizr a **5.0.1**
+* Incluir gulp-newer **1.4.0**
+* Actualizar gulp-sass a **6.0.1**
+* Actualizar gulp-tap a **2.0.0**
+* Actualizar handlebars a **4.7.8**
+* Actualizar handlebars-loader a **1.7.3**
+* Actualizar jasmine a **5.7.1**
+* Actualizar jasmine-core a **5.7.1**
+* Actualizar jquery-migrate a **3.5.2**
+* Actualizar jquery-validation a **1.21.0**
+* Actualizar jsdoc-to-markdown a **9.1.1**
+* Actualizar karma-coverage a **2.2.0**
+* Actualizar karma-firefox-launcher a **2.1.3**
+* Actualizar karma-webpack a **5.0.1**
+* Actualizar mini-css-extract-plugin a **2.0.0**
+* Eliminar node-sass
+* Incluir sass **1.89.0**
+* Actualizar sass-loader a **13.0.0**
+* Incluir terser **5.44.0**
+* Actualizar terser-webpack-plugin a **5.3.14**
+* Actualizar webpack a **5.99.9**
+* Actualizar webpack-cli a **5.1.4**
+* Actualizar webpack-dev-server a **4.15.2**
+* Incluir core-js **3.42.0**
+* Actualizar datatables.net a **2.3.1**
+* Actualizar datatables.net-bs4 a **2.3.1**
+* Actualizar datatables.net-colreorder a **2.1.0**
+* Actualizar datatables.net-colreorder-bs4 a **2.1.0**
+* Actualizar datatables.net-feature-inputpaging a **1.0.5**
+* Actualizar datatables.net-responsive a **3.0.4**
+* Actualizar datatables.net-responsive-bs4 a **3.0.4**
+* Actualizar jquery-ui a **1.14.1**
+* Actualizar jquery-ui-dist a **1.13.3**
+* Incluir jquery.easing **1.4.1**
+* Incluir rcarousel **1.5.1**
+
+[udaLib]
+* Actualizar Spring Security a **5.8.16**
+* Actualizar Hibernate Validator a **6.2.5.Final**
+
+## 📚 Documentación
+* Actualizar documentación de los componentes
+
+### Changelogs completos:
+* **udaRup**: https://github.com/UDA-EJIE/udaRUP/compare/v6.2.0...v6.3.0
+* **udaLib**: https://github.com/UDA-EJIE/udaLib/compare/v6.2.0...v6.3.0
+* **udaPlugin**: https://github.com/UDA-EJIE/udaPlugin/compare/v6.2.0...v6.3.0
+* **udaTemplates**: https://github.com/UDA-EJIE/udaTemplates/compare/v6.2.0...v6.3.0
+
 # 6.2.0 (31-marzo-2025)
 
 ## 🚀 Novedades

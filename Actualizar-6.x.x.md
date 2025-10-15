@@ -12,6 +12,259 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 
+### v6.3.0 (15-octubre-2025)
+
+Para actualizar una aplicación UDA a la versión v6.3.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v6.3.0/rup-v6.3.0.zip).
+
+#### Generador de código
+
+Para generar código correspondiente a la versión v6.3.0 de UDA, es necesario hacerlo mediante el [plugin de generación de código](https://github.com/UDA-EJIE/udaPlugin/releases/download/v6.3.0/udaPlugin_6.3.0.zip) que corresponde a la versión.
+
+#### Actualizar la versión de x38
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v6.3.0):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>6.3.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+##### Actualizar la versión de Spring Security
+
+* Modificar el fichero ```xxxEar\pom.xml```:
+```xml
+<properties>
+	<org.springframework.security.version>5.8.16</org.springframework.security.version>
+</properties>
+```
+
+##### Eliminar propiedad index del colModel
+
+No tenía sentido mantener esta propiedad teniendo la propiedad *name*, por lo tanto, debe de eliminarse de las propiedades del colModel.
+
+##### Cambio en el nombre del evento tableFilterSearch
+
+Al incluirse un nuevo evento llamado *tableFilterBeforeSearch* que se lanza antes de realizar el filtrado en la tabla, el nombre *tableFilterSearch* no era totalmente indicativo de que se lanzase después del filtrado, por eso ahora ha pasado a llamarse *tableFilterAfterSearch*.
+
+##### Incluir atributo data-name en todos los rup_tree
+
+Es necesario para que el método getRupValue del componente funcione correctamente.
+
+##### Cambios en mvcInterceptor para la eliminación de la cookie de idioma de UDA
+
+Para evitar problemas cuando la propiedad *HttpOnly* de la cookie *language* de UDA tenga un valor verdadero, se ha dejado de usar la cookie en favor de un control del idioma a través de la sesión.
+
+Esta cambio permitirá que las aplicaciones no dependan de la cookie de idioma de UDA para funcionar correctamente, provocando así que las aplicaciones también funcionen en navegadores que bloquean las cookies.
+
+Los cambios a realizar son sencillos y aunque es posible mantener la configuración en XML, es recomendable migrar a la configuración en Java:
+
+* Eliminar la declaración del bean mvcInterceptor y su inclusión en la lista de interceptores del archivo ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml```:
+```
+<!-- Gestiona las propiedades del WAR: idioma (cuando se envía el parametro 'locale' en la request '/?locale=en'), layout, idioma disponible... -->
+<bean id="mvcInterceptor" class="com.ejie.x38.control.MvcInterceptor" >
+	<!-- <property name="paramName" value="locale" /> -->
+	<property name="defaultLanguage" value="es" />
+	<property name="defaultLayout" value="horizontal" />
+	<property name="availableLangs" value="es,eu,en,fr" />
+	<!-- <property name="portalCookie" value="r01euskadiCookie" /> -->
+ </bean>
+
+<!-- Declaración del interceptor (Gestión idomática) -->
+<mvc:interceptors>
+	 <ref bean="mvcInterceptor"/>
+</mvc:interceptors>
+```
+
+* Modificar el archivo ```xxxAppWar\src\com\ejie\x21a\config\MvcConfig.java``` para que incluya las configuraciones anteriormente eliminadas. Además, también se incluirá un nuevo bean que se encargará de detectar el cambio de idioma mediante la inclusión del parámetro *locale* en la URL:
+```
+private WebApplicationContext webApplicationContext;
+
+// Constructor con inyección de dependencias.
+public MvcConfig(WebApplicationContext webApplicationContext) {
+	this.webApplicationContext = webApplicationContext;
+}
+
+/**
+ * Gestiona las propiedades del WAR: idioma (cuando se envía el parametro
+ * 'locale' en la request '/?locale=en'), layout, idioma disponible...
+ * 
+ * @return MvcInterceptor
+ */
+@Bean
+public MvcInterceptor mvcInterceptor() {
+	MvcInterceptor mvcInterceptor = new MvcInterceptor(webApplicationContext);
+	mvcInterceptor.setParamName("locale");
+	mvcInterceptor.setDefaultLanguage("es");
+	mvcInterceptor.setDefaultLayout("horizontal");
+	mvcInterceptor.setAvailableLangs("es,eu,en,fr");
+	mvcInterceptor.setPortalCookie("r01euskadiCookie");
+	return mvcInterceptor;
+}
+
+/**
+ * Gestiona la locale (idioma) mediante la sesión.
+ * 
+ * @return La locale de la sesión.
+ */
+@Bean
+public LocaleResolver localeResolver() {
+	SessionLocaleResolver sessionLocaleResolver = new SessionLocaleResolver();
+	sessionLocaleResolver.setDefaultLocale(new Locale("es"));
+	return sessionLocaleResolver;
+}
+
+/**
+ * Declaración del interceptor (Gestión idomática)
+ * 
+ * @return InterceptorRegistry
+ */
+@Bean
+public MappedInterceptor myInterceptor() {
+	return new MappedInterceptor(null, mvcInterceptor());
+}
+```
+
+* Finalmente, eliminar de ```xxxAppWar\WebContent\WEB-INF\layouts\base-includes.jsp``` la siguiente línea:
+```
+LOCALE_COOKIE_NAME = "${localeResolver.cookieName}",
+```
+
+* Y añadir esta otra en su lugar:
+```
+LANG = "${pageContext.response.locale}",
+```
+
+También es necesario eliminar las propiedades ```cookie.rootPath```, ```cookie.secure``` y ```locale.allowInheritance``` del archivo que contiene las propiedades de la aplicación.
+
+##### Actualizar clases de Bootstrap
+
+Al actualizarse a la última versión estable disponible ha supuesto un salto de una versión mayor a otra, hay que realizar más cambios de los habituales para que todo funcione correctamente.
+
+A continuación, se listan todos los cambios a realizar:
+
+* Actualizar clases de márgenes horizontales. Sustituir todas las clases *ml* por *ms* y las *mr* por *me*. Por ejemplo:
+```
+ml-3 -> ms-3
+mr-2 -> me-2
+```
+
+* Actualizar clases de posicionamiento de texto. Sustituir todas las clases *text-left* por *text-start* y *text-right* por *text-end*. Por ejemplo:
+```
+text-left -> text-start
+text-right -> text-end
+```
+
+* Actualizar clase de fuente en negrita. Sustituir *font-weight-bold* por *fw-bold*. Por ejemplo:
+```
+font-weight-bold -> fw-bold
+```
+
+* Actualizar clases de diseño de formularios. Sustituir *form-inline* por el conjunto de clases *d-flex flex-row align-items-center flex-wrap*, *form-group* por *mb-3* y *form-row* por *row*. Por ejemplo:
+```
+form-inline -> d-flex flex-row align-items-center flex-wrap
+form-group -> mb-3
+form-group form-group-sm -> mb-3
+form-row -> row
+```
+
+* Actualizar clases de relleno horizontales. Sustituir *pl* por *ps* y *pr* por *pe*. Por ejemplo:
+```
+pl -> ps
+pr -> pe
+```
+
+* Corregir estilos de las clases de texto. Sustituir *text-xl-left* por *text-xl-start* y *text-sm-right* por *text-sm-end*. Por ejemplo:
+```
+text-xl-left -> text-xl-start
+text-sm-right -> text-sm-end
+```
+
+* Corregir uso de clases flotantes. Sustituir *float-left* por *float-start* y *float-right* por *float-end*. Por ejemplo:
+```
+float-left -> float-start
+float-right -> float-end
+```
+
+* Corregir uso de clases de botones de tipo bloque. Sustituir *btn-block* por *d-block w-100*. Por ejemplo:
+```
+btn-block -> d-block w-100
+```
+
+* Corregir filas y alineación vertical en la tabla. Incluir las clases *table* y *align-middle* en todos los elementos de tipo *table*. Por ejemplo:
+```
+<table id="example" class="table table-striped table-bordered align-middle" data-filter-form="#example_filter_form" cellspacing="0" width="100%">
+```
+
+* Adaptar atributo personalizado. Con la actualización a Bootstrap 5 el nombre del atributo personalizado *data-toggle* ha cambiado a *data-bs-toggle*. Se puede encontrar más información al respecto en la [documentación del componente dropdown de Bootstrap](https://getbootstrap.com/docs/5.3/components/dropdowns/).
+
+Para más información, consultar toda la información necesaria en la [guía de migración oficial de Bootstrap](https://getbootstrap.com/docs/5.3/migration/).
+
+##### Actualizar iconos
+
+Revisar la [guía de actualización oficial](https://pictogrammers.com/docs/library/mdi/releases/upgrade/) desde la versión *4.9.95*.
+
+Para más información, contrastar los iconos en uso con los disponibles en la [lista de iconos de la librería de iconos Material Design Icons](https://pictogrammers.com/library/mdi/).
+
+##### Actualizar configuración de formEdit
+
+La propiedad `detailForm` hasta ahora contenía un identificador:
+
+```javascript
+formEdit: {
+	detailForm: '#example_detail_div'
+}
+```
+
+Actualmente, motivado por corregir un problema en la definición de las propiedades del `rup_dialog` que usa el formulario de edición, es necesario configurarlo de la siguiente forma:
+
+```javascript
+formEdit: {
+	detailForm: {
+		id: '#example_detail_div',
+		// Ejemplo de definición del ancho del diálogo.
+		customDialog: {
+			width: 1500
+		}
+	}
+}
+```
+
+##### Adapters de jQuery-UI deprecados
+
+Aunque es muy poco probable que a estas alturas se sigan usando, se informa de que han sido deprecados y serán eliminados en la siguiente versión mayor.
+
+##### Declarar correctamente las variables globales de UDA
+
+En muchos casos, en el archivo ```xxxAppWar\WebContent\WEB-INF\layouts\base-includes.jsp``` las variables globales no estarán correctamente declaradas, para ello, añadir `var` al inicio de las declaraciones:
+```html
+<script type="text/javascript">
+var	IS_EJIE = '${isEjie}',
+	APP_RESOURCES = 'xxx',
+	CTX_PATH = '<%= request.getContextPath()%>/',
+	STATICS = '${staticsUrl}',
+	RUP = '${staticsUrl}/rup',
+	WAR_NAME = "xxxApp",
+	//model
+	LAYOUT = "${empty defaultLayout ?  mvcInterceptor.defaultLayout : defaultLayout}",
+	//mvc-config
+	LOCALE_PARAM_NAME = '${mvcInterceptor.paramName}',
+	AVAILABLE_LANGS = '${mvcInterceptor.availableLangs}',
+	DEFAULT_LANG = "${mvcInterceptor.defaultLanguage}",
+	LANG = "${pageContext.response.locale}",
+	//breadCrumbs
+	LOGGED_USER = '${udaAuthenticationProvider.userCredentials.fullName}',
+	DESTROY_XLNETS_SESSION = '${!empty sessionScope.SPRING_SECURITY_CONTEXT.authentication.principal ? sessionScope.SPRING_SECURITY_CONTEXT.authentication.credentials.destroySessionSecuritySystem : sessionScope.destroySessionSecuritySystem}';
+</script>
+```
+
 ### v6.2.0 (31-marzo-2025)
 
 Para actualizar una aplicación UDA a la versión v6.2.0 se deben realizar las siguientes modificaciones.
