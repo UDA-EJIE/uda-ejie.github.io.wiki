@@ -12,7 +12,10 @@ Después, hay que subir todo el código que se espere liberar a las ramas **deve
 
 A continuación, se debe lanzar la tarea que ejecuta múltiples pruebas en los componentes de forma que se garantice que todos funcionan correctamente. Esta tarea puede lanzarse mediante el siguiente comando dentro del proyecto **udaRup**:
 ```cmd
-npm run test:karma:dev
+# Navegador completo
+npm run test:karma
+# Navegador headless
+npm run test:karma:ci
 ```
 
 ### Preparación de los proyectos
@@ -31,7 +34,7 @@ Hay que lanzar la tarea de generación de distribuibles para generar los estáti
 
 En el caso del asistente de generación de código, es necesario lanzar el siguiente comando aunque cabe destacar que para ello hay que instalar previamente **Python**, **pip** y el módulo **PyInstaller**:
 ```cmd
-pyinstaller proyecto_ejecutable.spec
+pyinstaller --clean --noconfirm proyecto_ejecutable.spec
 ```
 
 ### Ejecutar pipeline de GitLab
