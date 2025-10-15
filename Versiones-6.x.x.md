@@ -248,7 +248,7 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 * Solución a la inserción de pestañas en rup_tabs
 * Corregir el uso del componente rup_dialog en rup_tabs
 
-## 🔃 Actualizaciones
+## 🔃 Dependencias
 * Actualizar a Spring **5.3.39**
 * Actualizar a Spring Security **5.8.15**
 * Actualizar a dataTables **1.13.11**
