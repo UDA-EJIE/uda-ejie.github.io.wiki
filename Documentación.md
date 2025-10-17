@@ -1,4 +1,4 @@
-### Versiones 5.x.x
+### Versiones 5.x
 
 * **Arquitectura**
   * [Arquitectura Conceptual](https://github.com/UDA-EJIE/udaLib/blob/master/doc/architecture/Arquitectura_Conceptual.v1.1.0.pdf)
