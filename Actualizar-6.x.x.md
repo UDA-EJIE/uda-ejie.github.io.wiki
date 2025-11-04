@@ -67,7 +67,7 @@ Esta cambio permitirá que las aplicaciones no dependan de la cookie de idioma d
 Los cambios a realizar son sencillos y aunque es posible mantener la configuración en XML, es recomendable migrar a la configuración en Java:
 
 * Eliminar la declaración del bean mvcInterceptor y su inclusión en la lista de interceptores del archivo ```xxxAppWar\WebContent\WEB-INF\spring\mvc-config.xml```:
-```
+```xml
 <!-- Gestiona las propiedades del WAR: idioma (cuando se envía el parametro 'locale' en la request '/?locale=en'), layout, idioma disponible... -->
 <bean id="mvcInterceptor" class="com.ejie.x38.control.MvcInterceptor" >
 	<!-- <property name="paramName" value="locale" /> -->
@@ -84,7 +84,7 @@ Los cambios a realizar son sencillos y aunque es posible mantener la configuraci
 ```
 
 * Modificar el archivo ```xxxAppWar\src\com\ejie\x21a\config\MvcConfig.java``` para que incluya las configuraciones anteriormente eliminadas. Además, también se incluirá un nuevo bean que se encargará de detectar el cambio de idioma mediante la inclusión del parámetro *locale* en la URL:
-```
+```java
 private WebApplicationContext webApplicationContext;
 
 // Constructor con inyección de dependencias.
@@ -133,12 +133,12 @@ public MappedInterceptor myInterceptor() {
 ```
 
 * Finalmente, eliminar de ```xxxAppWar\WebContent\WEB-INF\layouts\base-includes.jsp``` la siguiente línea:
-```
+```jsp
 LOCALE_COOKIE_NAME = "${localeResolver.cookieName}",
 ```
 
 * Y añadir esta otra en su lugar:
-```
+```jsp
 LANG = "${pageContext.response.locale}",
 ```
 
@@ -199,7 +199,7 @@ btn-block -> d-block w-100
 ```
 
 * Corregir filas y alineación vertical en la tabla. Incluir las clases *table* y *align-middle* en todos los elementos de tipo *table*. Por ejemplo:
-```
+```jsp
 <table id="example" class="table table-striped table-bordered align-middle" data-filter-form="#example_filter_form" cellspacing="0" width="100%">
 ```
 
@@ -244,7 +244,7 @@ Aunque es muy poco probable que a estas alturas se sigan usando, se informa de q
 ##### Declarar correctamente las variables globales de UDA
 
 En muchos casos, en el archivo ```xxxAppWar\WebContent\WEB-INF\layouts\base-includes.jsp``` las variables globales no estarán correctamente declaradas, para ello, añadir `var` al inicio de las declaraciones:
-```html
+```jsp
 <script type="text/javascript">
 var	IS_EJIE = '${isEjie}',
 	APP_RESOURCES = 'xxx',
