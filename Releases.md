@@ -1,4 +1,6 @@
-En este documento se detallará el proceso de generación y liberación de una versión.
+# Generación y liberación de una versión
+
+En este documento se detallará el proceso completo para la generación y liberación de una versión.
 
 ## Tareas previas
 
