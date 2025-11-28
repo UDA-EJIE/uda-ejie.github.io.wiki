@@ -13,7 +13,7 @@ Después, hay que subir todo el código que se espere liberar a las ramas **deve
 ### Lanzar tarea de pruebas de componentes
 
 A continuación, se debe lanzar la tarea que ejecuta múltiples pruebas en los componentes de forma que se garantice que todos funcionan correctamente. Esta tarea puede lanzarse mediante el siguiente comando dentro del proyecto **udaRup**:
-```cmd
+```bash
 # Navegador completo
 npm run test:karma
 # Navegador headless
@@ -30,12 +30,12 @@ Una vez todas las pruebas sean correctas, se deben incluir los cambios en las ra
 ### Lanzar tarea de generación de distribuibles
 
 Hay que lanzar la tarea de generación de distribuibles para generar los estáticos y plantillas a liberar mediante el siguiente comando:
-```cmd
-"ant -buildfile "..\udaRUP\build.xml"
+```bash
+ant -buildfile "..\udaRUP\build.xml"
 ```
 
 En el caso del asistente de generación de código, es necesario lanzar el siguiente comando aunque cabe destacar que para ello hay que instalar previamente **Python**, **pip** y el módulo **PyInstaller**:
-```cmd
+```bash
 pyinstaller --clean --noconfirm proyecto_ejecutable.spec
 ```
 
