@@ -18,6 +18,9 @@
 
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Documentación">Documentación</a>
 <ul>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/GitFlow">GitFlow</a></li>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Desarrollo">Desarrollo</a></li>
+<li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Releases">Releases</a></li>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Recomendaciones">Recomendaciones</a></li>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Formación">Formación</a></li>
 <li><a href="https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Videos">Videos</a></li>
