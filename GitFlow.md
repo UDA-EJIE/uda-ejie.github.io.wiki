@@ -97,7 +97,7 @@ Para simplificar el proceso de merge, crear el Pull Request desde la interfaz we
 
 ### 2.3 Preparar una release
 
-Referirse al documento [Releases.md](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Releases) que explica detalladamente el proceso.
+Referirse al documento [Releases](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Releases) que explica detalladamente el proceso.
 
 
 ## 3. Versionado y tagging

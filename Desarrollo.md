@@ -144,4 +144,4 @@ mvn package
 
 ## Liberar versión
 
-Cuando se desee liberar una versión que incluya todos los cambios realizados, referirse al documento [Releases.md](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Releases) que explica detalladamente el proceso.
+Cuando se desee liberar una versión que incluya todos los cambios realizados, referirse al documento [Releases](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Releases) que explica detalladamente el proceso.
