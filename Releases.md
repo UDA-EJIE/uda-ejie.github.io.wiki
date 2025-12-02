@@ -156,4 +156,48 @@ Subir la nueva versión tanto al **trunk** como al tag correspondiente dentro de
 
 ### Desplegar x21a en los entornos
 
-Finalmente, desplegar en desarrollo, pruebas y producción el último tag creado en SVN. Esta acción se realiza a través de la herramienta AnthillPro.
+Finalmente, para desplegar el último tag creado en SVN en desarrollo, pruebas y producción, hay que realizarlo a través de la herramienta **anthillpro**. Al acceder a esta herramienta, se presenta el siguiente panel de control:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_1.png)
+
+Escribir en el buscador el código de la aplicación `x21a`, pulsar sobre el botón `Apply Filter` y esperar a que se listen los resultados:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_2.png)
+
+En el caso de la `x21a`, existen tres instancias distintas:
+
+- WebLogic 11: `Proyectos > EJIE > x21a`
+- WebLogic 12: `Proyectos > EJIE > x21a_batera`
+- WebLogic 14: `Proyectos > EJIE > Weblogic14 > x21a`
+
+Por ejemplo, para desplegar la versión `6.3.1-SNAPSHOT` en el entorno de desarrollo, hay que seleccionar la instancia `Proyectos > EJIE > Weblogic14 > x21a`, accediendo así a la siguiente pantalla:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_3.png)
+
+Aquí se pueden revisar los despligues anteriores además de crear uno nuevo. Para lanzar uno nuevo, pulsar sobre el enlace al workflow `1 - Traspaso Version a Desarrollo` y la aplicación nos llevará a la siguiente pantalla donde se pueden configurar los parámetros del despliegue:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_4.png)
+
+A modo de ejemplo, estos serían los parámetros para lanzar un despliegue completo con el tag `6.3.1-SNAPSHOT`:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_5.png)
+
+Una vez completados los parámetros necesarios y pulsado el botón `Build`, se iniciará el despliegue de la aplicación:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_6.png)
+
+Tras pasar varios segundos, recargar la página (también se puede configurar la recarga automática en la esquina superior derecha) para comprobar que el despliegue haya comenzado. Se puede apreciar que ha cambiado cuando en la primera fila de la tabla se aprecia un cambio en el icono, identificador, sello y fecha:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_7.png)
+
+Pulsar entonces sobre el enlace del identificador para acceder a la información detallada del despliegue, donde mediante los desplegables, se puede acceder a las tareas ejecutadas y a información más detallada pulsando en los iconos de la columna `Actions`:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_8.png)
+
+Una vez termine el despliegue, se podrá apreciar de un vistazo si todo ha ido bien o no. Si todo ha ido bien, se podrán ver varios mensajes de éxito:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_9.png)
+
+En caso de que haya algún fallo, es posible acceder a la información detallada del despliegue mediante los botones dibujados con una consola de comandos:
+
+![Anthill](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/anthill_10.png)
