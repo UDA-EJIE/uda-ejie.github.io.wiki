@@ -1,18 +1,26 @@
 # Generación y liberación de una versión
 
-En este documento se detallará el proceso completo para la generación y liberación de una versión.
+En este documento se detallará el proceso completo para la generación y liberación de una versión. Es importante haber leído previamente los documentos [GitFlow](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Gitflow) y [Desarrollo](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Desarrollo).
 
 ## Tareas previas
 
 ### Preparar código
 
-El primer paso consiste en lanzar la tarea de generación de estáticos (```npm run all:x21a```) y la de generación de documentación (```npm run doc```) presentes en el proyecto **udaRup**.
+El primer paso consiste en lanzar la tarea de generación de estáticos y la de generación de documentación presentes en el proyecto **udaRup**:
+
+```bash
+# Generación de estáticos
+npm run all:x21a
+# Generación de documentación
+npm run doc
+```
 
 Después, hay que subir todo el código que se espere liberar a las ramas **develop-y.x**.
 
 ### Lanzar tarea de pruebas de componentes
 
 A continuación, se debe lanzar la tarea que ejecuta múltiples pruebas en los componentes de forma que se garantice que todos funcionan correctamente. Esta tarea puede lanzarse mediante el siguiente comando dentro del proyecto **udaRup**:
+
 ```bash
 # Navegador completo
 npm run test:karma
@@ -22,36 +30,109 @@ npm run test:karma:ci
 
 ### Preparación de los proyectos
 
-Una vez todas las pruebas sean correctas, se deben incluir los cambios en las ramas principales de los proyectos (**master**) y crear en esta rama el tag correspondiente a la versión.
+Una vez todas las pruebas sean correctas, se deben incluir los cambios en las ramas principales de los proyectos (**master**) y crear en esta rama el tag correspondiente a la versión:
 
+```bash
+git checkout master
+git pull origin master
+git merge --no-ff develop-Y.x
+git tag -a vX.Y.Z
+git push origin master --tags
+```
 
 ## Preparación de distribuibles
 
 ### Lanzar tarea de generación de distribuibles
 
 Hay que lanzar la tarea de generación de distribuibles para generar los estáticos y plantillas a liberar mediante el siguiente comando:
+
 ```bash
 ant -buildfile "..\udaRUP\build.xml"
 ```
 
-En el caso del asistente de generación de código, es necesario lanzar el siguiente comando aunque cabe destacar que para ello hay que instalar previamente **Python**, **pip** y el módulo **PyInstaller**:
+En el caso del asistente de generación de código, es necesario lanzar el siguiente comando aunque cabe destacar que para ello hay que instalar previamente [Python](https://www.python.org/), [pip](https://pypi.org/project/pip/) y el módulo [PyInstaller](https://pyinstaller.org/en/stable/):
+
 ```bash
 pyinstaller --clean --noconfirm proyecto_ejecutable.spec
 ```
 
 ### Ejecutar pipeline de GitLab
 
-Es necesario ejecutar la pipeline que se encarga de actualizar todos los proyectos de UDA en GitLab a partir de los proyectos presentes en GitHub.
+Es necesario ejecutar la pipeline que se encarga de actualizar todos los proyectos de UDA en GitLab a partir de los proyectos presentes en GitHub. Una vez estén subidos todos los cambios en los repositorios de GitHub, se debe ejecutar la pipeline pulsando en el botón `New pipeline`:
+
+![Pipeline GitLab](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/gitlab_1.png)
+
+Después, pulsar de nuevo sobre el botón `New pipeline`:
+
+![Pipeline GitLab](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/gitlab_2.png)
+
+Esta acción navega hasta la pantalla de ejecución de la pipeline:
+
+![Pipeline GitLab](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/gitlab_3.png)
+
+Cuando finalice, si todo ha ido bien, se verá así:
+
+![Pipeline GitLab](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/gitlab_4.png)
+
+Finalmente, verificar que los repositorios de GitLab tengan exactamente los mismos cambios que los repositorios de GitHub:
+
+![Pipeline GitLab](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/gitlab_5.png)
 
 ### Ejecutar tarea de compilación de x38 en Jenkins
 
-Por último, para terminar con los distribuibles, se debe lanzar la tarea de compilación de x38 en Jenkins presente en ```cac > uda > udaLib > 10-build```. Si concluye de forma satisfactoria, los artefactos de x38 estarán disponibles en el repositorio Nexus 3 de EJIE.
+Para terminar con los distribuibles, se debe lanzar la tarea de compilación de x38 en Jenkins presente en ```cac > uda > udaLib > 10-build```:
+
+![Pipeline Jenkins](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/jenkins_1.png)
+
+![Pipeline Jenkins](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/jenkins_2.png)
+
+Una vez en esa pantalla, pulsar sobre `Build with Parameters` presente en el menú izquierdo:
+
+![Pipeline Jenkins](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/jenkins_3.png)
+
+Esta acción llevará a la siguiente pantalla donde se deben elegir las opciones de compilación y pulsar sobre el botón `Ejecución` para lanzar la tarea:
+
+![Pipeline Jenkins](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/jenkins_4.png)
+
+Por ejemplo, tal cual se ve en la captura anterior estaría preparado para las versiones de la rama 4, en cambio, para librerías de las versiones de la rama 6 es necesario ajustar la rama y la JDK con la que compilar:
+
+![Pipeline Jenkins](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/jenkins_5.png)
+
+Una vez la compilación termine, si todo ha ido bien, debería verse de la siguiente forma:
+
+![Pipeline Jenkins](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/jenkins_6.png)
+
+### Comprobar artefactos en Nexus 3
+
+Si la ejecución de Jenkins concluye de forma satisfactoria, los artefactos de x38 estarán disponibles en el repositorio Nexus 3 de EJIE. Para comprobarlo, iniciar sesión en Nexus y buscar las librerías de x38:
+
+![Nexus](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/nexus_1.png)
+
+Para mayor comodidad, una vez cargue la siguiente pantalla ordenar por versión para visualizar fácilmente las más actuales:
+
+![Nexus](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/nexus_2.png)
 
 ## Liberar versiones
 
 ### Crear releases en los proyectos en GitHub
 
-Indicar en la sección de releases de cada proyecto la versión a liberar, crear una breve descripción incluyendo la lista de commits entre el anterior tag y el actual y por último, adjuntar los distribuibles cuando corresponda (**udaRup**, **udaLib**, **udaTemplates** y **udaPlugin**).
+Indicar en la sección de releases de cada proyecto la versión a liberar, crear una breve descripción incluyendo la lista de commits entre el anterior tag y el actual y por último, adjuntar los distribuibles cuando corresponda. Por ejemplo:
+
+#### udaRup
+
+[![Release](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/release_udaRup.png)](https://github.com/UDA-EJIE/udaRUP/releases)
+
+#### udaLib
+
+[![Release](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/release_udaLib.png)](https://github.com/UDA-EJIE/udaLib/releases)
+
+#### udaTemplates
+
+[![Release](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/release_udaTemplates.png)](https://github.com/UDA-EJIE/udaTemplates/releases)
+
+#### udaPlugin
+
+[![Release](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/release_udaPlugin.png)](https://github.com/UDA-EJIE/udaPlugin/releases)
 
 ## Documentar versión
 
@@ -59,7 +140,7 @@ Indicar en la sección de releases de cada proyecto la versión a liberar, crear
 
 Redactar la lista de cambios además de una guía de actualización desde la anterior versión estable.
 
-La lista de cambios se redacta en el documento ```Versiones-y.x.x``` y la guía de actualización en ```Actualizar-y.x.x```.
+La lista de cambios se redacta en el documento [Versiones-y.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-6.x.x) y la guía de actualización en [Actualizar-y.x.x](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Actualizar-6.x.x).
 
 ## Despliegue en entornos
 
