@@ -4,7 +4,7 @@ El objetivo de este documento es explicar de forma detallada la forma en la que 
 
 ## Frontend (udaRup)
 
-Para el desarrollo del frontend es necesario disponer de Node.js (actualmente de la versión **22**) puesto que mediante su gestor de paquetes, llamado NPM (Node Package Manager), se instalan las dependencias necesarias para el desarrollo.
+Para el desarrollo del frontend es necesario disponer de [Node.js](https://nodejs.org/es) (actualmente de la versión **22**) puesto que mediante su gestor de paquetes, llamado NPM (Node Package Manager), se instalan las dependencias necesarias para el desarrollo.
 
 Una vez instalado, lanzar el siguiente comando desde el proyecto `udaRup` para instalar las dependencias del proyecto:
 
@@ -49,13 +49,13 @@ npm run test:karma
 npm run test:karma:ci
 ```
 
-A continuación, es el momento de compilar el proyecto mediante el siguiente comando para que los cambios surtan efecto:
+A continuación, es el momento de compilar el proyecto para que los cambios realizados surtan efecto:
 
 ```bash
 ant -buildfile "..\udaRUP\build.xml"
 ```
 
-El comando compilará el proyecto y generará los archivos estáticos en una carpeta llamada `dist` en el directorio superior a `udaRUP`. Es posible modificar la ubicación del directorio `dist` mediante la propiedad `baseDir` de `build.xml`.
+El comando compilará el proyecto y generará los archivos estáticos en una carpeta llamada `dist` en el directorio superior a `udaRUP`. Es posible modificar la ubicación de `dist` mediante la propiedad `baseDir` de `build.xml`.
 
 ## Backend (udaLib)
 
@@ -161,7 +161,7 @@ A modo de ejemplo y de forma similar a como se ha hecho en la sección anterior,
 
 ![udaPlugin](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/desarrollo/udaPlugin_1.png)
 
-Es necesario modificar el valor de la constante `VERSION_STR` en el archivo `udaPlugin/plugin/utils.py`:
+Es necesario modificar el valor de la variable `VERSION_STR` en el archivo `udaPlugin/plugin/utils.py`:
 
 ```python
 VERSION_STR = "Version 6.3.1-SNAPSHOT"

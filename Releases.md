@@ -150,4 +150,4 @@ Subir la nueva versión tanto al **trunk** como al tag correspondiente dentro de
 
 ### Desplegar x21a en los entornos
 
-Desplegar en desarrollo, pruebas y producción el último tag creado en SVN.
+Finalmente, desplegar en desarrollo, pruebas y producción el último tag creado en SVN. Esta acción se realiza a través de la herramienta AnthillPro.
