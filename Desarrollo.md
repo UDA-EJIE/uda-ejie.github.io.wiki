@@ -40,7 +40,16 @@ adapter: 'table_material'
 
 Llegados a este punto, si hubiéramos lanzado el comando ```npm run watch-x21a```, los cambios se habrían ido aplicando automáticamente y podrían haberse visto reflejados inmediatamente en la aplicación de ejemplo **x21a**.
 
-Bien, ahora hay que compilar mediante el siguiente comando el proyecto para que estos cambios surtan efecto:
+Recordar que siempre es recomendable ejecutar las pruebas de componentes de forma habitual usando cualquiera de los siguientes comandos:
+
+```bash
+# Navegador completo
+npm run test:karma
+# Navegador headless
+npm run test:karma:ci
+```
+
+A continuación, es el momento de compilar el proyecto mediante el siguiente comando para que los cambios surtan efecto:
 
 ```bash
 ant -buildfile "..\udaRUP\build.xml"

@@ -51,7 +51,15 @@ git pull origin develop-Y.x
 git checkout -b feat-description
 ```
 
-3. Desarrollar con commits pequeños y ejecutando las pruebas de componentes de forma habitual.
+3. Desarrollar con commits pequeños y ejecutando las pruebas de componentes de forma habitual mediante cualquiera de los siguientes comandos:
+
+```bash
+# Navegador completo
+npm run test:karma
+# Navegador headless
+npm run test:karma:ci
+```
+
 4. Opcionalmente realizar un rebase periódico de `develop-Y.x` para minimizar conflictos:
 
 ```bash
