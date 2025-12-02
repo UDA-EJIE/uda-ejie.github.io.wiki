@@ -146,7 +146,13 @@ La lista de cambios se redacta en el documento [Versiones-y.x.x](https://github.
 
 ### Subir el código a SVN
 
-Subir la nueva versión tanto al **trunk** como al tag correspondiente dentro del repositorio en SVN.
+Subir la nueva versión tanto al **trunk** como al tag correspondiente dentro de los repositorios `x21a`, `x38` y `x48`:
+
+- x21a - código: `svn://cvs.ejiedes.net/x21a/codigo`
+- x21a - estáticos: `svn://cvs.ejiedes.net/x21a/estatico`
+- x38 - código: `svn://cvs.ejiedes.net/x38/codigo`
+- x48 - asistente de generación de código y plantillas: `svn://cvs.ejiedes.net/x48/codigo`
+- x48 - documentación: `svn://cvs.ejiedes.net/x48/docs`
 
 ### Desplegar x21a en los entornos
 
