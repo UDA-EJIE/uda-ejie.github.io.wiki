@@ -50,7 +50,7 @@ Hay que lanzar la tarea de generación de distribuibles para generar los estáti
 ant -buildfile "..\udaRUP\build.xml"
 ```
 
-En el caso del asistente de generación de código, es necesario lanzar el siguiente comando aunque cabe destacar que para ello hay que instalar previamente [Python](https://www.python.org/), [pip](https://pypi.org/project/pip/) y el módulo [PyInstaller](https://pyinstaller.org/en/stable/):
+En el caso del asistente de generación de código, lanzar el siguiente comando:
 
 ```bash
 pyinstaller --clean --noconfirm proyecto_ejecutable.spec
