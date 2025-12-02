@@ -151,6 +151,32 @@ Después, para generar los artefactos, lanzar el siguiente comando y una vez ter
 mvn package
 ```
 
+## Asistente de generación de código (udaPlugin)
+
+Generalmente conocido como "Plugin de UDA", es un asistente de generación de código que permite generar automáticamente código a partir de plantillas. Dichas plantillas usan el sistema de plantillado [Jinja](https://github.com/pallets/jinja/).
+
+El proyecto está desarrollado usando el lenguaje de programación [Python](https://www.python.org/), pero para compilarlo también necesita disponer del instalador de paquetes de Python llamado [pip](https://pypi.org/project/pip/) además del módulo [PyInstaller](https://pyinstaller.org/en/stable/).
+
+A modo de ejemplo y de forma similar a como se ha hecho en la sección anterior, pongamos que queremos modificar la versión que mostrará el asistente en sus pantallas:
+
+![udaPlugin](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/desarrollo/udaPlugin_1.png)
+
+Es necesario modificar el valor de la constante `VERSION_STR` en el archivo `udaPlugin/plugin/utils.py`:
+
+```python
+VERSION_STR = "Version 6.3.1-SNAPSHOT"
+```
+
+Una vez modificado, bastará con lanzar el siguiente comando para compilar el proyecto y obtener un ejecutable:
+
+```bash
+pyinstaller --clean --noconfirm proyecto_ejecutable.spec
+```
+
+El compilado se encontrará en el directorio `udaPlugin/dist/copierUDA` y tras ejecutarlo, se mostrará la nueva versión en las pantallas del asistente:
+
+![udaPlugin](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/desarrollo/udaPlugin_2.png)
+
 ## Liberar versión
 
 Cuando se desee liberar una versión que incluya todos los cambios realizados, referirse al documento [Releases](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Releases) que explica detalladamente el proceso.
