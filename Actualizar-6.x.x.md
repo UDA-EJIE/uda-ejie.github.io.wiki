@@ -12,6 +12,60 @@ Si lo que buscas es información sobre cómo mantener tu entorno de desarrollo a
     * En la ventana recién abierta, hay que pulsar sobre el botón que permite crear una regla de exclusión grupal, después seleccionar el grupo creado y a continuación, pulsar sobre el botón de añadir regla, esto abrirá otra ventana donde se deberá seleccionar la segunda opción ("Folder or file name") e incluir la ruta `WebContent/rup`.
     * Una vez hecho esto, solo habría que pulsar sobre aceptar o aplicar en todas las ventanas que se hayan ido abriendo durante el proceso y finalmente, forzar la ejecución de los validadores, haciendo desaparecer los falsos positivos.
 
+### v6.4.0 (16-diciembre-2025)
+
+Para actualizar una aplicación UDA a la versión v6.4.0 se deben realizar las siguientes modificaciones.
+
+#### Componentes RUP
+
+Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incluida en el fichero [rup](https://github.com/UDA-EJIE/udaRUP/releases/download/v6.4.0/rup-v6.4.0.zip).
+
+#### Generador de código
+
+Para generar código correspondiente a la versión v6.4.0 de UDA, es necesario hacerlo mediante el [plugin de generación de código](https://github.com/UDA-EJIE/udaPlugin/releases/download/v6.4.0/udaPlugin_6.4.0.zip) que corresponde a la versión.
+
+#### Actualizar la versión de x38
+
+Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE/udaLib/releases/tag/v6.4.0):
+
+* Actualizar fichero ```xxxEar\pom.xml```
+```xml
+<properties>
+	<com.ejie.x38.version>6.4.0-RELEASE</com.ejie.x38.version>
+</properties>
+```
+
+#### Aplicación
+
+##### Eliminar escaneo de componentes en la configuración de Jackson
+
+Se requiere la eliminación de la anotación `@ComponentScan` porque causa duplicación de beans sin proxy, impidiendo que funcionen las transacciones y aspectos AOP. La anotación no es necesaria ya que el escaneo se realiza en `MvcConfig.java`.
+
+* Eliminar la anotación y su importación del archivo de configuración ```xxxAppWar\src\com\ejie\x21a\config\JacksonConfig.java```:
+```java
+import org.springframework.context.annotation.ComponentScan;
+
+@ComponentScan("com.ejie.x21a")
+```
+
+##### Corregir el nombre de botones de reportes de UDA
+
+Los botones tenían este nombre:
+
+* copyButton
+* excelButton
+* pdfButton
+* odsButton
+* csvButton
+
+Ahora, en cambio, con el objetivo de homogeneizar los nombres, se ha eliminado el sufijo *Button* de forma que se alineen con los tipos usados en los botones que no forman para de la colección de reportes:
+
+* copy
+* excel
+* pdf
+* ods
+* csv
+
 ### v6.3.0 (15-octubre-2025)
 
 Para actualizar una aplicación UDA a la versión v6.3.0 se deben realizar las siguientes modificaciones.

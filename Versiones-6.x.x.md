@@ -1,5 +1,44 @@
 En esta sección mantendremos el historial de versiones liberadas a partir de la 6.0.0. En caso necesario, también se puede acceder al [histórico de la rama 5.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-5.x.x), [histórico de la rama 4.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-4.x.x), [histórico de la rama 3.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-3.x.x) e [histórico de la rama 2.0.0](https://github.com/UDA-EJIE/uda-ejie.github.io/wiki/Versiones-2.x.x).
 
+# 6.4.0 (16-diciembre-2025)
+
+## 🚀 Novedades
+[udaRup]
+* 
+
+[udaLib]
+* 
+
+## 🌟 Mejoras
+[udaRup]
+* 
+
+[udaLib]
+* 
+
+## 🐛 Correcciones
+[udaRup]
+* 
+
+[udaLib]
+* 
+
+## 🔃 Dependencias
+[udaRup]
+* 
+
+[udaLib]
+* 
+
+## 📚 Documentación
+* Actualizar documentación de los componentes
+
+### Changelogs completos:
+* **udaRup**: https://github.com/UDA-EJIE/udaRUP/compare/v6.3.0...v6.4.0
+* **udaLib**: https://github.com/UDA-EJIE/udaLib/compare/v6.3.0...v6.4.0
+* **udaPlugin**: https://github.com/UDA-EJIE/udaPlugin/compare/v6.3.0...v6.4.0
+* **udaTemplates**: https://github.com/UDA-EJIE/udaTemplates/compare/v6.3.0...v6.4.0
+
 # 6.3.0 (15-octubre-2025)
 
 ## 🚀 Novedades
