@@ -3,3 +3,5 @@ En el presente documento se van a detallar buenas prácticas y hábitos desacons
 1. Para los checkbox y radios, se debería usar char(1, 0) en vez de boolean(true, false). Esta recomendación está impulsada por Oracle.
 
 2. El propio estándar de HTML prohíbe la anidación de un elemento form dentro de otro. Puede obtener más información en la [siguiente web](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).
+
+3. Cuando se use el componente `rup_select` en los formularios de edición de la tabla, es altamente recomendable definir la propiedad `dropdownParent` con valor `.rup-dialog` en el `editoptions` del colModel para evitar que el diálogo solape el desplegable de las opciones.
