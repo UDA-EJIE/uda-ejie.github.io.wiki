@@ -42,7 +42,7 @@ Será necesario descargar la [nueva versión de x38](https://github.com/UDA-EJIE
 
 La propiedad `detailForm` hasta ahora contenía un identificador:
 
-```javascript
+```js
 formEdit: {
 	detailForm: '#example_detail_div'
 }
@@ -50,7 +50,7 @@ formEdit: {
 
 Actualmente, motivado por corregir un problema en la definición de las propiedades del `rup_dialog` que usa el formulario de edición, es necesario configurarlo de la siguiente forma:
 
-```javascript
+```js
 formEdit: {
 	detailForm: {
 		id: '#example_detail_div',
@@ -123,7 +123,7 @@ XlnetCore.getN38ItemSesion(N38API n38api, String parametro);
 ##### Reemplazar método deprecado escapeId de rup_utils
 
 * Sustituir por el método *escapeSelector* de jQuery
-```javascript
+```js
 $.escapeSelector('escape.me');
 ```
 
@@ -132,7 +132,7 @@ $.escapeSelector('escape.me');
 La función *flattenJSON* ha sido deprecada en favor de *flattenObject*. El cambio ha sido realizado para utilizar el módulo [flat](https://github.com/hughsk/flat), aumentando las posibilidades de procesado y fiabilidad respecto a la función deprecada. Además, el nombre de la función era incorrecto porque no generaba JSON, sino un objeto de JavaScript.
 
 * Sustituir por el método *flattenObject*
-```javascript
+```js
 $.fn.flattenObject(originalObj, options);
 ```
 
@@ -147,7 +147,7 @@ El nuevo método no contempla el uso de un separador personalizado mediante la p
 Finalmente, el nuevo método llama internamente al módulo [query-string](https://github.com/sindresorhus/query-string) y admite las siguientes [configuraciones](https://github.com/sindresorhus/query-string?tab=readme-ov-file#options).
 
 * Sustituir por el método *queryStringToObject* de rup_utils
-```javascript
+```js
 $.rup_utils.queryStringToObject(row, queryStringToObjectOptions);
 ```
 
@@ -158,7 +158,7 @@ La función *formDataToQueryString* sustituye a *editFormSerialize* y ofrece el 
 También permite simplificar el mantenimiento de la función además de ofrecer todas las configuraciones del módulo [query-string](https://github.com/sindresorhus/query-string?tab=readme-ov-file#stringifyobject-options).
 
 * Sustituir por el método *formDataToQueryString* de rup_utils
-```javascript
+```js
 $.rup_utils.formDataToQueryString(idForm, formDataToQueryStringOptions);
 ```
 
@@ -176,7 +176,7 @@ Si la aplicación está portalizada, tal cuál estaba programada la acción tras
 ```
 
 * Incluir en los selectores de eliminación de ```xxxStatics\WebContent\xxx\scripts\xxxApp\_layoutLoader.js``` el atributo personalizado `data-belongs-to-portal="false"`
-```javascript
+```js
 // Evitar CABECERA y PIE en PORTAL
 if (jQuery.rup_utils.aplicatioInPortal()) {
 	jQuery("header[data-belongs-to-portal='false']").remove();
@@ -487,7 +487,7 @@ Aunque el colModel ya lleva mucho tiempo en las tablas de UDA, es necesario que 
 Esta verificación ha de realizarse en todos los archivos JavaScript de los mantenimientos que usen una tabla, pueden encontrarse dentro de la carpeta ```xxxStatics\WebContent\xxx\scripts\xxxYYY\```.
 
 Las entradas del colModel solían tener el siguiente aspecto:
-```javascript
+```js
 {
     name: 'id',
     editable: true,
@@ -501,7 +501,7 @@ Las entradas del colModel solían tener el siguiente aspecto:
 ```
 
 Habrá que sustituirlo por el siguiente:
-```javascript
+```js
 {
     name: 'id',
     index: 'id',
@@ -647,7 +647,7 @@ Se debe sustituir la carpeta ```xxxStatics\WebContent\rup``` por la carpeta incl
 #### Estáticos
 
 Las siguientes líneas han de ser eliminadas del fichero ```_layoutLoader.js```:
-```javascript
+```js
 // Evitar conflictos entre Bootstrap y jQueryUI
 $.fn.bootstrapBtn = $.fn.button.noConflict();
 ```

@@ -34,7 +34,7 @@ tr > th {
 
 Digamos que además de esto, queremos que por defecto las tablas tengan un adaptador distinto, para ello, deberíamos modificar la propiedad `adapter` en el archivo ```src/rup_table/rup.table.js```:
 
-```javascript
+```js
 adapter: 'table_material'
 ```
 
