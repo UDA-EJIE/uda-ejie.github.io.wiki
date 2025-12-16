@@ -48,9 +48,86 @@ import org.springframework.context.annotation.ComponentScan;
 @ComponentScan("com.ejie.x21a")
 ```
 
+##### Configurar el uso de la cookie n38Idioma de XLNetS
+
+Se ha añadido la propiedad `xlnetsCookie` para permitir activar y desactivar el soporte de la cookie `n38Idioma` de XLNetS, similar a como funciona `portalCookie`. Si `xlnetsCookie` es *null*, la detección desde XLNetS se desactiva.
+
+Este cambio proporciona mayor flexibilidad permitiendo a cada aplicación decidir si quiere o no aplicar el idioma del usuario que tenga configurado en XLNetS.
+
+A continuación, se muestra un ejemplo completo de configuración del bean `mvcInterceptor` en el archivo `xxxAppWar\src\com\ejie\x21a\config\MvcConfig.java`:
+
+```java
+@Bean
+public MvcInterceptor mvcInterceptor() {
+	MvcInterceptor mvcInterceptor = new MvcInterceptor(webApplicationContext);
+	mvcInterceptor.setParamName("locale");
+	mvcInterceptor.setDefaultLanguage("es");
+	mvcInterceptor.setDefaultLayout("horizontal");
+	mvcInterceptor.setAvailableLangs("es,eu,en,fr");
+	// Activar soporte para cookie del portal r01euskadiCookie (prioridad máxima)
+	mvcInterceptor.setPortalCookie("r01euskadiCookie");
+	// Activar soporte para cookie n38Idioma de XLNetS
+	mvcInterceptor.setXlnetsCookie("n38Idioma");
+	return mvcInterceptor;
+}
+```
+
+Cabe destacar que en esta versión, también se ha corregido el orden de prioridades en la resolución de *locale* para que la preferencia del usuario establecida mediante parámetro, persista en sesión y prevalezca sobre la cookie `n38Idioma` de XLNetS en navegaciones subsecuentes. Este es el orden de prioridades actual:
+1. Cookie del portal (prioridad máxima)
+2. Parámetro de petición (elección explícita del usuario)
+3. Idioma en sesión (preferencia establecida previamente)
+4. Cookie `n38Idioma` de XLNetS (solo como valor inicial)
+5. Idioma por defecto
+
+##### Corregir el enlace a inicio en la página de error
+
+En caso de contener el valor `${pageContext.request.contextPath}/` en el *spring:url* de la JSP ```xxxAppWar\WebContent\WEB-INF\views\error.jsp```, se debe sustituir por `/`. Un ejemplo de cómo quedaría la JSP:
+```jsp
+<%@include file="/WEB-INF/includeTemplate.inc"%>
+
+<h2 style="float:none;">ERROR</h2> <br>
+<spring:url value="/" var="urlError" htmlEscape="true"/>
+<a href="${urlError}"><spring:message code="error.volver" /></a>
+
+<h3>Name: </h3>${(empty param)? exception_name : param.exception_name}<br>
+<h3>Message: </h3>${(empty param)? exception_message : param.exception_message}<br>
+<h3>Trace: </h3>${(empty param)? exception_trace : param.exception_trace}<br>
+
+<c:if test="${param.query_string_limit}">
+	<p><spring:message code="error.note"/></p>
+</c:if>
+```
+
+##### Deprecar la propiedad `displayRegex` de la botonera de la tabla
+
+La propiedad únicamente admite regex, pero en algunos casos admitir una función es de gran utilidad porque permite gestionar el estado de los botones en base a un criterio personalizado, en vez de única y exclusivamente mediante la selección de filas.
+
+Para satisfacer esta necesidad, se ha creado una nueva propiedad con un nombre más genérico, llamada `display` y que admite ambas casuísticas.
+
+Como ya no es necesario disponer de `displayRegex`, ha sido deprecada y si se utiliza se mostrarán advertencias por consola. Para evitar estas advertencias y futuros problemas por su uso, se recomienda sustituirla por `display`:
+```js
+// Con expresión regular
+display: /^[1-9][0-9]*$/  // Se muestra siempre que sea un numero mayor a 0
+ 
+// Con función
+display: function(ctx) {
+	return ctx.multiselection.numSelected === 1;
+}
+```
+
+Puede encontrarse más información sobre la propiedad `display` en la documentación del propio componente [rup.table.buttons](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.buttons.md).
+
+##### Corregido el uso de la propiedad `editable` en *editForm*
+
+En esta versión se ha corregido el comportamiento de los campos marcados como no editables en la edición en formulario de la tabla.
+
+Como novedad y para mantener la coherencia con la edición en línea, la propiedad editable solo tendrá efecto cuando se trate de una edición, para el resto de casos (añadir y clonar), será obviado.
+
 ##### Corregir el nombre de botones de reportes de UDA
 
-Los botones tenían este nombre:
+Con el fin de alinear las nomenclaturas de todos los botones, se ha eliminado el sufijo *Button* de los botones de reportes de forma que únicamente indiquen el tipo.
+
+Estos eran los tipos de los botones de reportes:
 
 * copyButton
 * excelButton
@@ -58,7 +135,7 @@ Los botones tenían este nombre:
 * odsButton
 * csvButton
 
-Ahora, en cambio, con el objetivo de homogeneizar los nombres, se ha eliminado el sufijo *Button* de forma que se alineen con los tipos usados en los botones que no forman para de la colección de reportes:
+Ahora, en cambio:
 
 * copy
 * excel
