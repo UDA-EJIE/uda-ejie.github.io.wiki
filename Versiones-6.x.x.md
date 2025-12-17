@@ -4,31 +4,53 @@ En esta sección mantendremos el historial de versiones liberadas a partir de la
 
 ## 🚀 Novedades
 [udaRup]
-* 
+* Añadir sistema de gestión de avisos de deprecación en `rup_utils`. Más información en la [documentación de la API del componente](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/api/rup.utils.md#rup_utilsdeprecation--object)
+* Nueva propiedad `display` en `buttons` de `rup_table`. Más información en la [documentación del componente](https://github.com/UDA-EJIE/udaRUP/blob/master/doc/guides/rup.table.buttons.md)
+* Nueva propiedad `useQueryParam` en `editForm` de `rup_table`. Sirve de alternativa al uso de *PathVariable* para hacer la petición *GET* que obtiene los datos de la entidad con los que se alimenta el formulario de edición, usando *RequestParam* en lugar de *PathVariable*
 
 [udaLib]
-* 
+* Permitir configurar el uso de la cookie `n38Idioma` de XLNetS
+
+[udaPlugin]
+* Habilitar la configuración de **Tiles** o **Thymeleaf** en el WAR generado en el paso 4
 
 ## 🌟 Mejoras
 [udaRup]
-* 
+* Incluir iconos en elementos *TH* al usar `rowGroup`
+* Flexibilizar los estilos del componente `rup_tabs`
+* Optimizar una invocación al componente `rup_select` en el formulario de edición de la tabla
 
 [udaLib]
-* 
+* Persistir preferencia de idioma en sesión
+
+[udaPlugin]
+* Actualizar guía de instalación de entorno (WLS14)
+
+[udaTemplates]
+* Simplificar *component-scan*
+* Ampliar configuración de **MvcConfig**
 
 ## 🐛 Correcciones
 [udaRup]
-* 
+* Establecer un color de fondo en las filas seleccionadas de la tabla
+* Corregir estilos de columnas con ordenación inactiva en la tabla
+* Quitar iconos obsoletos del menú contextual de multiselección de la tabla
+* Corregir uso de propiedad editable en `editForm`
+* Renombrar los tipos de botones de exportación de la tabla
 
-[udaLib]
-* 
+[udaPlugin]
+* Permitir usar tablas que todas sus columnas sean CP
+* Generar correctamente el WAR del paso 4 para que pueda ser desplegado sin errores
+
+[udaTemplates]
+* Corregir el enlace a inicio en la página de error
+* Cambiar referencias erróneas a XSDs de Spring
+* Eliminar escaneo de componentes en **JacksonConfig**
 
 ## 🔃 Dependencias
-[udaRup]
-* 
-
-[udaLib]
-* 
+[udaTemplates]
+* Incluir *w43ta* en el pom
+* Actualizar versión de *x38*
 
 ## 📚 Documentación
 * Actualizar documentación de los componentes
