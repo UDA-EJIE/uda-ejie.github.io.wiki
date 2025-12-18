@@ -4,9 +4,20 @@ En este documento se detallará el proceso completo para la generación y libera
 
 ## Tareas previas
 
+Verificar que la rama en uso sea **develop-y.x** puesto que desde ella se obtendrán los cambios aplicables a la rama principal. Además, se entiende que llegado a este punto, todos los proyectos sobre los que se hayan realizado cambios han sido probados y no presentan conflictos ni errores.
+
 ### Preparar código
 
-El primer paso consiste en lanzar la tarea de generación de estáticos y la de generación de documentación presentes en el proyecto **udaRup**:
+El primer paso consiste en indicar el número de versión en los siguientes archivos:
+
+* *udaRup/build.xml*
+* *udaLib/x38ShLibClasses/x38ShLibClasses/src/main/java/com/ejie/x38/util/Constants.java*
+* *udaPlugin/plugin/utils.py*
+* *udaDemoApp/x21aEAR/pom.xml*
+
+#### Generación de estáticos y documentación
+
+Lanzar la tarea de generación de estáticos y la de generación de documentación presentes en el proyecto **udaRup**:
 
 ```bash
 # Generación de estáticos
@@ -15,11 +26,11 @@ npm run all:x21a
 npm run doc
 ```
 
-Después, hay que subir todo el código que se espere liberar a las ramas **develop-y.x**.
+Después, hay que subir todo el código que se espere liberar a la rama correspondiente (**develop-y.x**).
 
 ### Lanzar tarea de pruebas de componentes
 
-A continuación, se debe lanzar la tarea que ejecuta múltiples pruebas en los componentes de forma que se garantice que todos funcionan correctamente. Esta tarea puede lanzarse mediante el siguiente comando dentro del proyecto **udaRup**:
+Aunque haya sido lanzada antes de comenzar con el proceso de liberación de versión, a continuación, se debe ejecutar de nuevo la tarea que realiza múltiples pruebas en los componentes de forma que se garantice que todos funcionan correctamente. Puede lanzarse mediante el siguiente comando dentro del proyecto **udaRup**:
 
 ```bash
 # Navegador completo
@@ -124,6 +135,8 @@ Indicar en la sección de releases de cada proyecto la versión a liberar, crear
 
 #### udaLib
 
+En este caso, con el objetivo de evitar posibles diferencias, descargar los artefactos generados desde Nexus y adjuntarlos a la release.
+
 [![Release](https://raw.githubusercontent.com/UDA-EJIE/uda-ejie.github.io/refs/heads/master/images/imgwikis/releases/release_udaLib.png)](https://github.com/UDA-EJIE/udaLib/releases)
 
 #### udaTemplates
@@ -149,10 +162,15 @@ La lista de cambios se redacta en el documento [Versiones-y.x.x](https://github.
 Subir la nueva versión tanto al **trunk** como al tag correspondiente dentro de los repositorios `x21a`, `x38` y `x48`:
 
 - x21a - código: `svn://cvs.ejiedes.net/x21a/codigo`
+- x21a - configuración: `svn://cvs.ejiedes.net/x21a/config`
 - x21a - estáticos: `svn://cvs.ejiedes.net/x21a/estatico`
 - x38 - código: `svn://cvs.ejiedes.net/x38/codigo`
 - x48 - asistente de generación de código y plantillas: `svn://cvs.ejiedes.net/x48/codigo`
 - x48 - documentación: `svn://cvs.ejiedes.net/x48/docs`
+
+Recordar que no se deben incluir en los repositorios los archivos específicos de Git ni tampoco las librerías ni clases compiladas en carpetas como por ejemplo: *target*.
+
+NOTA: para evitar que falle el despliegue en WLS 14, es imperativo crear la estructura de directorios `x21aAppWar\WEB-INF\lib` en la sección de código del repositorio de x21a.
 
 ### Desplegar x21a en los entornos
 
